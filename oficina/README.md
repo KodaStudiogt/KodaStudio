@@ -7,7 +7,7 @@ pero en cada piso solo se sientan los agentes que esa línea necesita; un depart
 | Piso | Línea | Agentes (además de Claude en la oficina central) |
 | --- | --- | --- |
 | 4 | Robótica | `director-proyectos`, `ingeniero-robotica`, `desarrollador-backend`, `desarrollador-frontend`, `qa-accesibilidad`, `seguridad`, `analista-finanzas`, `coordinador-operaciones`, `documentacion` |
-| 3 | Ventas en línea · Shopify | `director-proyectos`, `desarrollador-frontend`, `disenador-ui`, `disenador-marca`, `estratega-marketing`, `contenido-seo`, `analista-finanzas`, `coordinador-operaciones`, `asesor-legal` |
+| 3 | KodaStore (ventas en línea sobre Shopify) | `director-proyectos`, `desarrollador-frontend`, `disenador-ui`, `disenador-marca`, `estratega-marketing`, `contenido-seo`, `analista-finanzas`, `coordinador-operaciones`, `asesor-legal` |
 | 2 | Desarrollo web | `director-proyectos`, `desarrollador-frontend`, `desarrollador-backend`, `qa-accesibilidad`, `seguridad`, `devops-despliegue`, `disenador-ui`, `disenador-marca`, `contenido-seo`, `analista-finanzas`, `documentacion`, `asesor-legal` |
 | 1 | Koda Suite · ERP + CRM | `director-proyectos`, `desarrollador-frontend`, `desarrollador-backend`, `qa-accesibilidad`, `seguridad`, `devops-despliegue`, `disenador-ui`, `analista-finanzas`, `coordinador-operaciones`, `documentacion`, `asesor-legal` |
 
@@ -22,7 +22,7 @@ Departamentos y agentes base:
 | Departamento | Agentes |
 | --- | --- |
 | Dirección (oficina central) | Claude, `director-proyectos` |
-| Desarrollo | `desarrollador-frontend`, `desarrollador-backend`, `qa-accesibilidad`, `seguridad`, `devops-despliegue`, `ingeniero-robotica` |
+| Desarrollo | `desarrollador-frontend`, `desarrollador-backend` (Codex), `qa-accesibilidad`, `seguridad`, `devops-despliegue`, `ingeniero-robotica` |
 | Diseño | `disenador-ui`, `disenador-marca` |
 | Marketing | `estratega-marketing`, `contenido-seo` |
 | Finanzas | `analista-finanzas` |

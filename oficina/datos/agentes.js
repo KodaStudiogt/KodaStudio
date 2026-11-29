@@ -54,11 +54,11 @@ export const AGENTES = [
     },
     {
         id: 'desarrollador-backend',
-        nombre: 'Backend',
-        rol: 'Desarrollo backend',
+        nombre: 'Codex',
+        rol: 'Desarrollo backend (Codex)',
         departamento: 'desarrollo',
         token: '--color-agente-backend',
-        especialidades: ['Supabase', 'Edge Functions', 'Base de datos', 'Resend'],
+        especialidades: ['Codex CLI', 'Supabase', 'Edge Functions', 'Base de datos'],
     },
     {
         id: 'qa-accesibilidad',

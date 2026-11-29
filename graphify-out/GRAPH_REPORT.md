@@ -1,17 +1,17 @@
 # Graph Report - KodaStudio  (2026-11-29)
 
 ## Corpus Check
-- 86 files · ~58,286 words
+- 91 files · ~59,384 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: (none) 8, .toml 1, .example 1)
 
 ## Summary
-- 536 nodes · 875 edges · 49 communities (23 shown, 26 thin omitted)
+- 541 nodes · 875 edges · 54 communities (23 shown, 31 thin omitted)
 - Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 81 edges (avg confidence: 0.86)
 - Token cost: 634,000 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `453c8049`
+- Built from commit: `d3eb05f1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -54,9 +54,9 @@
 5. `Bitácora de cambios — Koda Studio` - 14 edges
 6. `Mandatory anti-conflict standard (D & A)` - 14 edges
 7. `Decisiones del rediseño CH-011` - 14 edges
-8. `caja()` - 13 edges
-9. `crearPanel()` - 13 edges
-10. `leerToken()` - 13 edges
+8. `crearPanel()` - 13 edges
+9. `leerToken()` - 13 edges
+10. `caja()` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Work rules (7 rules)` --semantically_similar_to--> `Pre-commit checklist`  [INFERRED] [semantically similar]
@@ -86,7 +86,7 @@
 - **Koda visual system (Shelby structure + Koda palette)** — claude_koda_palette_rule, documentacion_design_shelby_style, documentacion_estandar_css_variables, claude_band_classes [INFERRED 0.85]
 - **Koda Studio Logo Asset Family** — recursos_imagenes_logo_logo_kodastudio_embossed_logo_mockup, recursos_imagenes_logo_logo_kodastudio_mark_logo_mark, recursos_imagenes_logo_logo_kodastudio_wordmark_logo [INFERRED 0.95]
 
-## Communities (49 total, 26 thin omitted)
+## Communities (54 total, 31 thin omitted)
 
 ### Community 0 - "Landing page Koda Studio (index.html)"
 Cohesion: 0.15
@@ -188,14 +188,14 @@ Nodes (50): Database data model (ER), kc_clients, kc_contact_request_services, k
 
 ## Knowledge Gaps
 - **54 isolated node(s):** `Sección #esencia (Nosotros)`, `Pie de página #footer`, `Sección #servicios`, `Cinta de servicios (ticker)`, `graphify skill trigger (/graphify)` (+49 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 199 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **26 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 204 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **31 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `D-02 Recepción del formulario` connect `D-02 Recepción del formulario` to `Bitácora de cambios — Koda Studio`, `Plan de trabajo — Landing Koda Studio`, `DR-09 No tocar JavaScript ni contratos data-js / name`?**
-  _High betweenness centrality (0.054) - this node is a cross-community bridge._
+  _High betweenness centrality (0.053) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `crearEscena()` (e.g. with `actualizar()` and `ajustarTamano()`) actually correct?**
   _`crearEscena()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Sección #esencia (Nosotros)`, `Pie de página #footer`, `Sección #servicios` to the rest of the system?**
@@ -203,7 +203,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Controladores y selectores JS` be split into smaller, more focused modules?**
   _Cohesion score 0.07402597402597402 - nodes in this community are weakly interconnected._
 - **Why does `CH-001 Alineación con la especificación y el estándar` connect `Bitácora de cambios — Koda Studio` to `D-02 Recepción del formulario`?**
-  _High betweenness centrality (0.037) - this node is a cross-community bridge._
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

@@ -61,12 +61,12 @@ export const PISOS = [
         ],
     },
     {
-        id: 'ventas-shopify',
+        id: 'kodastore',
         numero: 3,
-        nombre: 'Ventas en línea · Shopify',
-        corto: 'Shopify',
-        token: '--color-piso-shopify',
-        resumen: 'La línea de venta en Shopify: catálogo, tienda, campañas, pedidos y envíos.',
+        nombre: 'KodaStore',
+        corto: 'KodaStore',
+        token: '--color-piso-kodastore',
+        resumen: 'KodaStore, la línea de venta en línea sobre Shopify: catálogo, tienda, campañas, pedidos y envíos.',
         equipo: [
             { agente: 'director-proyectos', foco: 'Catálogo, campañas y metas de venta' },
             { agente: 'desarrollador-frontend', foco: 'Tema de la tienda (Liquid)' },

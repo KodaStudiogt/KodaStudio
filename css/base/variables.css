@@ -46,7 +46,7 @@
     /* Color de cada piso del edificio (uno por línea de proyecto). */
     --color-piso-suite: var(--color-agente-finanzas);
     --color-piso-web: var(--color-agente-frontend);
-    --color-piso-shopify: var(--color-agente-backend);
+    --color-piso-kodastore: var(--color-agente-backend);
     --color-piso-robotica: var(--color-agente-robotica);
 
     /* Suelo de cada departamento: tono claro de su color. */

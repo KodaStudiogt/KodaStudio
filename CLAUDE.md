@@ -15,6 +15,7 @@ El equipo de agentes de IA vive en `.claude/agents/` (subagentes de Claude Code)
 El estudio tiene seis departamentos (Desarrollo, Diseño, Marketing, Finanzas, Operaciones y Legal) más la Dirección; cada agente pertenece a uno (`departamento` en `oficina/datos/agentes.js`).
 Cuando el usuario pida un proyecto nuevo, usa el agente `director-proyectos`: elige **solo los departamentos que el proyecto necesita**, desglosa en tareas, asígnalas a agentes de esos departamentos y registra el reparto (con `departamentos`) al principio de `oficina/datos/proyectos.js`.
 Todos los proyectos de clientes siguen la misma estructura: `documentacion/estructura-proyectos.md` (repo propio `KodaStudiogt/<Cliente>`, `docs/` por departamento, ramas `main` y `desarrollo/vN`, copia local en `proyectos/<cliente>/` que nunca se sube a este repo público).
+Agentes de apoyo al desarrollo (fuera de los departamentos): `explore` (Explore, Haiku, solo lectura), `implementer` (Sonnet, implementa y prueba tareas aprobadas), `vigilante-cambios`, `ejecutor-pruebas` y `revisor-errores`. El backend (`desarrollador-backend`) es **Codex**: delega en Codex CLI y revisa su resultado.
 La oficina en vivo es un Artifact de claude.ai («Oficina Koda Studio», en los artifacts del propietario; el enlace no se escribe en este repo porque es público): registra también el proyecto en su base de datos y, mientras los agentes trabajan, actualiza `agentes/<id>` (estado y actividad) y añade un documento a `actividad` en cada paso real. Nunca escribas actividad que no haya ocurrido.
 
 ## graphify
