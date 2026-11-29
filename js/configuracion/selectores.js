@@ -41,7 +41,9 @@ export const STATE_CLASSES = Object.freeze({
     hidden: "is-hidden",
     error: "has-error",
     pending: "is-pending",
-    scrolled: "is-scrolled"
+    scrolled: "is-scrolled",
+    /** En <html> mientras el menú móvil está abierto: bloquea el desplazamiento del fondo. */
+    menuOpen: "has-menu-open"
 });
 
 /** Umbral de IntersectionObserver para reveal (spec §3.1). */

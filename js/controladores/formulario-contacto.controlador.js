@@ -22,6 +22,7 @@ export function iniciarFormularioContacto() {
             return;
         }
         const kc_payload = kc_createContactPayload(kc_values);
+        kc_vista.ocultarMensaje();
         kc_vista.establecerOcupado(true);
         const kc_result = await kc_sendContactRequest(kc_payload);
         kc_vista.establecerOcupado(false);
@@ -29,7 +30,8 @@ export function iniciarFormularioContacto() {
             const kc_labels = kc_payload.selected_services.map((kc_service) => SERVICE_LABELS[kc_service]).join(", ");
             const kc_suffix = kc_labels ? ` sobre: ${kc_labels}` : "";
             kc_vista.ocultarFormulario();
-            kc_vista.mostrarMensaje(`Gracias, ${kc_payload.client_name}. Recibimos tu solicitud${kc_suffix}. Te escribiremos a ${kc_payload.client_email} en menos de 24 horas hábiles.`);
+            kc_vista.mostrarMensaje(`Gracias, ${kc_payload.client_name}. Recibimos tu solicitud${kc_suffix}. Te escribiremos a ${kc_payload.client_email} en menos de 24 horas hábiles.`, { permitirReinicio: true });
+            kc_vista.enfocarMensaje();
             return;
         }
         if (kc_result.status === 400 && kc_result.data.fields) {
@@ -41,16 +43,21 @@ export function iniciarFormularioContacto() {
                 kc_firstField ||= kc_form.elements[kc_nameField];
             });
             kc_vista.mostrarMensaje("Revisa los campos marcados.");
-            kc_firstField?.focus();
-        } else if (kc_result.status === 429) {
+            if (kc_firstField) kc_firstField.focus();
+            else kc_vista.enfocarMensaje();
+            return;
+        }
+        // En los errores se conserva lo escrito y no se ofrece «Enviar otra solicitud».
+        if (kc_result.status === 429) {
             kc_vista.mostrarMensaje("Recibimos varias solicitudes desde tu conexión. Intenta de nuevo en unos minutos.");
         } else if (kc_result.status === 502) {
-            kc_vista.mostrarMensaje("Tu solicitud quedó registrada, pero el correo no pudo salir. Intenta de nuevo o escríbenos por los medios de contacto de esta página.");
+            kc_vista.mostrarMensaje("Tu solicitud quedó registrada, pero el aviso por correo no pudo salir. No hace falta que la envíes de nuevo; si no te escribimos en 24 horas hábiles, contáctanos por los medios de esta página.");
         } else if (kc_result.status === 503) {
             kc_vista.mostrarMensaje("El envío de correo no está configurado todavía. Tu solicitud quedó registrada; escríbenos por los medios de contacto de esta página.");
         } else {
             kc_vista.mostrarMensaje("No pudimos enviar tu solicitud. Intenta de nuevo más tarde o escríbenos por los medios de contacto de esta página.");
         }
+        kc_vista.enfocarMensaje();
     });
     if (kc_resetButton) kc_resetButton.addEventListener("click", () => kc_vista.restablecer());
 }

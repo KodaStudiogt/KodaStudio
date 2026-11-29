@@ -9,14 +9,18 @@ export function crearVistaFormularioContacto() {
     const kc_submitButton = document.querySelector(DOM_SELECTORS.formSubmit);
     if (!kc_form || !kc_feedback || !kc_feedbackText) return null;
 
-    function mostrarMensaje(kc_message) {
+    /** «Enviar otra solicitud» vacía el formulario: solo se ofrece tras un envío correcto. */
+    function mostrarMensaje(kc_message, { permitirReinicio = false } = {}) {
         kc_feedbackText.textContent = kc_message;
+        kc_resetButton?.classList.toggle(STATE_CLASSES.hidden, !permitirReinicio);
         kc_feedback.classList.remove(STATE_CLASSES.hidden);
     }
     function ocultarMensaje() {
         kc_feedback.classList.add(STATE_CLASSES.hidden);
         kc_feedbackText.textContent = "";
     }
+    /** La caja de estado tiene tabindex="-1": recibe el foco cuando el botón de envío lo pierde. */
+    function enfocarMensaje() { kc_feedback.focus(); }
     function establecerError(kc_field, kc_message) {
         const kc_input = kc_form.elements[kc_field.name];
         if (!kc_input) return;
@@ -55,6 +59,7 @@ export function crearVistaFormularioContacto() {
         // selector-servicios.vista.js limpia las píldoras y su Set con este mismo botón.
         kc_form.classList.remove(STATE_CLASSES.hidden);
         ocultarMensaje();
+        kc_form.elements[FORM_FIELDS[0].name]?.focus();
     }
-    return { form: kc_form, resetButton: kc_resetButton, submitButton: kc_submitButton, leerValores, mostrarMensaje, ocultarMensaje, establecerError, establecerOcupado, ocultarFormulario, restablecer };
+    return { form: kc_form, resetButton: kc_resetButton, submitButton: kc_submitButton, leerValores, mostrarMensaje, ocultarMensaje, enfocarMensaje, establecerError, establecerOcupado, ocultarFormulario, restablecer };
 }

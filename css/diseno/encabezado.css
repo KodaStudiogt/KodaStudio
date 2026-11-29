@@ -1,7 +1,8 @@
 /**
  * css/diseno/encabezado.css
  * Barra superior oscura con línea fina (DESIGN.md · Navigation Bar) y menú
- * móvil a pantalla completa. El JS solo alterna .is-open y aria-expanded.
+ * móvil a pantalla completa. El JS alterna .is-open y aria-expanded en el
+ * menú, y .has-menu-open en <html> para bloquear el desplazamiento del fondo.
  */
 
 .navbar {
@@ -147,8 +148,14 @@
     z-index: 29;
     overflow-y: auto;
     padding: 1rem var(--kc-gutter) max(2rem, env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
     background: var(--surface-dark);
     color: var(--ink-on-dark);
+}
+
+/* Con el menú abierto el fondo no se desplaza (navegacion.vista.js pone la clase en <html>) */
+.has-menu-open {
+    overflow: hidden;
 }
 
 .mobile-menu.is-open {

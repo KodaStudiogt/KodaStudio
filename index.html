@@ -46,7 +46,8 @@
             </button>
         </nav>
 
-        <div class="mobile-menu" id="mobile-menu" data-js="mobile-menu">
+        <div class="mobile-menu" id="mobile-menu" data-js="mobile-menu"
+             role="dialog" aria-label="Menú de navegación">
             <ul class="mobile-menu__list">
                 <li><a class="mobile-menu__link" href="#inicio" data-js="nav-link"><span class="mobile-menu__index">00</span>Inicio</a></li>
                 <li><a class="mobile-menu__link" href="#esencia" data-js="nav-link"><span class="mobile-menu__index">01</span>Nosotros</a></li>
@@ -406,7 +407,7 @@
                             </button>
                         </form>
 
-                        <div class="contact-form__feedback is-hidden" data-js="form-feedback" role="status" aria-live="polite">
+                        <div class="contact-form__feedback is-hidden" data-js="form-feedback" role="status" aria-live="polite" tabindex="-1">
                             <p class="contact-form__feedback-text" data-js="feedback-text"></p>
                             <button class="button button--secondary" type="button" data-js="form-reset">Enviar otra solicitud</button>
                         </div>

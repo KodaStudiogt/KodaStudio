@@ -3,7 +3,8 @@
  * Adaptación por dispositivo. El tamaño de texto y los espacios ya escalan
  * con clamp(); aquí solo cambia la estructura.
  *   64rem → tablet
- *   48rem → móvil (coincide con DESKTOP_QUERY de navegacion.vista.js)
+ *   48rem → móvil, 768px incluidos. DESKTOP_QUERY de navegacion.vista.js es
+ *           el complemento exacto, "not all and (max-width: 48rem)": no se solapan.
  */
 
 /* ---------- Tablet ---------- */
