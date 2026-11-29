@@ -210,9 +210,9 @@
     "semantic_hash": "77813a9be37d0bf03819f3f4ad149593"
   },
   "vercel.json": {
-    "mtime": 1795919741.3907282,
-    "seen": 1795919774.351603,
-    "ast_hash": "cb0da9e744146ce21c468943ebfbe296",
+    "mtime": 1795920858.3903663,
+    "seen": 1795920870.0701153,
+    "ast_hash": "3261b1d3c577e383a8c2fa6dd17ebd05",
     "semantic_hash": ""
   },
   ".claude/CLAUDE.md": {
@@ -222,9 +222,9 @@
     "semantic_hash": "9b31786b637be3c13978bec4c2330752"
   },
   "CLAUDE.md": {
-    "mtime": 1795919739.998728,
-    "seen": 1795919774.3516335,
-    "ast_hash": "770c0d2448b3e2e4eb1c41cf0b863d7a",
+    "mtime": 1795920858.3927414,
+    "seen": 1795920870.0701303,
+    "ast_hash": "15d8be3f82bcccecf28e24c0af8de00a",
     "semantic_hash": ""
   },
   "README.md": {
@@ -258,9 +258,9 @@
     "semantic_hash": "74e43735699b26b2911048391fce3d2a"
   },
   "documentacion/changelog.md": {
-    "mtime": 1795919748.3144255,
-    "seen": 1795919774.351652,
-    "ast_hash": "c4d69902fe5548f7c278335457ce865e",
+    "mtime": 1795920869.1353846,
+    "seen": 1795920870.0701358,
+    "ast_hash": "e804816032480121ed04bf506ec316a3",
     "semantic_hash": ""
   },
   "documentacion/decisiones-de-d.md": {
@@ -336,9 +336,9 @@
     "semantic_hash": ""
   },
   "oficina/datos/proyectos.js": {
-    "mtime": 1795919434.80671,
-    "seen": 1795919774.3515708,
-    "ast_hash": "23a904d835299409b26ebc6a2d23af4c",
+    "mtime": 1795920858.3669639,
+    "seen": 1795920870.0701003,
+    "ast_hash": "9517b0b2a3ff9eb8e93cd467490881ab",
     "semantic_hash": ""
   },
   "oficina/js/camara.js": {
@@ -354,15 +354,15 @@
     "semantic_hash": ""
   },
   "oficina/js/escena.js": {
-    "mtime": 1795919675.5364664,
-    "seen": 1795919774.3515792,
-    "ast_hash": "b8b6748a24739326643513dcdff5bec8",
+    "mtime": 1795920758.663705,
+    "seen": 1795920870.0701053,
+    "ast_hash": "3f82a16cd3c9bf06fa4c1bcdaeac79b4",
     "semantic_hash": ""
   },
   "oficina/js/panel.js": {
-    "mtime": 1795919607.5387201,
-    "seen": 1795919774.351582,
-    "ast_hash": "2a52048d844fcac3ce31ce1b4313063e",
+    "mtime": 1795920758.6627512,
+    "seen": 1795920870.0701065,
+    "ast_hash": "858875f534e98c0cb5694e4e35ed3baa",
     "semantic_hash": ""
   },
   "oficina/js/principal.js": {
@@ -372,9 +372,9 @@
     "semantic_hash": ""
   },
   "oficina/oficina.css": {
-    "mtime": 1795919704.3545418,
-    "seen": 1795919774.3515875,
-    "ast_hash": "2e2abab9884452ee8c49a0f84be5047c",
+    "mtime": 1795920758.6644185,
+    "seen": 1795920870.0701106,
+    "ast_hash": "112037625a07270dd41b7a72c39537d4",
     "semantic_hash": ""
   },
   ".claude/agents/contenido-seo.md": {
@@ -432,15 +432,27 @@
     "semantic_hash": ""
   },
   "oficina/README.md": {
-    "mtime": 1795919738.082728,
-    "seen": 1795919774.3516784,
-    "ast_hash": "e9911d1dd4041cf56c9a1d654f7a3ef5",
+    "mtime": 1795920858.3913682,
+    "seen": 1795920870.0701435,
+    "ast_hash": "31066edfed3c56b252fec370f78f4099",
     "semantic_hash": ""
   },
   "oficina/index.html": {
     "mtime": 1795919449.8947108,
     "seen": 1795919774.3516812,
     "ast_hash": "167d6c9ad57f4640865cc668e1979e6d",
+    "semantic_hash": ""
+  },
+  "oficina/js/vivo.js": {
+    "mtime": 1795920780.67079,
+    "seen": 1795920870.0701091,
+    "ast_hash": "0baced1d6fb78825068e1f02740aca16",
+    "semantic_hash": ""
+  },
+  "oficina/en-vivo.html": {
+    "mtime": 1795920789.1587903,
+    "seen": 1795920870.0701444,
+    "ast_hash": "90f9a59131acac5712a0f859f6fa3c8e",
     "semantic_hash": ""
   }
 }

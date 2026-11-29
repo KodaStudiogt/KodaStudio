@@ -42,11 +42,12 @@
 - Nueve subagentes de Claude Code en `.claude/agents/`: dirección de proyectos, diseño UI, contenido y SEO, frontend, backend, QA y accesibilidad, seguridad, DevOps y documentación.
 - Página interna `oficina/` (Three.js r180 guardado en el repo por la CSP): sala en 3D, un robot por agente en su escritorio, ficha del agente, equipo y proyectos. Guía en `oficina/README.md`.
 - Primer proyecto registrado: los pendientes del README de la landing, repartidos entre los agentes.
-- Tokens `--color-agente-*` en `variables.css`; cabecera `X-Robots-Tag: noindex` para `/oficina` en `vercel.json`.
+- Tokens `--color-agente-*` en `variables.css`.
+- Versión en vivo y privada como Artifact de claude.ai (`oficina/en-vivo.html` + `js/vivo.js`), con base de datos en tiempo real (estado de cada agente, proyectos y actividad). `oficina/` queda fuera del despliegue de Vercel (`.vercelignore`).
 
 **Verificación.** Chromium (Playwright) a 1440 × 900 y 390 × 844 con la CSP de `vercel.json`: sin errores de consola ni bloqueos de CSP; selección de agente y de proyecto probadas.
 
-**Pendiente.** La página es pública aunque no esté indexada; si debe ser privada, hace falta protección en Vercel.
+**Pendiente.** Compartir el Artifact con la organización y con el socio desde su menú *Compartir*.
 
 ---
 

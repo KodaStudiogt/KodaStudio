@@ -125,6 +125,23 @@
     background: var(--color-bronze-light);
 }
 
+.etiqueta__actividad {
+    display: block;
+    max-width: 13rem;
+    margin-top: 0.3rem;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.3;
+    text-transform: none;
+    white-space: normal;
+    color: var(--ink-on-dark-muted);
+}
+
+.etiqueta.is-seleccionada .etiqueta__actividad {
+    color: var(--color-plum);
+}
+
 .etiqueta.is-trabajando .etiqueta__punto {
     animation: latido 1.4s ease-in-out infinite;
 }
@@ -382,7 +399,57 @@
     }
 }
 
+/* ============ En vivo ============ */
+.vivo__estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.vivo__estado::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-muted);
+}
+
+.vivo__estado.is-conectado::before {
+    background: var(--color-agente-backend);
+    animation: latido 1.4s ease-in-out infinite;
+}
+
+.vivo__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-height: 18rem;
+    overflow-y: auto;
+}
+
+.vivo__evento {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.15rem 0.5rem;
+    align-items: baseline;
+}
+
+.vivo__evento .punto {
+    grid-row: span 2;
+}
+
+.vivo__meta {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
 @media (max-width: 600px) {
+    .etiqueta__actividad {
+        display: none;
+    }
+
     .etiqueta {
         padding: 0.2rem 0.35rem;
         font-size: 0.5625rem;

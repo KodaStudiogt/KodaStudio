@@ -1,0 +1,57 @@
+<title>Oficina Koda Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="variables.css">
+<link rel="stylesheet" href="oficina.css">
+<style>
+    /* Página del Artifact privado. La oficina es un mundo de un solo tema (plum/linen). */
+    html, body { height: 100%; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--surface-dark); }
+    ul { margin: 0; padding: 0; list-style: none; }
+    h2, p { margin: 0; }
+    .oficina { height: 100%; }
+    .oficina__barra { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+</style>
+
+<div class="oficina">
+    <header class="oficina__barra">
+        <span class="oficina__marca">Koda Studio</span>
+        <p class="oficina__eyebrow">Oficina · Agentes de IA</p>
+        <p class="oficina__resumen" data-js="resumen">Cargando…</p>
+    </header>
+
+    <main class="oficina__cuerpo">
+        <section class="oficina__escena" aria-label="Vista 3D de la oficina">
+            <canvas class="oficina__lienzo" data-js="lienzo"></canvas>
+            <div class="oficina__etiquetas" data-js="etiquetas" aria-hidden="true"></div>
+            <p class="oficina__ayuda">Arrastra para girar · rueda o pellizco para acercar · toca un agente</p>
+            <p class="oficina__aviso" data-js="aviso" hidden>Tu navegador no puede mostrar la vista 3D. El equipo, los proyectos y la actividad siguen en el panel.</p>
+        </section>
+
+        <aside class="oficina__panel">
+            <section class="panel__bloque" aria-labelledby="titulo-vivo">
+                <p class="panel__eyebrow" id="titulo-vivo"><span class="vivo__estado" data-js="conexion">Conectando…</span></p>
+                <ul class="vivo__lista" data-js="actividad" aria-live="polite"></ul>
+            </section>
+
+            <section class="panel__bloque" aria-labelledby="titulo-agente">
+                <p class="panel__eyebrow">Agente</p>
+                <div data-js="detalle-agente"></div>
+            </section>
+
+            <section class="panel__bloque" aria-labelledby="titulo-equipo">
+                <p class="panel__eyebrow" id="titulo-equipo">Equipo</p>
+                <ul class="panel__equipo" data-js="lista-agentes"></ul>
+            </section>
+
+            <section class="panel__bloque" aria-labelledby="titulo-proyectos">
+                <p class="panel__eyebrow" id="titulo-proyectos">Proyectos</p>
+                <ul class="panel__proyectos" data-js="lista-proyectos"></ul>
+            </section>
+        </aside>
+    </main>
+</div>
+
+<script type="module" src="js/vivo.js"></script>

@@ -285,7 +285,10 @@ export function crearEscena({ lienzo, capaEtiquetas, agentes, alSeleccionar }) {
         const punto = document.createElement('span');
         punto.className = 'etiqueta__punto';
         punto.style.background = `var(${agente.token})`;
-        etiqueta.append(punto, agente.nombre);
+        const actividad = document.createElement('span');
+        actividad.className = 'etiqueta__actividad';
+        actividad.hidden = true;
+        etiqueta.append(punto, agente.nombre, actividad);
         capaEtiquetas.append(etiqueta);
         etiquetas.set(agente.id, etiqueta);
     });
@@ -394,6 +397,15 @@ export function crearEscena({ lienzo, capaEtiquetas, agentes, alSeleccionar }) {
             puestos.forEach((p, id) => {
                 p.trabajando = idsTrabajando.has(id);
                 etiquetas.get(id).classList.toggle('is-trabajando', p.trabajando);
+            });
+        },
+        /** Texto corto de lo que hace cada agente, como bocadillo sobre su cabeza. */
+        marcarActividad(textos) {
+            etiquetas.forEach((etiqueta, id) => {
+                const actividad = etiqueta.querySelector('.etiqueta__actividad');
+                const texto = textos.get(id) || '';
+                actividad.textContent = texto;
+                actividad.hidden = !texto;
             });
         },
         dibujarPizarra(proyectos) {

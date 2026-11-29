@@ -33,6 +33,8 @@ export function crearPanel({ raiz, agentes, proyectos, alElegirAgente, alElegirP
     const listaProyectos = raiz.querySelector('[data-js="lista-proyectos"]');
     const botones = new Map();
     const tarjetas = new Map();
+    lista.replaceChildren();
+    listaProyectos.replaceChildren();
 
     // Equipo.
     agentes.forEach((agente) => {

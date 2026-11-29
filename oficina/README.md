@@ -1,7 +1,26 @@
 # Oficina de agentes
 
 Vista 3D interna con los agentes de IA de Koda Studio y el reparto de proyectos.
-Se publica en `/oficina` (con `noindex`; no tiene enlace desde la landing).
+
+**Versión en vivo (privada):** <https://claude.ai/artifact/TQzi4fnpcaQUytG6VyQAA4>
+Es un Artifact de claude.ai: solo entra quien tenga acceso desde su menú *Compartir*.
+`oficina/` está en `.vercelignore`, así que **no** se publica en el sitio de Vercel.
+
+## En vivo
+
+`en-vivo.html` + `js/vivo.js` leen la base de datos del Artifact y repintan la escena al instante:
+
+| Colección | Documento | Campos |
+| --- | --- | --- |
+| `agentes` | `<id del agente>` | `estado` (`trabajando` · `disponible` · `bloqueado`), `actividad`, `proyecto`, `actualizado` |
+| `proyectos` | `<id del proyecto>` | `nombre`, `cliente`, `estado`, `prioridad`, `alta`, `resumen`, `orden`, `tareas[]` |
+| `actividad` | `a-<fecha>-<hora>` | `agente`, `texto`, `proyecto`, `momento` |
+
+Solo el propietario y los editores escriben (regla `write: admin`); el resto solo mira.
+Claude escribe ahí cada paso mientras los agentes trabajan: al empezar una tarea, al terminarla y si se bloquea.
+Para republicar tras cambiar código, publica `oficina/en-vivo.html` en esa misma URL con los mismos archivos de apoyo.
+
+`index.html` + `js/principal.js` es la versión estática (lee `datos/proyectos.js`) para probar en local.
 
 ## Cómo funciona
 

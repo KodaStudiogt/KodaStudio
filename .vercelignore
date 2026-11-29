@@ -5,3 +5,8 @@ documentacion/
 *.md
 .gitattributes
 .gitignore
+
+# La oficina de agentes es interna: se ve como Artifact privado de claude.ai, no en el sitio público.
+oficina/
+.claude/
+graphify-out/
