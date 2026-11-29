@@ -4,14 +4,16 @@
  *
  * Lee el estado de la base de datos del Artifact y lo pinta en tiempo real:
  *   agentes/<id>    { estado: 'trabajando' | 'disponible' | 'bloqueado', actividad, proyecto, actualizado }
- *   proyectos/<id>  { nombre, cliente, estado, prioridad, alta, resumen, orden, tareas: [{ agente, titulo, estado }] }
+ *   proyectos/<id>  { nombre, cliente, piso, estado, prioridad, alta, resumen, orden, tareas: [{ agente, titulo, estado }] }
  *   actividad/<id>  { agente, texto, proyecto, momento }
  * Solo Claude (como propietario) y los editores escriben; el resto solo mira.
  */
 
 import { AGENTES, DEPARTAMENTOS } from '../datos/agentes.js';
+import { PISOS } from '../datos/pisos.js';
 import { crearEscena } from './escena.js';
-import { crearPanel } from './panel.js';
+import { crearPanel, crearSelectorPisos } from './panel.js';
+import { pisoDeProyecto, pisoDelEstado, pisosDelAgente } from './pisos.js';
 
 const $ = (nombre) => document.querySelector(`[data-js="${nombre}"]`);
 const porId = new Map(AGENTES.map((a) => [a.id, a]));
@@ -20,12 +22,14 @@ const estado = {
     agentes: new Map(),
     proyectos: [],
     actividad: [],
+    piso: null,
     agente: null,
     proyecto: null,
 };
 
 let escena = null;
 let panel = null;
+let selector = null;
 
 function hace(momento) {
     const segundos = Math.max(0, (Date.now() - new Date(momento).getTime()) / 1000);
@@ -39,7 +43,7 @@ function hace(momento) {
 function pintarResumen() {
     const activos = estado.proyectos.filter((p) => p.estado === 'activo');
     const trabajando = [...estado.agentes.entries()].filter(([id, a]) => id !== 'claude' && a.estado === 'trabajando').length;
-    $('resumen').textContent = `${trabajando} de ${AGENTES.length - 1} agentes trabajando · ${activos.length} proyectos activos`;
+    $('resumen').textContent = `${PISOS.length} pisos · ${trabajando} de ${AGENTES.length - 1} agentes trabajando · ${activos.length} proyectos activos`;
 }
 
 function pintarPanel() {
@@ -48,6 +52,8 @@ function pintarPanel() {
         agentes: AGENTES,
         departamentos: DEPARTAMENTOS,
         proyectos: estado.proyectos,
+        pisos: PISOS,
+        piso: estado.piso,
         alElegirAgente: elegirAgente,
         alElegirProyecto: elegirProyecto,
     });
@@ -87,16 +93,34 @@ function pintarActividad() {
     });
 }
 
+function elegirPiso(id) {
+    estado.piso = id;
+    estado.agente = null;
+    estado.proyecto = null;
+    selector?.marcar(id);
+    escena?.verPiso(id);
+    pintarPanel();
+}
+
 function elegirAgente(id) {
+    if (id) {
+        const suyos = pisosDelAgente(id, estado.proyectos, PISOS, porId);
+        if (!suyos.includes(estado.piso)) {
+            const ocupado = pisoDelEstado(id, estado.agentes.get(id), estado.proyectos, PISOS);
+            const destino = suyos.includes(ocupado) ? ocupado : suyos[0];
+            if (destino) elegirPiso(destino);
+        }
+    }
     estado.agente = id;
     panel?.marcarAgente(id);
     escena?.seleccionar(id);
 }
 
 function elegirProyecto(id) {
+    const proyecto = estado.proyectos.find((p) => p.id === id);
+    if (proyecto && pisoDeProyecto(proyecto, PISOS) !== estado.piso) elegirPiso(pisoDeProyecto(proyecto, PISOS));
     estado.proyecto = id;
     panel?.marcarProyecto(id);
-    const proyecto = estado.proyectos.find((p) => p.id === id);
     escena?.resaltar(proyecto ? proyecto.tareas.map((t) => t.agente) : null, id);
 }
 
@@ -153,6 +177,8 @@ async function conectar() {
 }
 
 function iniciar() {
+    selector = crearSelectorPisos({ raiz: $('pisos'), pisos: PISOS, alElegir: elegirPiso });
+    selector.marcar(null);
     pintarPanel();
     pintarActividad();
     escena = crearEscena({
@@ -160,7 +186,9 @@ function iniciar() {
         capaEtiquetas: $('etiquetas'),
         agentes: AGENTES,
         departamentos: DEPARTAMENTOS,
+        pisos: PISOS,
         alSeleccionar: (id) => elegirAgente(id === estado.agente ? null : id),
+        alElegirPiso: elegirPiso,
     });
     if (!escena) $('aviso').hidden = false;
     else {
@@ -177,9 +205,12 @@ function iniciar() {
     }, 30000);
 
     document.addEventListener('keydown', (evento) => {
-        if (evento.key === 'Escape') {
+        if (evento.key !== 'Escape') return;
+        if (estado.agente || estado.proyecto) {
             elegirAgente(null);
             elegirProyecto(null);
+        } else if (estado.piso) {
+            elegirPiso(null);
         }
     });
 

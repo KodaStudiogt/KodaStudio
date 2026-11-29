@@ -81,23 +81,46 @@ export function crearCamaraOrbital(camara, elemento, { alHacerClic } = {}) {
         limitar();
     }, { passive: false });
 
+    let modo = 'edificio';
+    let alturaPiso = 0;
+    let altoEdificio = 0;
+
     return {
-        /** Acerca la cámara a un punto de la oficina. */
+        /** Acerca la cámara a un punto (con su altura, si la trae). */
         enfocar(punto, radio = 12) {
-            objetivoDeseado.set(punto.x, 0.6, punto.z);
+            objetivoDeseado.set(punto.x, (punto.y ?? 0) + 0.6, punto.z);
             deseado.radio = radio;
+            modo = 'foco';
             limitar();
         },
-        /** Vuelve a la vista general. */
-        general() {
-            objetivoDeseado.set(0, 0.6, 8);
+        /** Vista general de un piso, a la altura de su suelo. */
+        general(y = alturaPiso) {
+            alturaPiso = y;
+            objetivoDeseado.set(0, y + 0.6, 8);
             deseado.radio = radioGeneral;
+            if (deseado.phi > 0.95) deseado.phi = 0.7;
+            modo = 'general';
+            limitar();
         },
-        /** Aleja la vista general en pantallas estrechas para que quepa la sala. */
+        /** El edificio entero desde la calle. */
+        edificio(alto = altoEdificio) {
+            altoEdificio = alto;
+            objetivoDeseado.set(0, alto * 0.45, 0);
+            deseado.radio = radioGeneral * 1.3;
+            deseado.phi = 1.12;
+            modo = 'edificio';
+            limitar();
+        },
+        /** Aleja la vista general en pantallas estrechas para que quepa todo. */
         ajustarAspecto(aspecto) {
-            const enVistaGeneral = Math.abs(deseado.radio - radioGeneral) < 0.01;
             radioGeneral = Math.min(105, 70 * Math.max(1, 1.45 / aspecto) ** 0.5);
-            if (enVistaGeneral) deseado.radio = radioGeneral;
+            if (modo === 'general') deseado.radio = radioGeneral;
+            if (modo === 'edificio') deseado.radio = radioGeneral * 1.3;
+        },
+        /** Pone la cámara en su destino sin animar (al cargar). */
+        saltar() {
+            Object.assign(estado, deseado);
+            objetivo.copy(objetivoDeseado);
         },
         actualizar(suavizado = 0.12) {
             estado.theta += (deseado.theta - estado.theta) * suavizado;

@@ -25,19 +25,24 @@
             <img src="../recursos/imagenes/logo/logo-kodastudio-mark.webp" alt="" width="256" height="256" decoding="async">
             <span>Koda Studio</span>
         </a>
-        <p class="oficina__eyebrow">Oficina · Agentes de IA</p>
+        <p class="oficina__eyebrow">Edificio · Agentes de IA</p>
         <p class="oficina__resumen" data-js="resumen"></p>
     </header>
 
     <main class="oficina__cuerpo">
         <section class="oficina__escena" aria-label="Vista 3D de la oficina">
             <canvas class="oficina__lienzo" data-js="lienzo"></canvas>
+            <nav class="oficina__pisos" data-js="pisos" aria-label="Pisos del edificio"></nav>
             <div class="oficina__etiquetas" data-js="etiquetas" aria-hidden="true"></div>
-            <p class="oficina__ayuda">Arrastra para girar · rueda o pellizco para acercar · toca un agente</p>
+            <p class="oficina__ayuda">Elige un piso · arrastra para girar · rueda o pellizco para acercar · toca un agente</p>
             <p class="oficina__aviso" data-js="aviso" hidden>Tu navegador no puede mostrar la vista 3D. El equipo y los proyectos siguen en el panel.</p>
         </section>
 
         <aside class="oficina__panel">
+            <section class="panel__bloque" aria-labelledby="titulo-piso">
+                <div data-js="detalle-piso"></div>
+            </section>
+
             <section class="panel__bloque" aria-labelledby="titulo-agente">
                 <p class="panel__eyebrow">Agente</p>
                 <div data-js="detalle-agente">

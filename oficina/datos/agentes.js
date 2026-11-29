@@ -10,8 +10,9 @@
  * libre, en la sala de juntas. `claude` y `director-proyectos` son la
  * dirección y trabajan en la oficina central.
  *
- * Cada proyecto declara qué departamentos usa (`departamentos` en
- * proyectos.js): solo esos se encienden y solo sus agentes reciben tareas.
+ * El edificio tiene un piso por línea de proyecto (datos/pisos.js). Todos los
+ * pisos tienen estos seis departamentos, pero cada piso solo sienta a los
+ * agentes que su línea necesita.
  */
 
 export const DEPARTAMENTOS = [
@@ -82,6 +83,14 @@ export const AGENTES = [
         departamento: 'desarrollo',
         token: '--color-agente-devops',
         especialidades: ['Vercel', 'Ramas', 'Dominios', 'Checklist de publicación'],
+    },
+    {
+        id: 'ingeniero-robotica',
+        nombre: 'Robótica',
+        rol: 'Ingeniería robótica',
+        departamento: 'desarrollo',
+        token: '--color-agente-robotica',
+        especialidades: ['Mecánica', 'Electrónica', 'Firmware', 'Sensores y motores'],
     },
 
     // Diseño

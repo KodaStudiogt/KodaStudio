@@ -1,24 +1,24 @@
 # Graph Report - KodaStudio  (2026-11-29)
 
 ## Corpus Check
-- 82 files · ~53,421 words
+- 86 files · ~58,286 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: (none) 8, .toml 1, .example 1)
 
 ## Summary
-- 503 nodes · 766 edges · 49 communities (24 shown, 25 thin omitted)
-- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 81 edges (avg confidence: 0.86)
+- 536 nodes · 875 edges · 49 communities (23 shown, 26 thin omitted)
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 81 edges (avg confidence: 0.86)
 - Token cost: 634,000 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e63d2c41`
+- Built from commit: `453c8049`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - Landing page Koda Studio (index.html)
 - Controladores y selectores JS
-- Bitácora de cambios — Koda Studio
+- Estructura de los proyectos de clientes
 - Arquitectura MVC y flujo Git
 - escena.js
 - Identidad visual y secciones
@@ -35,7 +35,7 @@
 - Criterios de aceptación
 - Backlog del proyecto
 - Git flow
-- oficina/js/principal.js
+- crearEscena
 - D-02 Recepción del formulario
 - Plan de trabajo — Landing Koda Studio
 - Decisiones de D (registro)
@@ -45,19 +45,18 @@
 - Dominio remitente verificado en Resend (`CONTACT_FROM_EMAIL`)
 - DR-09 No tocar JavaScript ni contratos data-js / name
 - Bitácora de cambios — Koda Studio
-- crearVistaFormularioContacto
 
 ## God Nodes (most connected - your core abstractions)
-1. `crearEscena()` - 21 edges
+1. `crearEscena()` - 27 edges
 2. `Decisiones de D (registro)` - 19 edges
 3. `D-02 Recepción del formulario` - 15 edges
 4. `Landing page Koda Studio (index.html)` - 14 edges
 5. `Bitácora de cambios — Koda Studio` - 14 edges
 6. `Mandatory anti-conflict standard (D & A)` - 14 edges
 7. `Decisiones del rediseño CH-011` - 14 edges
-8. `Aviso de privacidad (borrador)` - 13 edges
-9. `kc_contact_requests` - 12 edges
-10. `crearVistaFormularioContacto()` - 11 edges
+8. `caja()` - 13 edges
+9. `crearPanel()` - 13 edges
+10. `leerToken()` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Work rules (7 rules)` --semantically_similar_to--> `Pre-commit checklist`  [INFERRED] [semantically similar]
@@ -66,10 +65,10 @@
   index.html → documentacion/decisiones-pendientes.md
 - `Formulario de contacto (data-js=contact-form)` --shares_data_with--> `Edge Function contact (Supabase)`  [INFERRED]
   index.html → documentacion/decisiones-pendientes.md
-- `Animations and micro-interactions` --implements--> `Scroll Reveal con IntersectionObserver`  [INFERRED]
-  README.md → documentacion/especificacion.md
 - `DR-08 Sección Proyectos con casos de ejemplo` --rationale_for--> `Sección #proyectos`  [INFERRED]
   documentacion/decisiones-rediseno.md → index.html
+- `Project folder structure` --references--> `Database data model (ER)`  [EXTRACTED]
+  README.md → base-de-datos/README.md
 
 ## Import Cycles
 - None detected.
@@ -87,19 +86,19 @@
 - **Koda visual system (Shelby structure + Koda palette)** — claude_koda_palette_rule, documentacion_design_shelby_style, documentacion_estandar_css_variables, claude_band_classes [INFERRED 0.85]
 - **Koda Studio Logo Asset Family** — recursos_imagenes_logo_logo_kodastudio_embossed_logo_mockup, recursos_imagenes_logo_logo_kodastudio_mark_logo_mark, recursos_imagenes_logo_logo_kodastudio_wordmark_logo [INFERRED 0.95]
 
-## Communities (49 total, 25 thin omitted)
+## Communities (49 total, 26 thin omitted)
 
 ### Community 0 - "Landing page Koda Studio (index.html)"
 Cohesion: 0.15
 Nodes (12): SERVICE_LABELS / data-service-value, Formulario de contacto (data-js=contact-form), Sección #contacto, Sección #esencia (Nosotros), Pie de página #footer, Honeypot kc_website_hp, Landing page Koda Studio (index.html), Menú móvil #mobile-menu (+4 more)
 
 ### Community 1 - "Controladores y selectores JS"
-Cohesion: 0.09
-Nodes (28): CONTACT_ENDPOINT, CONTACT_TIMEOUT_MS, DOM_SELECTORS, FORM_FIELDS, REVEAL_THRESHOLD, STATE_CLASSES, iniciarFormularioContacto(), iniciarNavegacion() (+20 more)
+Cohesion: 0.07
+Nodes (32): CONTACT_ENDPOINT, CONTACT_TIMEOUT_MS, DOM_SELECTORS, FORM_FIELDS, REVEAL_THRESHOLD, STATE_CLASSES, iniciarFormularioContacto(), iniciarNavegacion() (+24 more)
 
-### Community 2 - "Bitácora de cambios — Koda Studio"
-Cohesion: 0.13
-Nodes (18): Sprint 1 - Identidad visual y acabado, T-12 Medallon tactil e isotipo vectorial SVG, Sistema de bandas a sangre (band--dark/plum/light/light-alt), CH-004 Logotipo oficial en la interfaz, CH-011 Rediseño con DESIGN.md, sección Proyectos y móvil, Sección #proyectos con casos de ejemplo, Dirección de Arte y Design Tokens, Sección Nuestra Esencia (#esencia) (+10 more)
+### Community 2 - "Estructura de los proyectos de clientes"
+Cohesion: 0.25
+Nodes (7): 1. Dónde vive cada proyecto, 2. Ramas, 3. Estructura del repositorio, 4. Nombres, 5. Reglas comunes, Código de un sitio web estático (stack habitual de Koda), Estructura de los proyectos de clientes
 
 ### Community 3 - "Arquitectura MVC y flujo Git"
 Cohesion: 0.07
@@ -107,7 +106,7 @@ Nodes (29): Convencion de commits (feat, fix, style, refactor, docs, test), Deci
 
 ### Community 4 - "escena.js"
 Cohesion: 0.06
-Nodes (34): crearCamaraOrbital(), leerToken(), caja(), CENTRAL, construirArbol(), construirCoche(), construirEdificio(), construirEscritorio() (+26 more)
+Nodes (32): crearCamaraOrbital(), leerToken(), caja(), CENTRAL, construirArbol(), construirCascaron(), construirCoche(), construirEntrada() (+24 more)
 
 ### Community 5 - "Identidad visual y secciones"
 Cohesion: 0.09
@@ -145,9 +144,9 @@ Nodes (6): Koda Studio Logo (embossed mockup on linen), KC Monogram with </> Cod
 Cohesion: 1.00
 Nodes (3): Sprint 4 - QA y publicacion, T-44 Deploy, dominio, HTTPS y buzon del correo, T-46 PR develop -> main y tag v1.0.0
 
-### Community 22 - "oficina/js/principal.js"
-Cohesion: 0.15
-Nodes (22): AGENTES, DEPARTAMENTOS, PROYECTOS, crearPanel(), pintarDetalle(), el(), ETIQUETA_ESTADO, punto() (+14 more)
+### Community 22 - "crearEscena"
+Cohesion: 0.09
+Nodes (46): AGENTES, DEPARTAMENTOS, PISO_POR_DEFECTO, PISOS, PROYECTOS, crearEscena(), actualizar(), animar() (+38 more)
 
 ### Community 23 - "D-02 Recepción del formulario"
 Cohesion: 0.21
@@ -178,12 +177,8 @@ Cohesion: 0.40
 Nodes (3): Contrato de campos del formulario (client_name, client_email, selected_services, project_message, kc_website_hp), Mapa de propiedad de archivos (D / A / compartido), Contratos respetados (data-js, name, CSP vercel.json)
 
 ### Community 40 - "Bitácora de cambios — Koda Studio"
-Cohesion: 0.09
-Nodes (32): Database data model (ER), kc_clients, kc_contact_request_services, kc_contact_requests, kc_project_services, kc_projects, kc_services, Mapeo ramas -> User Histories (US-01 a US-04) (+24 more)
-
-### Community 41 - "crearVistaFormularioContacto"
-Cohesion: 0.28
-Nodes (4): crearVistaFormularioContacto(), establecerError(), ocultarMensaje(), restablecer()
+Cohesion: 0.06
+Nodes (50): Database data model (ER), kc_clients, kc_contact_request_services, kc_contact_requests, kc_project_services, kc_projects, kc_services, Mapeo ramas -> User Histories (US-01 a US-04) (+42 more)
 
 ## Ambiguous Edges - Review These
 - `Radius and shadow tokens (--radius-card 24px, --shadow-card...)` → `Border radius (4px / 10px, never above 12px)`  [AMBIGUOUS]
@@ -193,22 +188,22 @@ Nodes (4): crearVistaFormularioContacto(), establecerError(), ocultarMensaje(), 
 
 ## Knowledge Gaps
 - **54 isolated node(s):** `Sección #esencia (Nosotros)`, `Pie de página #footer`, `Sección #servicios`, `Cinta de servicios (ticker)`, `graphify skill trigger (/graphify)` (+49 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 191 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **25 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 199 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **26 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `D-02 Recepción del formulario` connect `D-02 Recepción del formulario` to `Bitácora de cambios — Koda Studio`, `Plan de trabajo — Landing Koda Studio`, `DR-09 No tocar JavaScript ni contratos data-js / name`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+  _High betweenness centrality (0.054) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `crearEscena()` (e.g. with `actualizar()` and `ajustarTamano()`) actually correct?**
   _`crearEscena()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Sección #esencia (Nosotros)`, `Pie de página #footer`, `Sección #servicios` to the rest of the system?**
   _54 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Controladores y selectores JS` be split into smaller, more focused modules?**
-  _Cohesion score 0.09343200740055504 - nodes in this community are weakly interconnected._
-- **Why does `CH-001 Alineación con la especificación y el estándar` connect `Bitácora de cambios — Koda Studio` to `Bitácora de cambios — Koda Studio`, `D-02 Recepción del formulario`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+  _Cohesion score 0.07402597402597402 - nodes in this community are weakly interconnected._
+- **Why does `CH-001 Alineación con la especificación y el estándar` connect `Bitácora de cambios — Koda Studio` to `D-02 Recepción del formulario`?**
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

@@ -18,15 +18,16 @@
 <div class="oficina">
     <header class="oficina__barra">
         <span class="oficina__marca">Koda Studio</span>
-        <p class="oficina__eyebrow">Oficina · Agentes de IA</p>
+        <p class="oficina__eyebrow">Edificio · Agentes de IA</p>
         <p class="oficina__resumen" data-js="resumen">Cargando…</p>
     </header>
 
     <main class="oficina__cuerpo">
         <section class="oficina__escena" aria-label="Vista 3D de la oficina">
             <canvas class="oficina__lienzo" data-js="lienzo"></canvas>
+            <nav class="oficina__pisos" data-js="pisos" aria-label="Pisos del edificio"></nav>
             <div class="oficina__etiquetas" data-js="etiquetas" aria-hidden="true"></div>
-            <p class="oficina__ayuda">Arrastra para girar · rueda o pellizco para acercar · toca un agente</p>
+            <p class="oficina__ayuda">Elige un piso · arrastra para girar · rueda o pellizco para acercar · toca un agente</p>
             <p class="oficina__aviso" data-js="aviso" hidden>Tu navegador no puede mostrar la vista 3D. El equipo, los proyectos y la actividad siguen en el panel.</p>
         </section>
 
@@ -34,6 +35,10 @@
             <section class="panel__bloque" aria-labelledby="titulo-vivo">
                 <p class="panel__eyebrow" id="titulo-vivo"><span class="vivo__estado" data-js="conexion">Conectando…</span></p>
                 <ul class="vivo__lista" data-js="actividad" aria-live="polite"></ul>
+            </section>
+
+            <section class="panel__bloque" aria-labelledby="titulo-piso">
+                <div data-js="detalle-piso"></div>
             </section>
 
             <section class="panel__bloque" aria-labelledby="titulo-agente">

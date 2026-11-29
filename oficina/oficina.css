@@ -227,6 +227,72 @@
     display: none;
 }
 
+/* ============ Pisos (botonera de ascensor) ============ */
+.oficina__pisos {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.4rem;
+    border: var(--border-dark);
+    border-radius: var(--radius-card);
+    background: var(--surface-dark);
+}
+
+.piso-boton {
+    --color-piso: var(--color-bronze);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 2.75rem;
+    padding: 0.3rem 0.7rem 0.3rem 0.3rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: var(--ink-on-dark);
+    font: 500 0.6875rem/1 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--transition-base);
+}
+
+.piso-boton:hover {
+    background: var(--color-plum);
+}
+
+.piso-boton[aria-pressed="true"] {
+    background: var(--color-linen);
+    color: var(--color-plum-dark);
+}
+
+.piso-boton__numero {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-badge);
+    background: var(--color-piso);
+    color: var(--color-plum-dark);
+    font-weight: 700;
+    font-size: 0.8125rem;
+}
+
+.etiqueta--piso {
+    --color-piso: var(--color-bronze);
+    border-color: var(--color-piso);
+    border-left-width: 0.5rem;
+}
+
+.etiqueta--sala.is-vacia {
+    background: var(--surface-dark);
+    color: var(--ink-on-dark-muted);
+}
+
 /* ============ Panel lateral ============ */
 .oficina__panel {
     display: flex;
@@ -280,6 +346,28 @@
 }
 
 .insignia--alta { border-color: var(--color-plum); }
+.insignia--apagada { color: var(--color-muted); border-style: dashed; }
+.insignia--actual { border-color: var(--color-plum); background: var(--surface-light-alt); }
+
+.panel__foco {
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius-badge);
+    background: var(--surface-light-alt);
+}
+
+.panel__pisos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.panel__piso {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    align-items: center;
+}
 .insignia--hecho { color: var(--color-muted); }
 
 .punto {
@@ -322,6 +410,10 @@
     background: var(--color-plum);
     color: var(--color-linen);
     border-color: var(--color-plum);
+}
+
+.boton-agente--refuerzo {
+    border-style: dashed;
 }
 
 .boton-agente__carga {
@@ -421,6 +513,17 @@
 }
 
 /* ============ Adaptable ============ */
+@media (min-width: 901px) {
+    /* La escena ocupa la ventana; el panel se desplaza por dentro. */
+    .oficina {
+        height: 100dvh;
+    }
+
+    .oficina__cuerpo {
+        grid-template-rows: minmax(0, 1fr);
+    }
+}
+
 @media (max-width: 900px) {
     .oficina__cuerpo {
         grid-template-columns: 1fr;
@@ -504,6 +607,24 @@
     }
 
     .oficina__ayuda {
+        display: none;
+    }
+
+    .oficina__pisos {
+        top: 0.5rem;
+        left: 0.5rem;
+        right: 0.5rem;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .piso-boton {
+        flex: 1;
+        justify-content: center;
+        padding: 0.3rem;
+    }
+
+    .piso-boton__nombre {
         display: none;
     }
 }

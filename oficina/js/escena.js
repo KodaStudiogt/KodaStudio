@@ -1,18 +1,24 @@
 /**
  * oficina/js/escena.js
- * Koda Studio en 3D: el edificio en su calle y, dentro, la empresa.
+ * Koda Studio en 3D: un edificio en su calle con un piso por línea de proyecto.
  *
  * Exterior: calle con dos carriles y coches, aceras, paso de cebra,
  * farolas, árboles, un parque enfrente y edificios vecinos.
- * Interior (sin techo, para verlo desde arriba):
+ * Edificio: un piso por cada entrada de datos/pisos.js, de abajo arriba.
+ * Todos los pisos tienen la misma planta (sin techo, para verla desde arriba):
  *   - Seis departamentos, tres a cada lado: Desarrollo, Diseño, Marketing
- *     (izquierda) y Finanzas, Operaciones, Legal (derecha). Cada agente
- *     tiene su escritorio en su departamento.
+ *     (izquierda) y Finanzas, Operaciones, Legal (derecha).
  *   - Oficina central (Claude y Dirección) al fondo, en el centro.
- *   - Sala de juntas en el centro, con el tablero de tareas.
- *   - Recepción y entrada en la fachada.
- * Un departamento se enciende solo si algún proyecto activo lo usa.
- * Los agentes caminan: trabajando, a su escritorio; libres, a la sala de juntas.
+ *   - Sala de juntas en el centro, con el tablero de tareas de ese piso.
+ *   - Recepción en la planta baja; ascensor en los demás pisos.
+ * En cada piso solo hay escritorio y robot para los agentes de su equipo
+ * (js/pisos.js): un departamento sin agentes en ese piso queda apagado.
+ *
+ * Vistas: «edificio» (todos los pisos cerrados, se elige uno) y «piso»
+ * (los de abajo cerrados, el elegido abierto y los de arriba solo como
+ * estructura, para verlo desde arriba).
+ * Los agentes caminan: trabajando en un proyecto de ese piso, a su
+ * escritorio; libres, a la sala de juntas de ese piso.
  * Estilo plano (flat shading, sin sombras) según documentacion/DESIGN.md.
  */
 
@@ -43,6 +49,10 @@ import {
 
 import { leerToken } from './colores.js';
 import { crearCamaraOrbital } from './camara.js';
+import { equipoDelPiso, pisoDelEstado, proyectosDelPiso } from './pisos.js';
+
+/** Alto de cada piso, de suelo a suelo. */
+const ALTO_PISO = 4.2;
 
 /* ============ Planta ============ */
 const ALTO_MURO = 3.4;
@@ -303,8 +313,9 @@ function construirMaceta(grupo, mats, x, z) {
     grupo.add(copa);
 }
 
-function construirEdificio(escena, departamentos) {
-    const mats = {
+/* ============ Edificio ============ */
+function materialesEdificio() {
+    return {
         suelo: material('--color-linen-dark'),
         pared: material('--color-linen'),
         tabique: material('--color-plum-light'),
@@ -315,103 +326,200 @@ function construirEdificio(escena, departamentos) {
         silla: material('--color-plum'),
         hojas: material('--color-cesped-oscuro'),
         alfombra: material('--color-linen-light'),
+        ventana: material('--color-vidrio'),
         vidrio: new MeshLambertMaterial({ color: new Color(leerToken('--color-vidrio')), transparent: true, opacity: 0.32 }),
+        // Pisos de arriba en la vista de piso: solo su estructura, casi transparente.
+        fantasma: new MeshLambertMaterial({ color: new Color(leerToken('--color-vidrio')), transparent: true, opacity: 0.16, depthWrite: false }),
+        estructura: new MeshLambertMaterial({ color: new Color(leerToken('--color-plum')), transparent: true, opacity: 0.45, depthWrite: false }),
         claude: material('--color-agente-claude'),
     };
-    const edificio = new Group();
-    escena.add(edificio);
-    const { x0, x1, z0, z1 } = EDIFICIO;
+}
 
-    // Suelo y fachadas: fondo e izquierda enteras; derecha y frente bajas con cristal.
-    edificio.add(caja(x1 - x0, 0.2, z1 - z0, mats.suelo, 0, 0, (z0 + z1) / 2));
-    muro(edificio, mats.pared, { x0, z0, x1, z1: z0, alto: ALTO_MURO, grosor: 0.25 });
-    muro(edificio, mats.pared, { x0, z0, x1: x0, z1, alto: ALTO_MURO, grosor: 0.25 });
-    edificio.add(caja(x1 - x0, 0.6, 0.28, mats.zocalo, 0, 0.3, z0 + 0.02));
-    edificio.add(caja(0.28, 0.6, z1 - z0, mats.zocalo, x0 + 0.02, 0.3, (z0 + z1) / 2));
-    muro(edificio, mats.zocalo, { x0: x1, z0, x1, z1, alto: 0.9, grosor: 0.25 });
-    muro(edificio, mats.vidrio, { x0: x1, z0, x1, z1, alto: 2.3, y: 0.9, grosor: 0.06 });
-    muro(edificio, mats.zocalo, { x0, z0: z1, x1, z1, alto: 0.9, grosor: 0.25, huecos: [0], ancho: 3.2 });
-    muro(edificio, mats.vidrio, { x0, z0: z1, x1, z1, alto: 2.3, y: 0.9, grosor: 0.06, huecos: [0], ancho: 3.2 });
-
-    // Marquesina con el letrero sobre la entrada.
+/** Marquesina con el letrero sobre la entrada de la planta baja. */
+function construirEntrada(grupo, mats) {
+    const { z1 } = EDIFICIO;
     const letrero = lienzoTextura(1024, 256);
-    edificio.add(caja(7.4, 0.14, 2.4, mats.zocalo, 0, 3.4, z1 + 1.0));
-    edificio.add(caja(0.14, 3.4, 0.14, mats.oscuro, -3.5, 1.7, z1 + 2.1));
-    edificio.add(caja(0.14, 3.4, 0.14, mats.oscuro, 3.5, 1.7, z1 + 2.1));
-    edificio.add(caja(7.2, 1.9, 0.1, mats.zocalo, 0, 4.35, z1 + 2.13));
+    grupo.add(caja(7.4, 0.14, 2.4, mats.zocalo, 0, 3.4, z1 + 1.0));
+    grupo.add(caja(0.14, 3.4, 0.14, mats.oscuro, -3.5, 1.7, z1 + 2.1));
+    grupo.add(caja(0.14, 3.4, 0.14, mats.oscuro, 3.5, 1.7, z1 + 2.1));
+    grupo.add(caja(7.2, 1.9, 0.1, mats.zocalo, 0, 4.35, z1 + 2.13));
     const cartel = new Mesh(new PlaneGeometry(7, 1.75), new MeshBasicMaterial({ map: letrero.textura }));
     cartel.position.set(0, 4.35, z1 + 2.2);
-    edificio.add(cartel);
-    [-5, 5].forEach((dx) => construirMaceta(edificio, mats, dx, z1 + 1.6));
+    grupo.add(cartel);
+    [-5, 5].forEach((dx) => construirMaceta(grupo, mats, dx, z1 + 1.6));
+    return letrero;
+}
 
-    // Departamentos.
+/**
+ * Fachada cerrada de un piso: se ve desde fuera (vista de edificio y pisos
+ * de abajo). Lleva banda de ventanas y el cartel con el número y el nombre.
+ */
+function construirCascaron(cascaron, mats, { planta, ultimo }) {
+    const { x0, x1, z0, z1 } = EDIFICIO;
+    const cz = (z0 + z1) / 2;
+    const alto = ALTO_PISO;
+    const puerta = planta ? [0] : [];
+
+    muro(cascaron, mats.pared, { x0, z0, x1, z1: z0, alto, grosor: 0.25 });
+    muro(cascaron, mats.pared, { x0, z0, x1: x0, z1, alto, grosor: 0.25 });
+    muro(cascaron, mats.pared, { x0: x1, z0, x1, z1, alto, grosor: 0.25 });
+    if (planta) {
+        muro(cascaron, mats.pared, { x0, z0: z1, x1, z1, alto: 2.8, grosor: 0.25, huecos: puerta, ancho: 3.2 });
+        muro(cascaron, mats.pared, { x0, z0: z1, x1, z1, alto: alto - 2.8, y: 2.8, grosor: 0.25 });
+    } else {
+        muro(cascaron, mats.pared, { x0, z0: z1, x1, z1, alto, grosor: 0.25 });
+    }
+
+    // Banda de ventanas con montantes.
+    const banda = { alto: 1.7, y: 1.2 };
+    muro(cascaron, mats.ventana, { x0: x0 + 0.6, z0: z1 + 0.14, x1: x1 - 0.6, z1: z1 + 0.14, ...banda, grosor: 0.06, huecos: puerta, ancho: 3.8 });
+    muro(cascaron, mats.ventana, { x0: x0 + 0.6, z0: z0 - 0.14, x1: x1 - 0.6, z1: z0 - 0.14, ...banda, grosor: 0.06 });
+    muro(cascaron, mats.ventana, { x0: x0 - 0.14, z0: z0 + 0.6, x1: x0 - 0.14, z1: z1 - 0.6, ...banda, grosor: 0.06 });
+    muro(cascaron, mats.ventana, { x0: x1 + 0.14, z0: z0 + 0.6, x1: x1 + 0.14, z1: z1 - 0.6, ...banda, grosor: 0.06 });
+    for (let x = x0 + 3; x < x1 - 2; x += 3) {
+        if (!(planta && Math.abs(x) < 2.2)) cascaron.add(caja(0.16, banda.alto, 0.12, mats.zocalo, x, banda.y + banda.alto / 2, z1 + 0.18));
+        cascaron.add(caja(0.16, banda.alto, 0.12, mats.zocalo, x, banda.y + banda.alto / 2, z0 - 0.18));
+    }
+    for (let z = z0 + 3; z < z1 - 2; z += 3) {
+        cascaron.add(caja(0.12, banda.alto, 0.16, mats.zocalo, x0 - 0.18, banda.y + banda.alto / 2, z));
+        cascaron.add(caja(0.12, banda.alto, 0.16, mats.zocalo, x1 + 0.18, banda.y + banda.alto / 2, z));
+    }
+
+    // Losa entre pisos (y azotea en el último).
+    cascaron.add(caja(x1 - x0 + 0.4, 0.35, z1 - z0 + 0.4, mats.zocalo, 0, alto - 0.175, cz));
+    if (ultimo) {
+        cascaron.add(caja(x1 - x0 + 0.6, 0.5, 0.3, mats.zocalo, 0, alto + 0.25, z1 + 0.05));
+        cascaron.add(caja(x1 - x0 + 0.6, 0.5, 0.3, mats.zocalo, 0, alto + 0.25, z0 - 0.05));
+        cascaron.add(caja(0.3, 0.5, z1 - z0 + 0.6, mats.zocalo, x0 - 0.05, alto + 0.25, cz));
+        cascaron.add(caja(0.3, 0.5, z1 - z0 + 0.6, mats.zocalo, x1 + 0.05, alto + 0.25, cz));
+        cascaron.add(caja(4, 1.4, 3, mats.tabique, 9, alto + 0.7, -7)); // cuarto de máquinas
+    }
+
+    // Cartel del piso en la fachada.
+    const cartel = lienzoTextura(1024, 160);
+    const placa = new Mesh(new PlaneGeometry(9, 1.4), new MeshBasicMaterial({ map: cartel.textura }));
+    placa.position.set(x0 + 6.2, 3.45, z1 + 0.15);
+    cascaron.add(placa);
+    return cartel;
+}
+
+/** Pisos de arriba en la vista de piso: losa, pilares y un cristal al fondo. */
+function construirFantasma(fantasma, mats) {
+    const { x0, x1, z0, z1 } = EDIFICIO;
+    const cz = (z0 + z1) / 2;
+    const alto = ALTO_PISO;
+    const y = alto - 0.15;
+    fantasma.add(caja(x1 - x0 + 0.4, 0.3, 0.4, mats.estructura, 0, y, z0));
+    fantasma.add(caja(x1 - x0 + 0.4, 0.3, 0.4, mats.estructura, 0, y, z1));
+    fantasma.add(caja(0.4, 0.3, z1 - z0, mats.estructura, x0, y, cz));
+    fantasma.add(caja(0.4, 0.3, z1 - z0, mats.estructura, x1, y, cz));
+    [[x0, z0], [x1, z0], [x0, z1], [x1, z1]].forEach(([x, z]) => fantasma.add(caja(0.35, alto, 0.35, mats.estructura, x, alto / 2, z)));
+    fantasma.add(caja(x1 - x0, alto - 0.3, 0.06, mats.fantasma, 0, (alto - 0.3) / 2, z0));
+}
+
+/** Un piso completo: interior abierto, fachada cerrada y estructura. */
+function construirPiso({ indice, total, piso, departamentos, mats }) {
+    const planta = indice === 0;
+    const grupo = new Group();
+    grupo.position.y = indice * ALTO_PISO;
+    const interior = new Group();
+    const cascaron = new Group();
+    const fantasma = new Group();
+    grupo.add(interior, cascaron, fantasma);
+    const { x0, x1, z0, z1 } = EDIFICIO;
+    const puerta = planta ? [0] : [];
+
+    // Suelo y muros: fondo e izquierda enteros; derecha y frente bajos con cristal.
+    interior.add(caja(x1 - x0, 0.2, z1 - z0, mats.suelo, 0, 0, (z0 + z1) / 2));
+    muro(interior, mats.pared, { x0, z0, x1, z1: z0, alto: ALTO_MURO, grosor: 0.25 });
+    muro(interior, mats.pared, { x0, z0, x1: x0, z1, alto: ALTO_MURO, grosor: 0.25 });
+    interior.add(caja(x1 - x0, 0.6, 0.28, mats.zocalo, 0, 0.3, z0 + 0.02));
+    interior.add(caja(0.28, 0.6, z1 - z0, mats.zocalo, x0 + 0.02, 0.3, (z0 + z1) / 2));
+    muro(interior, mats.zocalo, { x0: x1, z0, x1, z1, alto: 0.9, grosor: 0.25 });
+    muro(interior, mats.vidrio, { x0: x1, z0, x1, z1, alto: 2.3, y: 0.9, grosor: 0.06 });
+    muro(interior, mats.zocalo, { x0, z0: z1, x1, z1, alto: 0.9, grosor: 0.25, huecos: puerta, ancho: 3.2 });
+    muro(interior, mats.vidrio, { x0, z0: z1, x1, z1, alto: 2.3, y: 0.9, grosor: 0.06, huecos: puerta, ancho: 3.2 });
+
+    // Departamentos: los escritorios se ponen al sentar a cada agente.
     const salas = new Map();
     SALAS_DEPARTAMENTO.forEach((s) => {
         const info = departamentos.find((d) => d.id === s.id);
         const colorDepto = new Color(leerToken(info.token));
-        muro(edificio, mats.tabique, { x0: s.muroX, z0: s.z0, x1: s.muroX, z1: s.z1, alto: ALTO_TABIQUE, huecos: [s.puertaZ] });
+        muro(interior, mats.tabique, { x0: s.muroX, z0: s.z0, x1: s.muroX, z1: s.z1, alto: ALTO_TABIQUE, huecos: [s.puertaZ] });
         const alfombra = caja(s.x1 - s.x0 - 1.4, 0.02, s.z1 - s.z0 - 1.2,
             new MeshLambertMaterial({ color: colorDepto.clone(), flatShading: true }), s.centro.x, 0.11, s.centro.z);
-        edificio.add(alfombra);
-        // Lámpara colgante: se enciende si el departamento está en un proyecto activo.
+        interior.add(alfombra);
         const lamparaMat = new MeshBasicMaterial({ color: new Color(leerToken('--color-charcoal')) });
-        edificio.add(caja(7.5, 0.1, 0.35, lamparaMat, s.centro.x, 3.0, s.centro.z));
-        edificio.add(caja(0.03, 0.4, 0.03, mats.oscuro, s.centro.x - 3.5, 3.25, s.centro.z));
-        edificio.add(caja(0.03, 0.4, 0.03, mats.oscuro, s.centro.x + 3.5, 3.25, s.centro.z));
-        const escritorios = s.escritorios.map((e) => {
-            const escritorio = construirEscritorio(mats, e.x, e.z);
-            edificio.add(escritorio.grupo);
-            return escritorio;
-        });
-        construirMaceta(edificio, mats, s.lado < 0 ? s.x0 + 0.8 : s.x1 - 0.8, s.z0 + 0.8);
-        salas.set(s.id, { ...s, alfombra, lamparaMat, colorDepto, muebles: escritorios });
+        interior.add(caja(7.5, 0.1, 0.35, lamparaMat, s.centro.x, 3.0, s.centro.z));
+        interior.add(caja(0.03, 0.4, 0.03, mats.oscuro, s.centro.x - 3.5, 3.25, s.centro.z));
+        interior.add(caja(0.03, 0.4, 0.03, mats.oscuro, s.centro.x + 3.5, 3.25, s.centro.z));
+        construirMaceta(interior, mats, s.lado < 0 ? s.x0 + 0.8 : s.x1 - 0.8, s.z0 + 0.8);
+        salas.set(s.id, { ...s, nombre: info.nombre, alfombra, lamparaMat, colorDepto, muebles: [] });
     });
-    muro(edificio, mats.tabique, { x0, z0: -4.67, x1: -7, z1: -4.67, alto: ALTO_TABIQUE });
-    muro(edificio, mats.tabique, { x0, z0: 2.67, x1: -7, z1: 2.67, alto: ALTO_TABIQUE });
-    muro(edificio, mats.tabique, { x0: 7, z0: -4.67, x1, z1: -4.67, alto: ALTO_TABIQUE });
-    muro(edificio, mats.tabique, { x0: 7, z0: 2.67, x1, z1: 2.67, alto: ALTO_TABIQUE });
+    muro(interior, mats.tabique, { x0, z0: -4.67, x1: -7, z1: -4.67, alto: ALTO_TABIQUE });
+    muro(interior, mats.tabique, { x0, z0: 2.67, x1: -7, z1: 2.67, alto: ALTO_TABIQUE });
+    muro(interior, mats.tabique, { x0: 7, z0: -4.67, x1, z1: -4.67, alto: ALTO_TABIQUE });
+    muro(interior, mats.tabique, { x0: 7, z0: 2.67, x1, z1: 2.67, alto: ALTO_TABIQUE });
 
     // Sala de juntas: muro alto al fondo (tablero) y mesa para dieciséis.
-    muro(edificio, mats.pared, { x0: SALA.x0, z0: SALA.z0, x1: SALA.x1, z1: SALA.z0, alto: 2.8, grosor: 0.2 });
-    muro(edificio, mats.tabique, { x0: SALA.x0, z0: SALA.z0, x1: SALA.x0, z1: SALA.z1, alto: ALTO_TABIQUE, huecos: [SALA.puertaZ] });
-    muro(edificio, mats.tabique, { x0: SALA.x1, z0: SALA.z0, x1: SALA.x1, z1: SALA.z1, alto: ALTO_TABIQUE, huecos: [SALA.puertaZ] });
-    muro(edificio, mats.tabique, { x0: SALA.x0, z0: SALA.z1, x1: SALA.x1, z1: SALA.z1, alto: ALTO_TABIQUE });
-    edificio.add(caja(10.2, 0.02, 8.4, mats.alfombra, 0, 0.11, 0));
-    edificio.add(caja(8.6, 0.1, 1.7, mats.madera, 0, 0.86, SALA.mesaZ));
-    [[-4, -0.6], [4, -0.6], [-4, 0.6], [4, 0.6]].forEach(([dx, dz]) => edificio.add(caja(0.12, 0.72, 0.12, mats.patas, dx, 0.46, SALA.mesaZ + dz)));
+    muro(interior, mats.pared, { x0: SALA.x0, z0: SALA.z0, x1: SALA.x1, z1: SALA.z0, alto: 2.8, grosor: 0.2 });
+    muro(interior, mats.tabique, { x0: SALA.x0, z0: SALA.z0, x1: SALA.x0, z1: SALA.z1, alto: ALTO_TABIQUE, huecos: [SALA.puertaZ] });
+    muro(interior, mats.tabique, { x0: SALA.x1, z0: SALA.z0, x1: SALA.x1, z1: SALA.z1, alto: ALTO_TABIQUE, huecos: [SALA.puertaZ] });
+    muro(interior, mats.tabique, { x0: SALA.x0, z0: SALA.z1, x1: SALA.x1, z1: SALA.z1, alto: ALTO_TABIQUE });
+    interior.add(caja(10.2, 0.02, 8.4, mats.alfombra, 0, 0.11, 0));
+    interior.add(caja(8.6, 0.1, 1.7, mats.madera, 0, 0.86, SALA.mesaZ));
+    [[-4, -0.6], [4, -0.6], [-4, 0.6], [4, 0.6]].forEach(([dx, dz]) => interior.add(caja(0.12, 0.72, 0.12, mats.patas, dx, 0.46, SALA.mesaZ + dz)));
     SALA.sillas.forEach((s) => {
         const atras = s.giro === 0 ? -0.3 : 0.3;
-        edificio.add(caja(0.5, 0.08, 0.48, mats.silla, s.x, 0.58, s.z));
-        edificio.add(caja(0.5, 0.66, 0.08, mats.silla, s.x, 0.94, s.z + atras));
+        interior.add(caja(0.5, 0.08, 0.48, mats.silla, s.x, 0.58, s.z));
+        interior.add(caja(0.5, 0.66, 0.08, mats.silla, s.x, 0.94, s.z + atras));
     });
     const tablero = lienzoTextura(1800, 760);
-    edificio.add(caja(9.6, 2.3, 0.08, mats.zocalo, 0, 1.6, SALA.z0 + 0.14));
+    interior.add(caja(9.6, 2.3, 0.08, mats.zocalo, 0, 1.6, SALA.z0 + 0.14));
     const pantallaTablero = new Mesh(new PlaneGeometry(9.4, 2.15), new MeshBasicMaterial({ map: tablero.textura }));
     pantallaTablero.position.set(0, 1.6, SALA.z0 + 0.19);
-    edificio.add(pantallaTablero);
+    interior.add(pantallaTablero);
 
     // Oficina central: frente de cristal, dos mesas y sofá.
-    muro(edificio, mats.tabique, { x0: CENTRAL.x0, z0: CENTRAL.z1, x1: CENTRAL.x1, z1: CENTRAL.z1, alto: 0.7, huecos: [0] });
-    muro(edificio, mats.vidrio, { x0: CENTRAL.x0, z0: CENTRAL.z1, x1: CENTRAL.x1, z1: CENTRAL.z1, alto: 1.8, y: 0.7, grosor: 0.05, huecos: [0] });
-    muro(edificio, mats.tabique, { x0: CENTRAL.x0, z0: CENTRAL.z0, x1: CENTRAL.x0, z1: CENTRAL.z1, alto: 2.5 });
-    muro(edificio, mats.tabique, { x0: CENTRAL.x1, z0: CENTRAL.z0, x1: CENTRAL.x1, z1: CENTRAL.z1, alto: 2.5 });
-    edificio.add(caja(10.4, 0.02, 5.8, mats.claude, 0, 0.112, -9.35));
+    muro(interior, mats.tabique, { x0: CENTRAL.x0, z0: CENTRAL.z1, x1: CENTRAL.x1, z1: CENTRAL.z1, alto: 0.7, huecos: [0] });
+    muro(interior, mats.vidrio, { x0: CENTRAL.x0, z0: CENTRAL.z1, x1: CENTRAL.x1, z1: CENTRAL.z1, alto: 1.8, y: 0.7, grosor: 0.05, huecos: [0] });
+    muro(interior, mats.tabique, { x0: CENTRAL.x0, z0: CENTRAL.z0, x1: CENTRAL.x0, z1: CENTRAL.z1, alto: 2.5 });
+    muro(interior, mats.tabique, { x0: CENTRAL.x1, z0: CENTRAL.z0, x1: CENTRAL.x1, z1: CENTRAL.z1, alto: 2.5 });
+    interior.add(caja(10.4, 0.02, 5.8, mats.claude, 0, 0.112, -9.35));
     const puestosCentrales = new Map();
     Object.entries(CENTRAL.puestos).forEach(([id, p]) => {
         const escritorio = construirEscritorio(mats, p.x, p.z + 0.85);
-        edificio.add(escritorio.grupo);
+        interior.add(escritorio.grupo);
         puestosCentrales.set(id, escritorio);
     });
-    edificio.add(caja(2.6, 0.45, 0.8, mats.zocalo, -3.6, 0.32, -11.7));
-    edificio.add(caja(2.6, 0.6, 0.2, mats.zocalo, -3.6, 0.65, -12.05));
-    construirMaceta(edificio, mats, 4.6, -11.6);
+    interior.add(caja(2.6, 0.45, 0.8, mats.zocalo, -3.6, 0.32, -11.7));
+    interior.add(caja(2.6, 0.6, 0.2, mats.zocalo, -3.6, 0.65, -12.05));
+    construirMaceta(interior, mats, 4.6, -11.6);
 
-    // Recepción.
-    edificio.add(caja(3.4, 1.0, 0.8, mats.zocalo, 0, 0.6, 8.3));
-    edificio.add(caja(3.6, 0.06, 1.0, mats.madera, 0, 1.13, 8.3));
-    [-4.6, 4.6].forEach((dx) => construirMaceta(edificio, mats, dx, 9.6));
+    if (planta) {
+        // Recepción.
+        interior.add(caja(3.4, 1.0, 0.8, mats.zocalo, 0, 0.6, 8.3));
+        interior.add(caja(3.6, 0.06, 1.0, mats.madera, 0, 1.13, 8.3));
+    } else {
+        // Ascensor y escalera, donde abajo está la recepción.
+        interior.add(caja(3.6, 2.6, 1.4, mats.tabique, 0, 1.4, 8.9));
+        interior.add(caja(1.5, 2.2, 0.05, mats.oscuro, 0, 1.2, 8.18));
+        interior.add(caja(0.05, 2.2, 0.05, mats.madera, 0, 1.2, 8.15));
+    }
+    [-4.6, 4.6].forEach((dx) => construirMaceta(interior, mats, dx, 9.6));
 
-    return { salas, letrero, tablero, puestosCentrales };
+    const cartel = construirCascaron(cascaron, mats, { planta, ultimo: indice === total - 1 });
+    construirFantasma(fantasma, mats);
+    // Clic en la fachada o en la estructura: ir a ese piso.
+    [cascaron, fantasma].forEach((g) => g.traverse((o) => { o.userData.pisoId = piso.id; }));
+
+    return {
+        indice, piso, grupo, interior, cascaron, fantasma, salas, tablero, cartel, puestosCentrales,
+        base: grupo.position.y,
+        asientos: 0,
+        deptosConAgentes: new Set(),
+        hayActivos: false,
+    };
 }
 
 function dibujarLetrero({ lienzo, textura }) {
@@ -426,8 +534,27 @@ function dibujarLetrero({ lienzo, textura }) {
     textura.needsUpdate = true;
 }
 
+/** Cartel de la fachada: número del piso y su línea de proyecto. */
+function dibujarCartelPiso({ lienzo, textura }, piso) {
+    const ctx = lienzo.getContext('2d');
+    const { width: w, height: h } = lienzo;
+    ctx.fillStyle = leerToken('--color-plum-dark');
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = leerToken(piso.token);
+    ctx.fillRect(0, 0, 160, h);
+    ctx.fillStyle = leerToken('--color-linen');
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.font = '700 96px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(String(piso.numero), 80, h / 2 + 4);
+    ctx.textAlign = 'left';
+    ctx.font = '700 64px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(recortar(ctx, piso.nombre.toUpperCase(), w - 220), 200, h / 2 + 4);
+    textura.needsUpdate = true;
+}
+
 /* ============ Tablero ============ */
-function dibujarTablero({ lienzo, textura }, proyectos, porId) {
+function dibujarTablero({ lienzo, textura }, proyectos, porId, piso) {
     const ctx = lienzo.getContext('2d');
     const { width: w, height: h } = lienzo;
     ctx.fillStyle = leerToken('--color-plum-dark');
@@ -435,7 +562,7 @@ function dibujarTablero({ lienzo, textura }, proyectos, porId) {
     ctx.fillStyle = leerToken('--color-bronze-light');
     ctx.font = '500 30px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('TABLERO DE TAREAS · KODA STUDIO', w / 2, 58);
+    ctx.fillText(`TABLERO · PISO ${piso.numero} · ${piso.nombre.toUpperCase()}`, w / 2, 58);
 
     const tareas = proyectos
         .filter((p) => p.estado === 'activo')
@@ -482,7 +609,7 @@ function dibujarTablero({ lienzo, textura }, proyectos, porId) {
         ctx.textAlign = 'center';
         ctx.fillStyle = leerToken('--color-linen');
         ctx.font = '700 48px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('Sin tareas: todo el equipo libre', w / 2, h / 2 + 40);
+        ctx.fillText('Aún no hay proyectos activos en este piso', w / 2, h / 2 + 40);
     }
     textura.needsUpdate = true;
 }
@@ -609,8 +736,14 @@ function rutaEntre(desde, hasta) {
     return [...puntos, ...hasta.entrada(ladoEntrada), hasta.punto];
 }
 
+/** Visible de verdad: él y todos sus padres (el raycaster no lo comprueba). */
+function seVe(objeto) {
+    for (let o = objeto; o; o = o.parent) if (!o.visible) return false;
+    return true;
+}
+
 /* ============ Escena ============ */
-export function crearEscena({ lienzo, capaEtiquetas, agentes, departamentos, alSeleccionar }) {
+export function crearEscena({ lienzo, capaEtiquetas, agentes, departamentos, pisos, alSeleccionar, alElegirPiso }) {
     let renderizador;
     try {
         renderizador = new WebGLRenderer({ canvas: lienzo, antialias: true });
@@ -631,52 +764,52 @@ export function crearEscena({ lienzo, capaEtiquetas, agentes, departamentos, alS
 
     const camara = new PerspectiveCamera(36, 1, 0.1, 400);
     const exterior = construirExterior(escena);
-    const edificio = construirEdificio(escena, departamentos);
     const porId = new Map(agentes.map((a) => [a.id, a]));
     const colorApagado = new Color(leerToken('--color-linen-dark'));
     const lamparaApagada = new Color(leerToken('--color-charcoal'));
 
-    // Escritorio fijo de cada agente en su departamento (o en la oficina central).
-    const puestoDe = new Map();
-    SALAS_DEPARTAMENTO.forEach((s) => {
-        const sala = edificio.salas.get(s.id);
-        agentes.filter((a) => a.departamento === s.id).forEach((agente, i) => {
-            if (i >= sala.muebles.length) return;
-            const escritorio = sala.muebles[i];
-            escritorio.placaMat.color.set(leerToken(agente.token));
-            puestoDe.set(agente.id, { lugar: lugarEscritorio(sala, i), escritorio, color: new Color(leerToken(agente.token)) });
-        });
+    // Edificio: entrada y un piso por línea de proyecto.
+    const mats = materialesEdificio();
+    const entrada = new Group();
+    escena.add(entrada);
+    const letrero = construirEntrada(entrada, mats);
+    const plantas = pisos.map((piso, indice) => {
+        const planta = construirPiso({ indice, total: pisos.length, piso, departamentos, mats });
+        escena.add(planta.grupo);
+        return planta;
     });
-    Object.keys(CENTRAL.puestos).forEach((id) => {
-        const agente = porId.get(id);
-        if (!agente) return;
-        const escritorio = edificio.puestosCentrales.get(id);
-        escritorio.placaMat.color.set(leerToken(agente.token));
-        puestoDe.set(id, { lugar: lugarCentral(id), escritorio, color: new Color(leerToken(agente.token)) });
-    });
+    const plantaDe = new Map(plantas.map((p) => [p.piso.id, p]));
+    const altoEdificio = pisos.length * ALTO_PISO;
 
-    // Etiquetas de las salas.
-    const etiquetasSala = new Map();
-    const crearEtiquetaSala = (clave, texto, x, z, y = 2.9) => {
+    // Etiquetas de las salas (de cada piso) y de los pisos (vista de edificio).
+    const crearNodo = (clase, texto) => {
         const nodo = document.createElement('span');
-        nodo.className = 'etiqueta etiqueta--sala';
+        nodo.className = clase;
         nodo.textContent = texto;
         capaEtiquetas.append(nodo);
-        etiquetasSala.set(clave, { nodo, punto: new Vector3(x, y, z) });
+        return nodo;
     };
-    crearEtiquetaSala('central', 'Oficina central', 0, -11.8);
-    crearEtiquetaSala('sala', 'Sala de juntas', 0, 4.3);
-    SALAS_DEPARTAMENTO.forEach((s) => {
-        crearEtiquetaSala(s.id, departamentos.find((d) => d.id === s.id).nombre, s.centro.x, s.z0 + 0.9);
+    plantas.forEach((planta) => {
+        const b = planta.base;
+        planta.etiquetasSala = new Map([
+            ['central', { nodo: crearNodo('etiqueta etiqueta--sala', 'Oficina central'), punto: new Vector3(0, b + 2.9, -11.8) }],
+            ['sala', { nodo: crearNodo('etiqueta etiqueta--sala', 'Sala de juntas'), punto: new Vector3(0, b + 2.9, 4.3) }],
+            ...SALAS_DEPARTAMENTO.map((s) => [s.id, {
+                nodo: crearNodo('etiqueta etiqueta--sala', planta.salas.get(s.id).nombre),
+                punto: new Vector3(s.centro.x, b + 2.9, s.z0 + 0.9),
+            }]),
+        ]);
+        planta.etiquetaPiso = {
+            nodo: crearNodo('etiqueta etiqueta--piso', ''),
+            punto: new Vector3(EDIFICIO.x1 + 1.2, b + ALTO_PISO * 0.62, EDIFICIO.z1),
+        };
     });
 
-    // Robots y sus etiquetas.
-    const robots = new Map();
-    const etiquetas = new Map();
-    agentes.forEach((agente) => {
-        const robot = construirRobot(agente);
-        robots.set(agente.id, robot);
-        escena.add(robot.grupo);
+    // Robots: uno por agente y piso, creados al sentar al agente en ese piso.
+    const robots = new Map(); // `${piso}:${agente}` → robot
+    const clave = (pisoId, agenteId) => `${pisoId}:${agenteId}`;
+
+    function crearEtiquetaAgente(agente) {
         const etiqueta = document.createElement('span');
         etiqueta.className = 'etiqueta';
         const punto = document.createElement('span');
@@ -691,24 +824,71 @@ export function crearEscena({ lienzo, capaEtiquetas, agentes, departamentos, alS
         etiqueta.append(punto, nombre, actividad);
         etiqueta.title = agente.nombre;
         capaEtiquetas.append(etiqueta);
-        etiquetas.set(agente.id, etiqueta);
-    });
+        return etiqueta;
+    }
+
+    /** Sienta a un agente en un piso: robot, etiqueta y escritorio en su departamento. */
+    function sentar(planta, agente) {
+        const id = clave(planta.piso.id, agente.id);
+        if (robots.has(id)) return robots.get(id);
+        const robot = construirRobot(agente);
+        robot.pisoId = planta.piso.id;
+        robot.agenteId = agente.id;
+        robot.grupo.traverse((o) => { o.userData.pisoId = planta.piso.id; });
+        robot.etiqueta = crearEtiquetaAgente(agente);
+        robot.asiento = agente.id === 'claude' ? -1 : planta.asientos++;
+        planta.interior.add(robot.grupo);
+
+        const color = new Color(leerToken(agente.token));
+        if (planta.puestosCentrales.has(agente.id)) {
+            const escritorio = planta.puestosCentrales.get(agente.id);
+            escritorio.placaMat.color.copy(color);
+            robot.puesto = { lugar: lugarCentral(agente.id), escritorio, color };
+        } else {
+            const sala = planta.salas.get(agente.departamento);
+            const i = sala ? sala.muebles.length : -1;
+            if (sala && i < sala.escritorios.length) {
+                const e = sala.escritorios[i];
+                const escritorio = construirEscritorio(mats, e.x, e.z);
+                escritorio.placaMat.color.copy(color);
+                planta.interior.add(escritorio.grupo);
+                sala.muebles.push(escritorio);
+                robot.puesto = { lugar: lugarEscritorio(sala, i), escritorio, color };
+            }
+        }
+        robots.set(id, robot);
+        return robot;
+    }
 
     const raycaster = new Raycaster();
     const puntero = new Vector2();
-    const grupos = [...robots.values()].map((r) => r.grupo);
-    function agenteEn(evento) {
+    let pisoActual = null;
+
+    /** Lo que hay bajo el puntero: un agente del piso abierto u otro piso. */
+    function objetivoEn(evento) {
         const rect = lienzo.getBoundingClientRect();
         puntero.set(((evento.clientX - rect.left) / rect.width) * 2 - 1, -((evento.clientY - rect.top) / rect.height) * 2 + 1);
         raycaster.setFromCamera(puntero, camara);
-        const [impacto] = raycaster.intersectObjects(grupos, true);
-        return impacto ? impacto.object.userData.agenteId : null;
+        const objetivos = plantas.flatMap((p) => (p.piso.id === pisoActual ? [p.interior] : [p.cascaron, p.fantasma]))
+            .filter((g) => g.visible);
+        const impacto = raycaster.intersectObjects(objetivos, true).find((i) => seVe(i.object));
+        if (!impacto) return null;
+        const { agenteId, pisoId } = impacto.object.userData;
+        if (agenteId) return { agente: agenteId };
+        if (pisoId && pisoId !== pisoActual) return { piso: pisoId };
+        return null;
     }
 
-    const orbita = crearCamaraOrbital(camara, lienzo, { alHacerClic: (evento) => alSeleccionar(agenteEn(evento)) });
+    const orbita = crearCamaraOrbital(camara, lienzo, {
+        alHacerClic: (evento) => {
+            const objetivo = objetivoEn(evento);
+            if (objetivo && objetivo.piso) alElegirPiso?.(objetivo.piso);
+            else alSeleccionar(objetivo ? objetivo.agente : null);
+        },
+    });
     lienzo.addEventListener('pointermove', (evento) => {
         if (evento.buttons) return;
-        lienzo.classList.toggle('is-sobre-agente', Boolean(agenteEn(evento)));
+        lienzo.classList.toggle('is-sobre-agente', Boolean(objetivoEn(evento)));
     });
 
     function ajustarTamano() {
@@ -735,46 +915,65 @@ export function crearEscena({ lienzo, capaEtiquetas, agentes, departamentos, alS
         robot.lugar = lugar;
     }
 
-    let primeraVez = true;
-    let departamentosActivos = new Set();
-    let proyectosActivos = [];
     let resaltadoDeptos = null;
     let seleccionado = null;
     let resaltados = null;
+    let ultimosDatos = { estados: new Map(), proyectos: [] };
 
     function departamentosDe(proyecto) {
         if (Array.isArray(proyecto.departamentos) && proyecto.departamentos.length) return proyecto.departamentos;
         return [...new Set(proyecto.tareas.map((t) => porId.get(t.agente)?.departamento).filter((d) => d && d !== 'direccion'))];
     }
 
+    /** Qué piso se ve abierto; los de arriba quedan como estructura. */
+    function aplicarVista() {
+        const actual = pisoActual ? plantaDe.get(pisoActual).indice : -1;
+        plantas.forEach((p) => {
+            const abierto = p.indice === actual;
+            p.interior.visible = abierto;
+            p.cascaron.visible = actual < 0 || p.indice < actual;
+            p.fantasma.visible = actual >= 0 && p.indice > actual;
+        });
+        entrada.visible = actual <= 0;
+    }
+
     function pintarDepartamentos() {
-        edificio.salas.forEach((sala, id) => {
-            const activo = departamentosActivos.has(id);
-            const marcado = resaltadoDeptos ? resaltadoDeptos.has(id) : activo;
-            sala.alfombra.material.color.copy(marcado ? sala.colorDepto : colorApagado);
-            sala.lamparaMat.color.copy(activo ? sala.colorDepto : lamparaApagada);
-            const etiqueta = etiquetasSala.get(id).nodo;
-            etiqueta.classList.toggle('is-activa', activo);
-            etiqueta.classList.toggle('is-atenuada', Boolean(resaltadoDeptos) && !resaltadoDeptos.has(id));
+        plantas.forEach((planta) => {
+            const marcar = planta.piso.id === pisoActual ? resaltadoDeptos : null;
+            planta.salas.forEach((sala, id) => {
+                const conAgentes = planta.deptosConAgentes.has(id);
+                const activo = conAgentes && planta.hayActivos;
+                const marcado = marcar ? marcar.has(id) && conAgentes : conAgentes;
+                sala.alfombra.material.color.copy(marcado ? sala.colorDepto : colorApagado);
+                sala.lamparaMat.color.copy(activo ? sala.colorDepto : lamparaApagada);
+                const etiqueta = planta.etiquetasSala.get(id).nodo;
+                etiqueta.textContent = conAgentes ? sala.nombre : `${sala.nombre} · sin agentes`;
+                etiqueta.classList.toggle('is-activa', activo);
+                etiqueta.classList.toggle('is-vacia', !conAgentes);
+                etiqueta.classList.toggle('is-atenuada', Boolean(marcar) && !marcar.has(id));
+            });
         });
     }
 
     function pintarSeleccion() {
-        robots.forEach((robot, id) => {
-            const marcado = id === seleccionado || Boolean(resaltados && resaltados.has(id));
-            robot.aro.visible = marcado;
-            robot.aro.material.opacity = id === seleccionado ? 0.95 : 0.55;
-            const etiqueta = etiquetas.get(id);
-            etiqueta.classList.toggle('is-seleccionada', id === seleccionado);
-            etiqueta.classList.toggle('is-atenuada', Boolean(resaltados) && !resaltados.has(id) && id !== seleccionado);
+        robots.forEach((robot) => {
+            const id = robot.agenteId;
+            const aqui = robot.pisoId === pisoActual;
+            const elegido = aqui && id === seleccionado;
+            const enGrupo = aqui && Boolean(resaltados && resaltados.has(id));
+            robot.aro.visible = elegido || enGrupo;
+            robot.aro.material.opacity = elegido ? 0.95 : 0.55;
+            const etiqueta = robot.etiqueta;
+            etiqueta.classList.toggle('is-seleccionada', elegido);
+            etiqueta.classList.toggle('is-atenuada', Boolean(resaltados) && !enGrupo && !elegido);
             const enLaSala = robot.lugar?.sala === 'sala';
-            etiqueta.classList.toggle('is-compacta', enLaSala && id !== seleccionado && !(resaltados && resaltados.has(id)));
+            etiqueta.classList.toggle('is-compacta', enLaSala && !elegido && !enGrupo);
         });
     }
 
+    let primeraVez = true;
     function actualizar({ estados, proyectos }) {
-        proyectosActivos = proyectos.filter((p) => p.estado === 'activo');
-        departamentosActivos = new Set(proyectosActivos.flatMap(departamentosDe));
+        ultimosDatos = { estados, proyectos };
 
         let ultimo = null;
         estados.forEach((datos, id) => {
@@ -782,33 +981,53 @@ export function crearEscena({ lienzo, capaEtiquetas, agentes, departamentos, alS
             if (!ultimo || String(datos.actualizado ?? '') > String(estados.get(ultimo).actualizado ?? '')) ultimo = id;
         });
 
-        const enSala = agentes.filter((a) => a.id !== 'claude');
-        agentes.forEach((agente) => {
-            const robot = robots.get(agente.id);
-            const datos = estados.get(agente.id) || {};
-            robot.trabajando = datos.estado === 'trabajando';
-            robot.bloqueado = datos.estado === 'bloqueado';
+        plantas.forEach((planta) => {
+            const equipo = equipoDelPiso(planta.piso, proyectos, pisos, porId);
+            const enEquipo = new Set(equipo.map((m) => m.agente.id));
+            const delPiso = proyectosDelPiso(planta.piso.id, proyectos, pisos);
+            planta.hayActivos = delPiso.some((p) => p.estado === 'activo');
+            planta.deptosConAgentes = new Set(equipo.map((m) => m.agente.departamento).filter((d) => d !== 'direccion'));
+            equipo.forEach((m) => sentar(planta, m.agente));
 
-            const etiqueta = etiquetas.get(agente.id);
-            etiqueta.classList.toggle('is-trabajando', robot.trabajando);
-            etiqueta.classList.toggle('is-bloqueado', robot.bloqueado);
-            etiqueta.classList.toggle('is-destacada', agente.id === ultimo);
-            const actividad = etiqueta.querySelector('.etiqueta__actividad');
-            const texto = datos.actividad && datos.estado !== 'disponible'
-                ? `${robot.bloqueado ? 'Bloqueado: ' : ''}${datos.actividad}` : '';
-            actividad.textContent = String(texto);
-            actividad.hidden = !texto;
+            let trabajando = 0;
+            robots.forEach((robot) => {
+                if (robot.pisoId !== planta.piso.id) return;
+                const id = robot.agenteId;
+                robot.enEquipo = enEquipo.has(id);
+                robot.grupo.visible = robot.enEquipo;
+                const datos = estados.get(id) || {};
+                const ocupadoAqui = datos.estado !== 'disponible'
+                    && pisoDelEstado(id, datos, proyectos, pisos) === planta.piso.id;
+                robot.trabajando = ocupadoAqui && datos.estado === 'trabajando';
+                robot.bloqueado = ocupadoAqui && datos.estado === 'bloqueado';
+                if (robot.trabajando && id !== 'claude' && robot.enEquipo) trabajando += 1;
 
-            const puesto = puestoDe.get(agente.id);
-            if (puesto) puesto.escritorio.encendida = robot.trabajando;
-            const enSuPuesto = agente.id === 'claude' || robot.trabajando || robot.bloqueado;
-            if (enSuPuesto && puesto) moverA(robot, puesto.lugar, primeraVez);
-            else moverA(robot, lugarSala(enSala.indexOf(agente)), primeraVez);
+                const etiqueta = robot.etiqueta;
+                etiqueta.classList.toggle('is-trabajando', robot.trabajando);
+                etiqueta.classList.toggle('is-bloqueado', robot.bloqueado);
+                etiqueta.classList.toggle('is-destacada', ocupadoAqui && id === ultimo);
+                const actividad = etiqueta.querySelector('.etiqueta__actividad');
+                const texto = ocupadoAqui && datos.actividad
+                    ? `${robot.bloqueado ? 'Bloqueado: ' : ''}${datos.actividad}` : '';
+                actividad.textContent = String(texto);
+                actividad.hidden = !texto;
+
+                if (robot.puesto) robot.puesto.escritorio.encendida = robot.trabajando;
+                const enSuPuesto = id === 'claude' || robot.trabajando || robot.bloqueado;
+                if (enSuPuesto && robot.puesto) moverA(robot, robot.puesto.lugar, primeraVez);
+                else moverA(robot, lugarSala(Math.max(0, robot.asiento)), primeraVez);
+            });
+
+            dibujarTablero(planta.tablero, delPiso, porId, planta.piso);
+            dibujarCartelPiso(planta.cartel, planta.piso);
+            const nodo = planta.etiquetaPiso.nodo;
+            nodo.textContent = `${planta.piso.numero} · ${planta.piso.corto} · ${equipo.length - 1} agentes`
+                + (trabajando ? ` · ${trabajando} trabajando` : '');
+            nodo.style.setProperty('--color-piso', `var(${planta.piso.token})`);
         });
 
         pintarDepartamentos();
-        dibujarTablero(edificio.tablero, proyectos, porId);
-        dibujarLetrero(edificio.letrero);
+        dibujarLetrero(letrero);
         primeraVez = false;
         pintarSeleccion();
     }
@@ -864,6 +1083,7 @@ export function crearEscena({ lienzo, capaEtiquetas, agentes, departamentos, alS
                 const dif = Math.atan2(Math.sin(r.giroFinal - r.grupo.rotation.y), Math.cos(r.giroFinal - r.grupo.rotation.y));
                 r.grupo.rotation.y += dif * Math.min(1, dt * 6);
             }
+            if (r.pisoId !== pisoActual) return; // fuera de la vista: solo avanza la ruta
             const zancada = caminando && !quieto ? Math.sin(t * 11 + r.fase) * 0.45 : 0;
             r.piernaIzq.rotation.x = zancada;
             r.piernaDer.rotation.x = -zancada;
@@ -877,40 +1097,72 @@ export function crearEscena({ lienzo, capaEtiquetas, agentes, departamentos, alS
             r.cabeza.rotation.y = quieto || caminando ? 0 : Math.sin(t * 0.5 + r.fase) * (r.trabajando ? 0.08 : 0.35);
             const pulso = teclea ? 0.75 + Math.sin(t * 5 + r.fase) * 0.25 : 0.7;
             r.luz.scale.setScalar(r.bloqueado && !quieto ? 0.5 + Math.abs(Math.sin(t * 3)) * 0.6 : pulso);
-        });
-
-        puestoDe.forEach(({ escritorio, color }, id) => {
-            const brillo = escritorio.encendida ? 0.85 + (quieto ? 0 : Math.sin(t * 9 + id.length) * 0.1) : 0.25;
-            escritorio.pantallaMat.color.copy(color).multiplyScalar(brillo);
+            if (r.puesto) {
+                const brillo = r.puesto.escritorio.encendida ? 0.85 + (quieto ? 0 : Math.sin(t * 9 + r.agenteId.length) * 0.1) : 0.25;
+                r.puesto.escritorio.pantallaMat.color.copy(r.puesto.color).multiplyScalar(brillo);
+            }
         });
 
         orbita.actualizar(quieto ? 1 : 0.12);
         renderizador.render(escena, camara);
-        robots.forEach((r, id) => {
+        robots.forEach((r) => {
+            if (r.pisoId !== pisoActual || !r.enEquipo) {
+                r.etiqueta.hidden = true;
+                return;
+            }
             r.cabeza.getWorldPosition(cabezaMundo);
             cabezaMundo.y += 0.75;
-            colocar(etiquetas.get(id), cabezaMundo);
+            colocar(r.etiqueta, cabezaMundo);
         });
-        etiquetasSala.forEach(({ nodo, punto }) => colocar(nodo, punto));
+        plantas.forEach((p) => {
+            const abierto = p.piso.id === pisoActual;
+            p.etiquetasSala.forEach(({ nodo, punto }) => {
+                if (abierto) colocar(nodo, punto);
+                else nodo.hidden = true;
+            });
+            if (pisoActual === null) colocar(p.etiquetaPiso.nodo, p.etiquetaPiso.punto);
+            else p.etiquetaPiso.nodo.hidden = true;
+        });
         requestAnimationFrame(animar);
     }
+    aplicarVista();
+    orbita.edificio(altoEdificio);
+    orbita.saltar();
     requestAnimationFrame(animar);
+
+    /** Punto del mundo donde está un robot (su piso + su sitio). */
+    function puntoDe(robot) {
+        const p = robot.lugar ? robot.lugar.punto : robot.grupo.position;
+        return { x: p.x, y: plantaDe.get(robot.pisoId).base, z: p.z };
+    }
 
     return {
         actualizar,
+        /** Abre un piso (id) o vuelve a la vista de edificio (null). */
+        verPiso(id) {
+            pisoActual = plantaDe.has(id) ? id : null;
+            seleccionado = null;
+            resaltados = null;
+            resaltadoDeptos = null;
+            aplicarVista();
+            if (pisoActual) orbita.general(plantaDe.get(pisoActual).base);
+            else orbita.edificio(altoEdificio);
+            pintarDepartamentos();
+            pintarSeleccion();
+        },
         seleccionar(id) {
             seleccionado = id;
-            const robot = id && robots.get(id);
-            if (robot) orbita.enfocar(robot.lugar ? robot.lugar.punto : robot.grupo.position, 16);
-            else if (!resaltados) orbita.general();
+            const robot = id && pisoActual && robots.get(clave(pisoActual, id));
+            if (robot && robot.enEquipo) orbita.enfocar(puntoDe(robot), 16);
+            else if (!resaltados && pisoActual) orbita.general(plantaDe.get(pisoActual).base);
             pintarSeleccion();
         },
         resaltar(ids, proyectoId = null) {
             resaltados = ids ? new Set(ids) : null;
-            const proyecto = proyectoId ? proyectosActivos.find((p) => p.id === proyectoId) : null;
+            const proyecto = proyectoId ? ultimosDatos.proyectos.find((p) => p.id === proyectoId && p.estado === 'activo') : null;
             resaltadoDeptos = proyecto ? new Set(departamentosDe(proyecto)) : null;
             pintarDepartamentos();
-            if (!seleccionado) orbita.general();
+            if (!seleccionado && pisoActual) orbita.general(plantaDe.get(pisoActual).base);
             pintarSeleccion();
         },
     };

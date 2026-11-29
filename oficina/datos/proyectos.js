@@ -5,6 +5,7 @@
  * Lo mantiene el agente `director-proyectos`: cada proyecto nuevo se añade
  * al principio de la lista. `agente` es un id de oficina/datos/agentes.js.
  *
+ * piso:               id de datos/pisos.js donde vive el proyecto
  * departamentos:      solo los que el proyecto necesita (ids de DEPARTAMENTOS)
  * estado del proyecto: 'activo' | 'en-pausa' | 'cerrado'
  * prioridad:           'alta' | 'media' | 'baja'
@@ -16,6 +17,7 @@ export const PROYECTOS = [
         id: 'landing-koda',
         nombre: 'Landing Koda Studio',
         cliente: 'Interno',
+        piso: 'desarrollo-web',
         estado: 'activo',
         prioridad: 'alta',
         alta: '2026-11-29',
