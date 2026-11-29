@@ -163,6 +163,16 @@
     letter-spacing: 0.06em;
 }
 
+.etiqueta--sala.is-activa {
+    background: var(--color-plum-dark);
+    color: var(--color-bronze-light);
+}
+
+.etiqueta--sala.is-activa::after {
+    content: ' · en proyecto';
+    color: var(--color-linen);
+}
+
 .etiqueta.is-compacta {
     padding: 0.25rem;
 }

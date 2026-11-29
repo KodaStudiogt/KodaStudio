@@ -18,9 +18,9 @@
     "semantic_hash": "94e84459fcd206ac137aac6ab653ee8d"
   },
   "css/base/variables.css": {
-    "mtime": 1795921694.4948442,
-    "seen": 1795921699.8457074,
-    "ast_hash": "0911b4c27b73bbf703d77da82455f4e6",
+    "mtime": 1795930788.5446997,
+    "seen": 1795931248.1148336,
+    "ast_hash": "e9c26386bbf7606f16708b521d0600c8",
     "semantic_hash": ""
   },
   "css/componentes/botones.css": {
@@ -222,9 +222,9 @@
     "semantic_hash": "9b31786b637be3c13978bec4c2330752"
   },
   "CLAUDE.md": {
-    "mtime": 1795921703.915313,
-    "seen": 1795921724.415725,
-    "ast_hash": "50b66b451b05edd4dcc11a9a84f392e1",
+    "mtime": 1795931229.745268,
+    "seen": 1795931248.1150382,
+    "ast_hash": "74e2e341a80f214e15466fc1a286559a",
     "semantic_hash": ""
   },
   "README.md": {
@@ -330,21 +330,21 @@
     "semantic_hash": "2d78117900dd8f68c98fb9e6adaadaa6"
   },
   "oficina/datos/agentes.js": {
-    "mtime": 1795921176.0175269,
-    "seen": 1795921562.0104969,
-    "ast_hash": "28fde39a2fa20f275e404d21066370f8",
+    "mtime": 1795930775.807384,
+    "seen": 1795931248.1149127,
+    "ast_hash": "327ac307fb7da9ca8c040ca3122258ec",
     "semantic_hash": ""
   },
   "oficina/datos/proyectos.js": {
-    "mtime": 1795920858.3669639,
-    "seen": 1795920870.0701003,
-    "ast_hash": "9517b0b2a3ff9eb8e93cd467490881ab",
+    "mtime": 1795931121.6507552,
+    "seen": 1795931248.1149156,
+    "ast_hash": "f1393bebe0973dbedf88430bffc78589",
     "semantic_hash": ""
   },
   "oficina/js/camara.js": {
-    "mtime": 1795921469.7476866,
-    "seen": 1795921562.0105016,
-    "ast_hash": "607263e79600cf265e5e50ccb9873e9a",
+    "mtime": 1795931198.8436036,
+    "seen": 1795931248.1149187,
+    "ast_hash": "7d8b96715137e85d6579112e56345471",
     "semantic_hash": ""
   },
   "oficina/js/colores.js": {
@@ -354,27 +354,27 @@
     "semantic_hash": ""
   },
   "oficina/js/escena.js": {
-    "mtime": 1795921469.7467792,
-    "seen": 1795921562.0105052,
-    "ast_hash": "035bb6b2225e03af377e60a1a7cdf05b",
+    "mtime": 1795931174.4452105,
+    "seen": 1795931248.1149235,
+    "ast_hash": "de0ba8977bb3c7d421a7bba36c26a6ff",
     "semantic_hash": ""
   },
   "oficina/js/panel.js": {
-    "mtime": 1795920758.6627512,
-    "seen": 1795920870.0701065,
-    "ast_hash": "858875f534e98c0cb5694e4e35ed3baa",
+    "mtime": 1795931121.6495368,
+    "seen": 1795931248.1149256,
+    "ast_hash": "777672007dbbab562d9f04ec4f2ae177",
     "semantic_hash": ""
   },
   "oficina/js/principal.js": {
-    "mtime": 1795921396.4241765,
-    "seen": 1795921562.0105088,
-    "ast_hash": "987c3a8271d24d89e00f8a9e68f9d1c5",
+    "mtime": 1795931121.6477275,
+    "seen": 1795931248.1149273,
+    "ast_hash": "04a5fe02112055963c11949babf32cce",
     "semantic_hash": ""
   },
   "oficina/oficina.css": {
-    "mtime": 1795921469.7473457,
-    "seen": 1795921562.0105124,
-    "ast_hash": "6bec9bfbd9029821425426ac0c0b9884",
+    "mtime": 1795931121.6503668,
+    "seen": 1795931248.1149323,
+    "ast_hash": "c95fd73dd9cb44eccd1405747ca65ed2",
     "semantic_hash": ""
   },
   ".claude/agents/contenido-seo.md": {
@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   ".claude/agents/director-proyectos.md": {
-    "mtime": 1795919405.2347083,
-    "seen": 1795919774.3516195,
-    "ast_hash": "960ee425bfbc21c57b961a6ad051ac76",
+    "mtime": 1795930738.5880597,
+    "seen": 1795931248.11498,
+    "ast_hash": "1232388991cd198af0803291de1bab57",
     "semantic_hash": ""
   },
   ".claude/agents/disenador-ui.md": {
@@ -432,9 +432,9 @@
     "semantic_hash": ""
   },
   "oficina/README.md": {
-    "mtime": 1795921703.9157698,
-    "seen": 1795921724.4157782,
-    "ast_hash": "6f94eafbcb2d848caf2a87c3a216c935",
+    "mtime": 1795931229.746091,
+    "seen": 1795931248.1150858,
+    "ast_hash": "91663f913a523b6bd23d2b23b37e6b75",
     "semantic_hash": ""
   },
   "oficina/index.html": {
@@ -444,9 +444,9 @@
     "semantic_hash": ""
   },
   "oficina/js/vivo.js": {
-    "mtime": 1795921396.4231737,
-    "seen": 1795921562.0105107,
-    "ast_hash": "ad76f85d8b02932810e28cd3d45f664e",
+    "mtime": 1795931121.6482017,
+    "seen": 1795931248.11493,
+    "ast_hash": "afa72fce84257a838b4ecf2d3c0e524a",
     "semantic_hash": ""
   },
   "oficina/en-vivo.html": {
@@ -501,6 +501,36 @@
     "mtime": 1795929550.8675447,
     "seen": 1795929653.7062025,
     "ast_hash": "9a7c994f40aa4bff8ecb6720ab4e242e",
+    "semantic_hash": ""
+  },
+  ".claude/agents/analista-finanzas.md": {
+    "mtime": 1795930738.5620193,
+    "seen": 1795931248.114961,
+    "ast_hash": "759bc67daa8df4f99c3e792b28b97553",
+    "semantic_hash": ""
+  },
+  ".claude/agents/asesor-legal.md": {
+    "mtime": 1795930738.5657392,
+    "seen": 1795931248.1149633,
+    "ast_hash": "2e0532e6a8944e612595c1d5a91e07f5",
+    "semantic_hash": ""
+  },
+  ".claude/agents/coordinador-operaciones.md": {
+    "mtime": 1795930738.563752,
+    "seen": 1795931248.1149702,
+    "ast_hash": "4c5f99b306e2664f62d5bc8fe55379e1",
+    "semantic_hash": ""
+  },
+  ".claude/agents/disenador-marca.md": {
+    "mtime": 1795930738.558922,
+    "seen": 1795931248.1149821,
+    "ast_hash": "a9ef0a38181c9a30d0b9312de756cd05",
+    "semantic_hash": ""
+  },
+  ".claude/agents/estratega-marketing.md": {
+    "mtime": 1795930738.5603602,
+    "seen": 1795931248.1150281,
+    "ast_hash": "a39fc14c80f05e00b62a2872aeb89035",
     "semantic_hash": ""
   }
 }

@@ -26,8 +26,10 @@ export function tareasDe(agenteId, proyectos) {
         .map((tarea) => ({ ...tarea, proyecto })));
 }
 
-export function crearPanel({ raiz, agentes, proyectos, alElegirAgente, alElegirProyecto }) {
+export function crearPanel({ raiz, agentes, departamentos = [], proyectos, alElegirAgente, alElegirProyecto }) {
     const porId = new Map(agentes.map((a) => [a.id, a]));
+    const nombreDepto = new Map([['direccion', 'Dirección'], ...departamentos.map((d) => [d.id, d.nombre])]);
+    const tokenDepto = new Map(departamentos.map((d) => [d.id, d.token]));
     const detalle = raiz.querySelector('[data-js="detalle-agente"]');
     const lista = raiz.querySelector('[data-js="lista-agentes"]');
     const listaProyectos = raiz.querySelector('[data-js="lista-proyectos"]');
@@ -70,6 +72,16 @@ export function crearPanel({ raiz, agentes, proyectos, alElegirAgente, alElegirP
         cabecera.addEventListener('click', () => alElegirProyecto(cabecera.getAttribute('aria-pressed') === 'true' ? null : proyecto.id));
 
         const resumen = el('p', 'proyecto__resumen', `${proyecto.cliente} · ${proyecto.resumen}`);
+        const deptos = el('div', 'panel__etiquetas');
+        const usados = Array.isArray(proyecto.departamentos) && proyecto.departamentos.length
+            ? proyecto.departamentos
+            : [...new Set(proyecto.tareas.map((t) => porId.get(t.agente)?.departamento).filter((d) => d && d !== 'direccion'))];
+        usados.forEach((id) => {
+            const insignia = el('span', 'insignia');
+            if (tokenDepto.has(id)) insignia.append(punto(tokenDepto.get(id)));
+            insignia.append(nombreDepto.get(id) ?? id);
+            deptos.append(insignia);
+        });
         const tareas = el('ul', 'proyecto__tareas');
         proyecto.tareas.forEach((tarea) => {
             const agente = porId.get(tarea.agente);
@@ -82,7 +94,7 @@ export function crearPanel({ raiz, agentes, proyectos, alElegirAgente, alElegirP
             tareas.append(fila);
         });
 
-        item.append(cabecera, resumen, tareas);
+        item.append(cabecera, resumen, deptos, tareas);
         listaProyectos.append(item);
         tarjetas.set(proyecto.id, { item, cabecera });
     });
@@ -99,7 +111,9 @@ export function crearPanel({ raiz, agentes, proyectos, alElegirAgente, alElegirP
         }
         const titulo = el('h2', 'panel__titulo', agente.rol);
         titulo.id = 'titulo-agente';
-        const subagente = el('p', 'panel__texto', `Subagente: .claude/agents/${agente.id}.md`);
+        const subagente = el('p', 'panel__texto', agente.id === 'claude'
+            ? 'Oficina central'
+            : `Departamento de ${nombreDepto.get(agente.departamento) ?? agente.departamento} · .claude/agents/${agente.id}.md`);
         const especialidades = el('div', 'panel__etiquetas');
         agente.especialidades.forEach((e) => especialidades.append(el('span', 'insignia', e)));
 

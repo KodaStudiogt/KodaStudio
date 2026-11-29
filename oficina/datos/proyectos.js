@@ -5,6 +5,7 @@
  * Lo mantiene el agente `director-proyectos`: cada proyecto nuevo se añade
  * al principio de la lista. `agente` es un id de oficina/datos/agentes.js.
  *
+ * departamentos:      solo los que el proyecto necesita (ids de DEPARTAMENTOS)
  * estado del proyecto: 'activo' | 'en-pausa' | 'cerrado'
  * prioridad:           'alta' | 'media' | 'baja'
  * estado de la tarea:  'pendiente' | 'en-curso' | 'hecho'
@@ -18,6 +19,7 @@ export const PROYECTOS = [
         estado: 'activo',
         prioridad: 'alta',
         alta: '2026-11-29',
+        departamentos: ['desarrollo', 'diseno', 'marketing', 'operaciones', 'legal'],
         resumen: 'Cerrar los pendientes del README para publicar develop en main.',
         tareas: [
             { agente: 'director-proyectos', titulo: 'Coordinar el cierre y fusionar develop → main', estado: 'pendiente' },

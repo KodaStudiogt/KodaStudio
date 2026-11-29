@@ -3,7 +3,7 @@
  * Punto de entrada de la oficina de agentes.
  */
 
-import { AGENTES } from '../datos/agentes.js';
+import { AGENTES, DEPARTAMENTOS } from '../datos/agentes.js';
 import { PROYECTOS } from '../datos/proyectos.js';
 import { crearEscena } from './escena.js';
 import { crearPanel } from './panel.js';
@@ -21,6 +21,7 @@ function iniciar() {
     const panel = crearPanel({
         raiz: document.querySelector('.oficina__panel'),
         agentes: AGENTES,
+        departamentos: DEPARTAMENTOS,
         proyectos: PROYECTOS,
         alElegirAgente: (id) => elegirAgente(id),
         alElegirProyecto: (id) => elegirProyecto(id),
@@ -43,6 +44,7 @@ function iniciar() {
         lienzo: $('lienzo'),
         capaEtiquetas: $('etiquetas'),
         agentes: AGENTES,
+        departamentos: DEPARTAMENTOS,
         alSeleccionar: (id) => elegirAgente(id === estado.agente ? null : id),
     });
 

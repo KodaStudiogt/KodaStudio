@@ -12,7 +12,8 @@ Léela antes de hacer cualquier cambio visual (HTML/CSS) y respeta su estructura
 
 ## Oficina de agentes
 El equipo de agentes de IA vive en `.claude/agents/` (subagentes de Claude Code) y se ve en 3D en `oficina/` (guía en `oficina/README.md`).
-Cuando el usuario pida un proyecto nuevo, usa el agente `director-proyectos`: desglosa en tareas, asígnalas según `oficina/datos/agentes.js` y registra el reparto al principio de `oficina/datos/proyectos.js`.
+El estudio tiene seis departamentos (Desarrollo, Diseño, Marketing, Finanzas, Operaciones y Legal) más la Dirección; cada agente pertenece a uno (`departamento` en `oficina/datos/agentes.js`).
+Cuando el usuario pida un proyecto nuevo, usa el agente `director-proyectos`: elige **solo los departamentos que el proyecto necesita**, desglosa en tareas, asígnalas a agentes de esos departamentos y registra el reparto (con `departamentos`) al principio de `oficina/datos/proyectos.js`.
 La oficina en vivo es un Artifact de claude.ai («Oficina Koda Studio», en los artifacts del propietario; el enlace no se escribe en este repo porque es público): registra también el proyecto en su base de datos y, mientras los agentes trabajan, actualiza `agentes/<id>` (estado y actividad) y añade un documento a `actividad` en cada paso real. Nunca escribas actividad que no haya ocurrido.
 
 ## graphify

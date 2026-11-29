@@ -36,6 +36,31 @@
     --color-agente-seguridad: #8A4B4B;
     --color-agente-devops: #5E8C8A;
     --color-agente-documentacion: #A08C6E;
+    --color-agente-marca: #D49A8C;
+    --color-agente-marketing: #B5739D;
+    --color-agente-finanzas: #8C9A4E;
+    --color-agente-operaciones: #7A8CA8;
+    --color-agente-legal: #5B5F7A;
+
+    /* Suelo de cada departamento: tono claro de su color. */
+    --color-depto-desarrollo: #D9E3EA;
+    --color-depto-diseno: #F0DCDF;
+    --color-depto-marketing: #EADCE7;
+    --color-depto-finanzas: #E3E7D2;
+    --color-depto-operaciones: #DEE3EC;
+    --color-depto-legal: #DCDDE6;
+
+    /* Exterior: calle, acera, césped y vecindario. */
+    --color-cielo: #E6DED3;
+    --color-cesped: #9DB08A;
+    --color-cesped-oscuro: #7F9670;
+    --color-asfalto: #3D3A3C;
+    --color-acera: #CFC7BC;
+    --color-linea-vial: #F1ECE3;
+    --color-vidrio: #A9BEC7;
+    --color-vecino-1: #CDBFB2;
+    --color-vecino-2: #B5A99F;
+    --color-vecino-3: #998A84;
 
     /* ============ Roles de superficie (bandas) ============ */
     --surface-dark: var(--color-plum-dark);

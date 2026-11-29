@@ -1,6 +1,18 @@
 # Oficina de agentes
 
-Vista 3D interna con los agentes de IA de Koda Studio y el reparto de proyectos.
+Vista 3D interna de Koda Studio: el edificio en su calle y, dentro, los agentes de IA por departamento.
+
+| Departamento | Agentes |
+| --- | --- |
+| Dirección (oficina central) | Claude, `director-proyectos` |
+| Desarrollo | `desarrollador-frontend`, `desarrollador-backend`, `qa-accesibilidad`, `seguridad`, `devops-despliegue` |
+| Diseño | `disenador-ui`, `disenador-marca` |
+| Marketing | `estratega-marketing`, `contenido-seo` |
+| Finanzas | `analista-finanzas` |
+| Operaciones | `coordinador-operaciones`, `documentacion` |
+| Legal | `asesor-legal` |
+
+Cada proyecto declara sus `departamentos`: solo esos se encienden en la oficina y solo sus agentes reciben tareas. Un agente que trabaja va a su escritorio en su departamento; libre, espera en la sala de juntas.
 
 **Versión en vivo:** Artifact de claude.ai «Oficina Koda Studio» (búscalo en tus artifacts). El enlace no se escribe aquí: este repositorio es público.
 Solo entra quien tenga acceso desde su menú *Compartir*; mantenlo limitado a la organización.
@@ -29,7 +41,7 @@ Para republicar tras cambiar código, publica `oficina/en-vivo.html` en esa mism
 | Plantilla de agentes (rol, especialidades, color, escritorio) | `datos/agentes.js` |
 | Proyectos y tareas asignadas | `datos/proyectos.js` |
 | Definición de cada agente como subagente de Claude Code | `../.claude/agents/<id>.md` |
-| Escena 3D (sala, escritorios, robots) | `js/escena.js` |
+| Escena 3D (calle, edificio, departamentos, robots) | `js/escena.js` |
 | Panel lateral (ficha, equipo, proyectos) | `js/panel.js` |
 | Three.js r180, guardado en el repo (la CSP no permite CDN) | `vendor/three/` |
 

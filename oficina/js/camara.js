@@ -8,12 +8,12 @@
 import { Vector3 } from '../vendor/three/three.module.min.js';
 
 export function crearCamaraOrbital(camara, elemento, { alHacerClic } = {}) {
-    const objetivo = new Vector3(0, 0.6, 2.5);
+    const objetivo = new Vector3(0, 0.6, 8);
     const objetivoDeseado = objetivo.clone();
-    let radioGeneral = 46;
-    const estado = { theta: 0.12, phi: 0.72, radio: radioGeneral };
+    let radioGeneral = 70;
+    const estado = { theta: 0.16, phi: 0.66, radio: radioGeneral };
     const deseado = { ...estado };
-    const LIMITES = { phiMin: 0.35, phiMax: 1.3, radioMin: 8, radioMax: 72 };
+    const LIMITES = { phiMin: 0.35, phiMax: 1.3, radioMin: 8, radioMax: 110 };
 
     const punteros = new Map();
     let inicio = null;
@@ -90,13 +90,13 @@ export function crearCamaraOrbital(camara, elemento, { alHacerClic } = {}) {
         },
         /** Vuelve a la vista general. */
         general() {
-            objetivoDeseado.set(0, 0.6, 2.5);
+            objetivoDeseado.set(0, 0.6, 8);
             deseado.radio = radioGeneral;
         },
         /** Aleja la vista general en pantallas estrechas para que quepa la sala. */
         ajustarAspecto(aspecto) {
             const enVistaGeneral = Math.abs(deseado.radio - radioGeneral) < 0.01;
-            radioGeneral = Math.min(66, 46 * Math.max(1, 1.45 / aspecto) ** 0.5);
+            radioGeneral = Math.min(105, 70 * Math.max(1, 1.45 / aspecto) ** 0.5);
             if (enVistaGeneral) deseado.radio = radioGeneral;
         },
         actualizar(suavizado = 0.12) {
