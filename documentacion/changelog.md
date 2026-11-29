@@ -1,7 +1,7 @@
 # Bitácora de cambios — Koda Studio
 
 > Registro cronológico de lo que se ha hecho en el proyecto. **Se actualiza en cada entrega**, no solo en los hitos.
-> **Última actualización:** 2026-11-29. Grafo de conocimiento con graphify y referencia cruzada del formulario en la especificación (CH-012, rama `claude/bold-johnson-sot94j`, PR #29 a `main`).
+> **Última actualización:** 2026-11-29. Auditoría de calidad: contraste AA de etiquetas y anillo de foco (CH-013).
 
 ## Convención
 
@@ -14,6 +14,7 @@
 
 | ID | Fecha | Tipo | Resumen | Ref. |
 | --- | --- | --- | --- | --- |
+| CH-013 | 2026-11-29 | `fix` + `docs` | Auditoría de calidad: contraste AA de etiquetas pequeñas y anillo de foco ≥ 3:1 | Rama `claude/bold-johnson-sot94j` |
 | CH-012 | 2026-11-29 | `docs` + `chore` | Grafo de conocimiento con graphify y enlaces formulario → datos en la especificación | PR #29 (`af6714c`, `d7370e3`…) |
 | CH-011 | 2026-11-23 | `design` | Rediseño estilo `DESIGN.md` con paleta Koda, sección Proyectos y móvil | Rama `diseno_actualizado` (`195d2f7`…) |
 | CH-010 | 2026-11-22 | `chore` | Proyecto Vercel nuevo `koda-studio` con encabezados de seguridad y dominio permitido en la función | `37bd642` |
@@ -27,6 +28,25 @@
 | CH-002 | 2026-11-19 | `docs` | Estado consolidado: bitácora, plan, backlog y decisiones actualizados | Solo documentación |
 | CH-001 | 2026-11-19 | `refactor` | Alineación con la especificación editorial y el estándar anti-conflictos | `c0bd569` |
 | CH-000 | 2026-11-19 | `feat` | Andamio inicial: estructura de carpetas y módulos vacíos | `f114d9c` |
+
+---
+
+## CH-013 · Auditoría de calidad: contraste y foco
+
+**Fecha:** 2026-11-29 · **Tipo:** `fix` + `docs` · **Informe:** [`auditoria-calidad.md`](./auditoria-calidad.md)
+
+**Motivo.** T-40/T-42 y la revisión de contraste pendiente de T-23/T-24.
+
+**Cambios**
+
+- `variables.css`: token `--color-bronze-deep` (`#7F604D`) y roles `--accent-on-light`, `--focus-ring` y `--focus-ring-on-dark`.
+- Etiquetas pequeñas en bronce (`.eyebrow` en bandas claras, `.badge` de propósito y etiquetas de proyectos) pasan a `--accent-on-light`: de 3,3–3,8:1 a ≥ 4,84:1.
+- Anillo de foco: `--focus-ring` en superficies claras y `--focus-ring-on-dark` en header, bandas oscuras y pie; la tarjeta del formulario conserva el anillo para fondo claro.
+- Sin cambios en HTML, JS, contratos `data-js`/`name` ni CSP. Los acentos en cursiva de títulos no cambian (texto grande, cumplen 3:1).
+
+**Verificación.** axe-core 4.10.2 (WCAG 2.2 AA) en escritorio, móvil, menú abierto y formulario con errores: 10 → 0 infracciones. Recorrido con Tab: 15 → 0 anillos por debajo de 3:1. Lighthouse 12.2.1 en local: 91/100/100/100 móvil y 99/100/100/100 escritorio. Ningún hex fuera de `variables.css`.
+
+**Pendiente.** Lector de pantalla y matriz de navegadores (T-41); Lighthouse sobre el sitio publicado; Open Graph cuando haya dominio (T-43, D-03).
 
 ---
 

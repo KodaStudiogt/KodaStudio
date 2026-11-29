@@ -21,6 +21,8 @@
     --color-bronze: #B08D79;
     --color-bronze-dark: #9C7A65;
     --color-bronze-light: #D9BFAE;
+    /* Bronce para texto pequeño sobre linen: ≥ 4.5:1 (WCAG AA) en linen, linen-dark y linen-light */
+    --color-bronze-deep: #7F604D;
     --color-charcoal: #241D1F;
     --color-muted: #6E6366;
 
@@ -36,6 +38,11 @@
     --accent-on-dark: var(--color-bronze-light);
     --line-on-dark: color-mix(in srgb, var(--color-bronze) 35%, transparent);
     --line-on-light: color-mix(in srgb, var(--color-plum) 18%, transparent);
+    --accent-on-light: var(--color-bronze-deep);
+
+    /* Anillo de foco: ≥ 3:1 (WCAG 1.4.11) contra el fondo de cada banda */
+    --focus-ring: var(--color-bronze-deep);
+    --focus-ring-on-dark: var(--color-bronze);
 
     /* ============ Tipografía ============ */
     --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;

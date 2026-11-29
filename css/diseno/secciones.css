@@ -53,11 +53,26 @@
     color: var(--color-plum);
 }
 
+/* Acento de títulos: texto grande, basta 3:1 */
 .band--light :is(h1, h2) em,
-.band--light-alt :is(h1, h2) em,
+.band--light-alt :is(h1, h2) em {
+    color: var(--color-bronze-dark);
+}
+
+/* Etiquetas pequeñas: necesitan 4.5:1 */
 .band--light .eyebrow,
 .band--light-alt .eyebrow {
-    color: var(--color-bronze-dark);
+    color: var(--accent-on-light);
+}
+
+/* Foco visible sobre superficies oscuras */
+:is(.navbar, .band--dark, .band--plum, .footer) :focus-visible {
+    outline-color: var(--focus-ring-on-dark);
+}
+
+/* ...salvo dentro de tarjetas claras (el formulario va en linen sobre plum) */
+:is(.navbar, .band--dark, .band--plum, .footer) .contact__form-wrapper :focus-visible {
+    outline-color: var(--focus-ring);
 }
 
 .band--dark strong,

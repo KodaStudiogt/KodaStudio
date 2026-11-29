@@ -24,7 +24,7 @@
 }
 
 .purpose-card .badge {
-    color: var(--color-bronze-dark);
+    color: var(--accent-on-light);
 }
 
 .purpose-card__title {

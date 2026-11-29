@@ -6,10 +6,10 @@
     "semantic_hash": "0a0ef578e59e2bb38c69f1dcb49a0e1a"
   },
   "css/base/reset.css": {
-    "mtime": 1795843162.7467673,
-    "seen": 1795843578.839905,
-    "ast_hash": "63fd1db5e0e84b06fd4962765af120ff",
-    "semantic_hash": "63fd1db5e0e84b06fd4962765af120ff"
+    "mtime": 1795913173.9232085,
+    "seen": 1795913298.5591776,
+    "ast_hash": "ca554332dbeed5db874259d829b20064",
+    "semantic_hash": ""
   },
   "css/base/tipografia.css": {
     "mtime": 1795843162.7467983,
@@ -18,10 +18,10 @@
     "semantic_hash": "94e84459fcd206ac137aac6ab653ee8d"
   },
   "css/base/variables.css": {
-    "mtime": 1795843162.7467983,
-    "seen": 1795843578.8399093,
-    "ast_hash": "d85780df191bf0f633f5a0c23f97d62c",
-    "semantic_hash": "d85780df191bf0f633f5a0c23f97d62c"
+    "mtime": 1795913172.9552085,
+    "seen": 1795913298.5591874,
+    "ast_hash": "a7459bbe5c744e305cf90817f288c39f",
+    "semantic_hash": ""
   },
   "css/componentes/botones.css": {
     "mtime": 1795843162.7467983,
@@ -36,10 +36,10 @@
     "semantic_hash": "43f1cfc251ec8927f3dbbea7e8204f50"
   },
   "css/componentes/proyectos.css": {
-    "mtime": 1795843162.7469163,
-    "seen": 1795843578.839913,
-    "ast_hash": "caa332e371d5bce0a1e5778e84c34100",
-    "semantic_hash": "caa332e371d5bce0a1e5778e84c34100"
+    "mtime": 1795913178.7752087,
+    "seen": 1795913298.5592031,
+    "ast_hash": "a3c7119a82988f2dd7214f32ba3e9b30",
+    "semantic_hash": ""
   },
   "css/componentes/selector-servicios.css": {
     "mtime": 1795843162.7469163,
@@ -48,10 +48,10 @@
     "semantic_hash": "aad55305e2ce0b1a85e1948d4244ee2f"
   },
   "css/componentes/tarjetas.css": {
-    "mtime": 1795843162.7469163,
-    "seen": 1795843578.8399148,
-    "ast_hash": "16ac4f9603336a46d8792f5d76f47369",
-    "semantic_hash": "16ac4f9603336a46d8792f5d76f47369"
+    "mtime": 1795913177.8232088,
+    "seen": 1795913298.5592082,
+    "ast_hash": "c697f8cf2ffd07c49eb3f1cb0bbdd59d",
+    "semantic_hash": ""
   },
   "css/diseno/encabezado.css": {
     "mtime": 1795843162.7469163,
@@ -66,10 +66,10 @@
     "semantic_hash": "2a721fa3fd02e1f064b915bc072c3670"
   },
   "css/diseno/secciones.css": {
-    "mtime": 1795843162.7470987,
-    "seen": 1795843578.8399184,
-    "ast_hash": "c2718faac72b2b6d1dd3468c93252776",
-    "semantic_hash": "c2718faac72b2b6d1dd3468c93252776"
+    "mtime": 1795913215.967211,
+    "seen": 1795913298.5592153,
+    "ast_hash": "c93db5ab2ee6826b3d5b83104c23d919",
+    "semantic_hash": ""
   },
   "css/principal.css": {
     "mtime": 1795843162.7470987,
@@ -252,16 +252,16 @@
     "semantic_hash": "39e45ca68c2da0b3b1f6683b1f3c712b"
   },
   "documentacion/backlog.md": {
-    "mtime": 1795843162.7473896,
-    "seen": 1795843578.8399477,
-    "ast_hash": "74e43735699b26b2911048391fce3d2a",
-    "semantic_hash": "74e43735699b26b2911048391fce3d2a"
+    "mtime": 1795913297.5396695,
+    "seen": 1795913298.5592911,
+    "ast_hash": "3d2c7fece8fdeaac7c5efa04712d0a4e",
+    "semantic_hash": ""
   },
   "documentacion/changelog.md": {
-    "mtime": 1795910744.866568,
-    "seen": 1795910892.5688922,
-    "ast_hash": "28f28ff6ee5bc52b75c8779d1065aaac",
-    "semantic_hash": "28f28ff6ee5bc52b75c8779d1065aaac"
+    "mtime": 1795913297.5896971,
+    "seen": 1795913298.5592935,
+    "ast_hash": "8a6ad25028d6cb7898e33525fa0112bf",
+    "semantic_hash": ""
   },
   "documentacion/decisiones-de-d.md": {
     "mtime": 1795843162.7473896,
@@ -328,5 +328,11 @@
     "seen": 1795843578.8399596,
     "ast_hash": "2d78117900dd8f68c98fb9e6adaadaa6",
     "semantic_hash": "2d78117900dd8f68c98fb9e6adaadaa6"
+  },
+  "documentacion/auditoria-calidad.md": {
+    "mtime": 1795913282.459215,
+    "seen": 1795913298.559288,
+    "ast_hash": "ff37438838207c0a5bda75ec7175b2af",
+    "semantic_hash": ""
   }
 }

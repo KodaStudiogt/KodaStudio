@@ -47,8 +47,8 @@
 | T-20 | `#esencia`: fondo `linen-dark` y grid 12 columnas (historia 4/8) | D | — | ✅ | Proporciones sostenidas en tablet y móvil |
 | T-21 | Misión y Visión con etiqueta, cita y pie numerado | D | — | ✅ | Contenido literal de spec §2.C |
 | T-22 | `pie-de-pagina.css` + `pie-de-pagina.vista.js` con año dinámico | D | 0,5 | 🟡 | Falta pulido de la fila superior y del isotipo |
-| T-23 | `#contacto`: layout 5/7 sobre `--color-plum` | A | 0,5 | 🟡 | Falta revisar contraste real de textos secundarios |
-| T-24 | `formularios.css`: inputs, foco, `.has-error`, confirmación | A | 0,5 | 🟡 | Falta auditoría de contraste AA sobre fondo claro |
+| T-23 | `#contacto`: layout 5/7 sobre `--color-plum` | A | 0,5 | ✅ | Contraste AA verificado con axe (CH-013, [auditoría](./auditoria-calidad.md)) |
+| T-24 | `formularios.css`: inputs, foco, `.has-error`, confirmación | A | 0,5 | ✅ | Contraste AA y anillo de foco ≥ 3:1 verificados, también con errores visibles (CH-013) |
 | T-25 | Formulario HTML accesible con contrato de `name`/`id` | A | — | ✅ | Honeypot presente y `aria-describedby` en cada campo |
 | T-26 | `selector-servicios.controlador.js`: `Set()`, `aria-pressed`, input hidden | A | — | ✅ | Quitar una píldora actualiza `selected_services` |
 
@@ -80,9 +80,9 @@
 
 | ID | Tarea | Dueño | Est. | Estado | Criterio de aceptación |
 | --- | --- | --- | --- | --- | --- |
-| T-40 | Auditoría de accesibilidad: teclado, contraste, landmarks | Ambos | 0,75 | ⚪ | Recorrido completo con Tab sin trampas de foco |
+| T-40 | Auditoría de accesibilidad: teclado, contraste, landmarks | Ambos | 0,75 | 🟡 | Automática hecha (axe 0 infracciones, Tab sin trampas, CH-013); falta lector de pantalla |
 | T-41 | Matriz de pruebas 375/768/1440 en Chrome, Firefox y Safari | Ambos | 0,75 | ⚪ | Sin defectos bloqueantes |
-| T-42 | Rendimiento: fuentes, imágenes, Lighthouse ≥ 90 | D | 0,5 | ⚪ | Informe guardado en `documentacion/` |
+| T-42 | Rendimiento: fuentes, imágenes, Lighthouse ≥ 90 | D | 0,5 | ✅ | Lighthouse 91 móvil / 99 escritorio en local; informe en [`auditoria-calidad.md`](./auditoria-calidad.md) |
 | T-43 | SEO: `title`, `description`, Open Graph, favicon | D | 0,5 | ⚪ | Vista previa correcta al compartir |
 | T-44 | Deploy, dominio, HTTPS y buzón del correo | A | 0,75 | ⚪ | URL pública con candado y correo que responde |
 | T-45 | Aviso de privacidad en el footer (si D-04 lo exige) | A | 0,25 | ⚪ | Enlace visible y texto aprobado |
