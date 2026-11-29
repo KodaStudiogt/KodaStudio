@@ -1,7 +1,7 @@
 # Bitácora de cambios — Koda Studio
 
 > Registro cronológico de lo que se ha hecho en el proyecto. **Se actualiza en cada entrega**, no solo en los hitos.
-> **Última actualización:** 2026-11-23. Rediseño con el sistema de `DESIGN.md` y la paleta Koda, sección Proyectos y adaptación móvil (CH-011, en rama `diseno_actualizado`, PR a `main`).
+> **Última actualización:** 2026-11-29. Grafo de conocimiento con graphify y referencia cruzada del formulario en la especificación (CH-012, rama `claude/bold-johnson-sot94j`, PR #29 a `main`).
 
 ## Convención
 
@@ -14,6 +14,7 @@
 
 | ID | Fecha | Tipo | Resumen | Ref. |
 | --- | --- | --- | --- | --- |
+| CH-012 | 2026-11-29 | `docs` + `chore` | Grafo de conocimiento con graphify y enlaces formulario → datos en la especificación | PR #29 (`af6714c`, `d7370e3`…) |
 | CH-011 | 2026-11-23 | `design` | Rediseño estilo `DESIGN.md` con paleta Koda, sección Proyectos y móvil | Rama `diseno_actualizado` (`195d2f7`…) |
 | CH-010 | 2026-11-22 | `chore` | Proyecto Vercel nuevo `koda-studio` con encabezados de seguridad y dominio permitido en la función | `37bd642` |
 | CH-009 | 2026-11-22 | `fix` + `refactor` + `docs` | Sincronización con PR #24–#26, formulario global en el proyecto Supabase de Diego y estructura MVC en español | `206c0df`, `c204b5e` |
@@ -26,6 +27,24 @@
 | CH-002 | 2026-11-19 | `docs` | Estado consolidado: bitácora, plan, backlog y decisiones actualizados | Solo documentación |
 | CH-001 | 2026-11-19 | `refactor` | Alineación con la especificación editorial y el estándar anti-conflictos | `c0bd569` |
 | CH-000 | 2026-11-19 | `feat` | Andamio inicial: estructura de carpetas y módulos vacíos | `f114d9c` |
+
+---
+
+## CH-012 · Grafo de conocimiento y referencia cruzada del formulario
+
+**Fecha:** 2026-11-29 · **Tipo:** `docs` + `chore`
+
+**Motivo.** Dar contexto persistente del proyecto a las sesiones de Claude Code y documentar en la especificación la relación entre el formulario de contacto y la base de datos, que solo se veía a través del `README.md`.
+
+**Cambios**
+
+- graphify instalado a nivel de proyecto (`.claude/`: skill, hooks y reglas en `CLAUDE.md`).
+- Grafo generado en `graphify-out/` (`graph.json`, `GRAPH_REPORT.md`, `graph.html`): código por AST y documentación, `index.html` y logotipos por extracción semántica. La caché local queda fuera del repo (`.gitignore`).
+- `especificacion.md` §2.E: nota de referencia cruzada con los `name` del formulario y enlaces a `estandar.md` §5, `decisiones-pendientes.md` D-02 y `base-de-datos/README.md`. No cambia copy ni dirección de arte.
+
+**Verificación.** `graphify query` y `graphify path` responden sobre el grafo; los `name` citados coinciden con `index.html`, `selectores.js` y la Edge Function `contact`.
+
+**Pendiente.** Reconstruir la parte semántica del grafo cuando cambie la documentación (`graphify update .` solo cubre código).
 
 ---
 
