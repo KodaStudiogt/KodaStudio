@@ -2,8 +2,8 @@
 
 Vista 3D interna con los agentes de IA de Koda Studio y el reparto de proyectos.
 
-**Versión en vivo (privada):** <https://claude.ai/artifact/TQzi4fnpcaQUytG6VyQAA4>
-Es un Artifact de claude.ai: solo entra quien tenga acceso desde su menú *Compartir*.
+**Versión en vivo:** Artifact de claude.ai «Oficina Koda Studio» (búscalo en tus artifacts). El enlace no se escribe aquí: este repositorio es público.
+Solo entra quien tenga acceso desde su menú *Compartir*; mantenlo limitado a la organización.
 `oficina/` está en `.vercelignore`, así que **no** se publica en el sitio de Vercel.
 
 ## En vivo
