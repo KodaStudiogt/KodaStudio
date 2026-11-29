@@ -116,10 +116,13 @@ Deno.serve(async (request) => {
 
   const kc_resendKey = Deno.env.get("RESEND_API_KEY");
   // Sin dominio verificado en Resend se usa su remitente de pruebas.
-  const kc_from = Deno.env.get("CONTACT_FROM_EMAIL") || "Koda Studio <onboarding@resend.dev>";
+  const kc_from = Deno.env.get("CONTACT_FROM_EMAIL")?.trim() || "Koda Studio <onboarding@resend.dev>";
+  // Formato aceptado por Resend: "correo@dominio" o "Nombre <correo@dominio>", en una sola línea.
+  const kc_fromIsValid = /^(?:[^<>\r\n]+ )?<[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+>$|^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(kc_from);
   const kc_to = (Deno.env.get("CONTACT_TO_EMAIL") ?? "").split(",").map((kc_email) => kc_email.trim()).filter(Boolean);
-  if (!kc_resendKey || !kc_to.length || kc_to.some((kc_email) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(kc_email))) {
-    const kc_error = "Configuración de correo incompleta o inválida";
+  if (!kc_resendKey || !kc_fromIsValid || !kc_to.length || kc_to.some((kc_email) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(kc_email))) {
+    // No se registran valores de secretos: solo qué parte de la configuración falla.
+    const kc_error = !kc_fromIsValid ? "CONTACT_FROM_EMAIL con formato inválido" : "Configuración de correo incompleta o inválida";
     console.error(kc_error);
     await kc_supabase.from("kc_contact_requests").update({ email_error: kc_error }).eq("id", kc_requestId);
     return kc_reply(503, { ok: false, error: "email_configuration", id: kc_requestId }, kc_origin, kc_isAllowed);

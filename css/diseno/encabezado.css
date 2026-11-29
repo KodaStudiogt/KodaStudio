@@ -24,7 +24,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    max-width: var(--kc-container);
+    /* El gutter va dentro: así el contenido mide lo mismo que .band__inner y
+       la marca y el CTA caen en la misma vertical que el Hero */
+    max-width: calc(var(--kc-container) + 2 * var(--kc-gutter));
     min-height: var(--kc-header-height);
     margin-inline: auto;
     padding: 0.75rem var(--kc-gutter);
@@ -62,14 +64,21 @@
     gap: 1.75rem;
 }
 
+/* Cada li como caja flex: sin línea de texto que desplace el enlace hacia abajo */
+.navbar__links > li {
+    display: flex;
+}
+
 .navbar__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink-on-dark);
-    padding-block: 0.5rem;
     transition: color var(--transition-base);
 }
 
@@ -132,7 +141,9 @@
 .mobile-menu {
     display: none;
     position: fixed;
-    inset: var(--kc-header-height) 0 0;
+    /* Empieza justo bajo la línea inferior de la barra: altura mínima, el
+       exceso de safe-area sobre el padding de 0.75rem y 1px de borde */
+    inset: calc(var(--kc-header-height) + max(0px, env(safe-area-inset-top, 0px) - 0.75rem) + 1px) 0 0;
     z-index: 29;
     overflow-y: auto;
     padding: 1rem var(--kc-gutter) max(2rem, env(safe-area-inset-bottom));

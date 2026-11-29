@@ -95,6 +95,26 @@
     padding-bottom: clamp(3rem, 8vw, 5rem);
 }
 
+/* Textura de papel (especificacion.md · .paper-texture): grano fino en SVG
+   (archivo propio, permitido por img-src 'self') y una trama de puntos de
+   bronce muy tenue. Es textura plana, no un degradado visible ni una sombra.
+   El Hero la lleva por selector, sin clase extra en el HTML. */
+.hero,
+.paper-texture {
+    background-image:
+        url("../../recursos/imagenes/fondos/textura-papel.svg"),
+        radial-gradient(circle, color-mix(in srgb, var(--color-bronze-light) 16%, transparent) 0.8px, transparent 1.3px);
+    background-size: 240px 240px, 22px 22px;
+    background-position: 0 0, center top;
+}
+
+@media (forced-colors: active) {
+    .hero,
+    .paper-texture {
+        background-image: none;
+    }
+}
+
 .hero__inner {
     display: grid;
     justify-items: center;

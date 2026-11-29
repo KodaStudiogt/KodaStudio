@@ -49,6 +49,10 @@
     --accent-on-dark: var(--color-bronze-light);
     --line-on-dark: color-mix(in srgb, var(--color-bronze) 35%, transparent);
     --line-on-light: color-mix(in srgb, var(--color-plum) 18%, transparent);
+    /* Bordes de controles y foco sobre claro: ≥ 3:1 (WCAG 1.4.11) */
+    --line-control-on-light: var(--color-bronze-dark);   /* 3.67:1 sobre linen */
+    --focus-on-light: var(--color-plum);                  /* 11.4:1 sobre linen */
+    --ink-placeholder: var(--color-muted);                /* 5.6:1 sobre linen-light */
 
     /* ============ Tipografía ============ */
     --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;

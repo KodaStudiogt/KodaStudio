@@ -77,10 +77,10 @@ Secretos de la función (Supabase › Edge Functions › Secrets). **El correo d
 | `CONTACT_TO_EMAIL` | Sí | Uno o más buzones de destino separados por comas |
 | `IP_HASH_SALT` | Recomendado | Texto aleatorio para anonimizar la IP del límite de solicitudes |
 | `ALLOWED_ORIGINS` | No | Dominios **adicionales**, separados por comas (ej. un dominio propio futuro). `https://kodastudio-web.vercel.app` y `localhost`/`127.0.0.1` en los puertos 8000, 5500 y 3000 ya están permitidos en el código |
-| `CONTACT_FROM_EMAIL` | Sí, si el destino no es el dueño de Resend | Remitente con dominio verificado en Resend. Sin él se usa `onboarding@resend.dev`, que **solo entrega al correo dueño de la cuenta Resend** |
+| `CONTACT_FROM_EMAIL` | Sí, si el destino no es el dueño de Resend | Remitente con dominio verificado en Resend. Sin él se usa `onboarding@resend.dev`, que **solo entrega al correo dueño de la cuenta Resend**. Pasos: [`documentacion/resend-dominio-remitente.md`](documentacion/resend-dominio-remitente.md) |
 | `RATE_LIMIT_MAX` | No | Solicitudes por conexión cada 10 min (5 por defecto) |
 
-Si falta `RESEND_API_KEY` o `CONTACT_TO_EMAIL`, la solicitud se guarda, se registra el error y la función responde 503. Si Resend rechaza o no puede entregar el correo, responde 502. La función debe redesplegarse después de cambiar su código; los secretos se actualizan por separado en Supabase.
+Si falta `RESEND_API_KEY` o `CONTACT_TO_EMAIL`, o `CONTACT_FROM_EMAIL` no tiene formato válido, la solicitud se guarda, se registra el error y la función responde 503. Si Resend rechaza o no puede entregar el correo, responde 502. La función debe redesplegarse después de cambiar su código; los secretos se actualizan por separado en Supabase.
 
 Instala Supabase CLI y Docker en el entorno de desarrollo; estos comandos son para el backend local:
 

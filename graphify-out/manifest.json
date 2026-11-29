@@ -18,9 +18,9 @@
     "semantic_hash": "94e84459fcd206ac137aac6ab653ee8d"
   },
   "css/base/variables.css": {
-    "mtime": 1795921176.018872,
-    "seen": 1795921562.010444,
-    "ast_hash": "f2b55e0d49a584703c56333de15dc776",
+    "mtime": 1795921694.4948442,
+    "seen": 1795921699.8457074,
+    "ast_hash": "0911b4c27b73bbf703d77da82455f4e6",
     "semantic_hash": ""
   },
   "css/componentes/botones.css": {
@@ -30,10 +30,10 @@
     "semantic_hash": "8047d9ac91ffc5c233a5329c49c13dde"
   },
   "css/componentes/formularios.css": {
-    "mtime": 1795919171.912966,
-    "seen": 1795919774.3514926,
-    "ast_hash": "43f1cfc251ec8927f3dbbea7e8204f50",
-    "semantic_hash": "43f1cfc251ec8927f3dbbea7e8204f50"
+    "mtime": 1795921700.7948446,
+    "seen": 1795921724.4156597,
+    "ast_hash": "da2ca81aa6e4f7243bb01658aa77477a",
+    "semantic_hash": ""
   },
   "css/componentes/proyectos.css": {
     "mtime": 1795919171.912966,
@@ -54,10 +54,10 @@
     "semantic_hash": "16ac4f9603336a46d8792f5d76f47369"
   },
   "css/diseno/encabezado.css": {
-    "mtime": 1795919171.912966,
-    "seen": 1795919774.3515048,
-    "ast_hash": "927c3a0895bcb0f4f01681e49ac33305",
-    "semantic_hash": "927c3a0895bcb0f4f01681e49ac33305"
+    "mtime": 1795921687.642844,
+    "seen": 1795921699.845717,
+    "ast_hash": "57cba20c5224b65633033bc48c5dbc95",
+    "semantic_hash": ""
   },
   "css/diseno/pie-de-pagina.css": {
     "mtime": 1795919171.9131577,
@@ -66,10 +66,10 @@
     "semantic_hash": "2a721fa3fd02e1f064b915bc072c3670"
   },
   "css/diseno/secciones.css": {
-    "mtime": 1795919171.9131577,
-    "seen": 1795919774.3515103,
-    "ast_hash": "c2718faac72b2b6d1dd3468c93252776",
-    "semantic_hash": "c2718faac72b2b6d1dd3468c93252776"
+    "mtime": 1795921763.7747147,
+    "seen": 1795921776.0184002,
+    "ast_hash": "136eb0a0cd4e364eb62f36cbb3d5f2da",
+    "semantic_hash": ""
   },
   "css/principal.css": {
     "mtime": 1795919171.9131577,
@@ -186,10 +186,10 @@
     "semantic_hash": "1169cac61f67a0ef19e485eca9f5dbc1"
   },
   "supabase/functions/contact/index.ts": {
-    "mtime": 1795919171.919292,
-    "seen": 1795919774.3515906,
-    "ast_hash": "051c5e6a94d614ebdef36eb2ffc58b2a",
-    "semantic_hash": "051c5e6a94d614ebdef36eb2ffc58b2a"
+    "mtime": 1795921635.2148407,
+    "seen": 1795921699.845781,
+    "ast_hash": "3dc4a6d7e2bfa2b59fc6eefcc15f1795",
+    "semantic_hash": ""
   },
   "supabase/migrations/20261120000000_core_schema.sql": {
     "mtime": 1795919171.919292,
@@ -222,16 +222,16 @@
     "semantic_hash": "9b31786b637be3c13978bec4c2330752"
   },
   "CLAUDE.md": {
-    "mtime": 1795920858.3927414,
-    "seen": 1795920870.0701303,
-    "ast_hash": "15d8be3f82bcccecf28e24c0af8de00a",
+    "mtime": 1795921703.915313,
+    "seen": 1795921724.415725,
+    "ast_hash": "50b66b451b05edd4dcc11a9a84f392e1",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795919171.9120579,
-    "seen": 1795919774.3516364,
-    "ast_hash": "165abef4bcffd4431c7278c0ef46271c",
-    "semantic_hash": "165abef4bcffd4431c7278c0ef46271c"
+    "mtime": 1795921699.0834591,
+    "seen": 1795921699.8457992,
+    "ast_hash": "819077d972343b1ee3211072e68a45e1",
+    "semantic_hash": ""
   },
   "base-de-datos/README.md": {
     "mtime": 1795919171.9120579,
@@ -432,9 +432,9 @@
     "semantic_hash": ""
   },
   "oficina/README.md": {
-    "mtime": 1795920858.3913682,
-    "seen": 1795920870.0701435,
-    "ast_hash": "31066edfed3c56b252fec370f78f4099",
+    "mtime": 1795921703.9157698,
+    "seen": 1795921724.4157782,
+    "ast_hash": "6f94eafbcb2d848caf2a87c3a216c935",
     "semantic_hash": ""
   },
   "oficina/index.html": {
@@ -453,6 +453,30 @@
     "mtime": 1795920789.1587903,
     "seen": 1795920870.0701444,
     "ast_hash": "90f9a59131acac5712a0f859f6fa3c8e",
+    "semantic_hash": ""
+  },
+  "documentacion/aviso-de-privacidad.md": {
+    "mtime": 1795921678.5708432,
+    "seen": 1795921699.8458045,
+    "ast_hash": "d09d5d44a6b495c80158ea1edd531409",
+    "semantic_hash": ""
+  },
+  "documentacion/checklist-publicacion.md": {
+    "mtime": 1795921695.9978821,
+    "seen": 1795921699.8458087,
+    "ast_hash": "83f62f91c7c8f19a5fec510e2660bfc4",
+    "semantic_hash": ""
+  },
+  "documentacion/resend-dominio-remitente.md": {
+    "mtime": 1795921693.0108442,
+    "seen": 1795921699.8458178,
+    "ast_hash": "327c8b8ce5561a28aba04c525fd70b5e",
+    "semantic_hash": ""
+  },
+  "recursos/imagenes/fondos/textura-papel.svg": {
+    "mtime": 1795921711.2829335,
+    "seen": 1795921724.4157822,
+    "ast_hash": "bd06a039e0780433f80f09261d9e597a",
     "semantic_hash": ""
   }
 }
