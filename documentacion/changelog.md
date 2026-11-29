@@ -1,7 +1,7 @@
 # Bitácora de cambios — Koda Studio
 
 > Registro cronológico de lo que se ha hecho en el proyecto. **Se actualiza en cada entrega**, no solo en los hitos.
-> **Última actualización:** 2026-11-29. Grafo de conocimiento con graphify y referencia cruzada del formulario en la especificación (CH-012, rama `claude/bold-johnson-sot94j`, PR #29 a `main`).
+> **Última actualización:** 2026-11-29. Primera ronda de los agentes de IA en la landing (CH-015, rama `claude/peaceful-rubin-ba7pdv`, `5b6885d`). CH-013 queda reservado para la rama `claude/bold-johnson-sot94j` (contraste AA de etiquetas y anillo de foco), aún sin fusionar.
 
 ## Convención
 
@@ -14,7 +14,8 @@
 
 | ID | Fecha | Tipo | Resumen | Ref. |
 | --- | --- | --- | --- | --- |
-| CH-013 | 2026-11-29 | `feat` | Oficina 3D con los agentes de IA y reparto de proyectos (`oficina/`, `.claude/agents/`) | Rama `claude/peaceful-rubin-ba7pdv` |
+| CH-015 | 2026-11-29 | `fix` + `style` + `docs` | Primera ronda de los agentes en la landing: formulario a AA, header y textura del Hero, `CONTACT_FROM_EMAIL`, aviso de privacidad (borrador) y checklist de publicación | Rama `claude/peaceful-rubin-ba7pdv` (`5b6885d`) |
+| CH-014 | 2026-11-29 | `feat` | Oficina 3D con los agentes de IA y reparto de proyectos (`oficina/`, `.claude/agents/`) | Rama `claude/peaceful-rubin-ba7pdv` (`a3afb90`…`8476554`) |
 | CH-012 | 2026-11-29 | `docs` + `chore` | Grafo de conocimiento con graphify y enlaces formulario → datos en la especificación | PR #29 (`af6714c`, `d7370e3`…) |
 | CH-011 | 2026-11-23 | `design` | Rediseño estilo `DESIGN.md` con paleta Koda, sección Proyectos y móvil | Rama `diseno_actualizado` (`195d2f7`…) |
 | CH-010 | 2026-11-22 | `chore` | Proyecto Vercel nuevo `koda-studio` con encabezados de seguridad y dominio permitido en la función | `37bd642` |
@@ -31,7 +32,39 @@
 
 ---
 
-## CH-013 · Oficina 3D de agentes de IA
+## CH-015 · Primera ronda de los agentes en la landing
+
+**Fecha:** 2026-11-29 · **Tipo:** `fix` + `style` + `docs` · **Commit:** `5b6885d`
+
+**Motivo.** Repartir entre los agentes de la oficina (CH-014) los pendientes del README de la landing y cerrar los que no dependen de nadie del equipo: contraste del formulario, acabado del header y del Hero, remitente del correo, aviso de privacidad y checklist para publicar.
+
+**Cambios**
+
+- **Diseño (formulario a AA).** Tokens nuevos en `css/base/variables.css`: `--line-control-on-light` (bronze-dark, 3,67:1 sobre linen) para el borde de los campos, `--focus-on-light` (plum, 11,4:1) para el foco y `--ink-placeholder` (muted, 5,6:1) para el placeholder. `css/componentes/formularios.css` los usa; el foco ya no lleva sombra (DESIGN.md: sin sombras).
+- **Frontend (header y Hero).** `css/diseno/encabezado.css`: la barra se alinea con la retícula del Hero en 375, 768 y 1440 px, los enlaces van centrados con objetivo táctil de 44 px y el menú móvil ya no se solapa con la barra. `css/diseno/secciones.css`: textura de papel del Hero con CSS y un SVG propio en `recursos/imagenes/fondos/textura-papel.svg` (servido desde el mismo origen, compatible con la CSP).
+- **Backend (`CONTACT_FROM_EMAIL`).** `supabase/functions/contact/index.ts` valida el formato del remitente (`correo@dominio` o `Nombre <correo@dominio>`, en una línea). Si es inválido responde 503 `email_configuration` en lugar de un 502 de entrega, y registra qué parte falla sin escribir el valor del secreto. Guía paso a paso del dominio remitente en [`resend-dominio-remitente.md`](./resend-dominio-remitente.md), enlazada desde el README.
+- **Contenido.** Borrador del aviso de privacidad en [`aviso-de-privacidad.md`](./aviso-de-privacidad.md), redactado a partir del formulario, la Edge Function, las migraciones y `vercel.json`. Lleva marcados los datos `[POR DEFINIR]` y una lista de puntos problemáticos para el equipo. **No se publica** hasta que lo revise una persona del estudio con asesoría legal.
+- **DevOps.** [`checklist-publicacion.md`](./checklist-publicacion.md): roles, estado real de las ramas, comprobaciones antes y después de publicar, plan de reversión (Vercel, Git, Supabase/Resend) y qué publica `.vercelignore`.
+- **Hallazgo de proceso.** `develop` está 13 commits por detrás de `main` y ninguno por delante: CH-011 y CH-012 entraron directo a `main`. El pendiente «fusionar `develop` → `main`» ya no aplica. Lo que toca ahora son los PRs de cierre a `main` y el tag `v1.0.0` (T-46), y nivelar `develop` con un fast-forward antes de abrir ramas nuevas desde ella.
+
+**Verificación**
+
+- Contrastes calculados para los tres tokens nuevos sobre las superficies del formulario (valores en los comentarios de `variables.css`).
+- Header y Hero revisados a 375, 768 y 1440 px.
+- Estado de las ramas comprobado con `git fetch origin` (`develop` 13 detrás de `main`).
+- El agente de QA hizo un recorrido de accesibilidad y el de seguridad una revisión del sitio, la función y `.vercelignore`. Sus hallazgos están abajo y en el backlog (T-60 a T-72).
+- **No verificado:** la validación de `CONTACT_FROM_EMAIL` no se ha probado con la función desplegada (sigue en esta rama). Tampoco hubo pruebas en dispositivos reales.
+
+**Pendiente**
+
+- **Lo resuelve `claude/bold-johnson-sot94j` (CH-013, commit `6c12561`) al fusionarse.** QA F1: las etiquetas bronze sobre bandas claras quedan a 3,3–3,8:1. QA F2: el anillo de foco bronze queda a 2,85:1 sobre la tarjeta del formulario.
+- **QA, sin resolver.** F3: el menú móvil no es modal (el foco se escapa y el fondo se desplaza). F4: a 768 px el menú no se cierra al ensanchar la ventana, porque el CSS usa `max-width: 48rem` y el JS `min-width: 48rem`. F5: el foco se pierde tras enviar o restablecer el formulario. F6: la caja de estado ofrece «Enviar otra solicitud» también cuando hay error, y esa acción borra los datos.
+- **Seguridad, sin resolver.** I-1: el `.vercelignore` de `main` no excluye `.claude/` ni `graphify-out/`, así que producción los sirve hoy (esta rama ya los excluye; se corrige al fusionar). I-2: si falta `IP_HASH_SALT`, la sal de la IP queda vacía. I-3: `ip_hash` y `user_agent` no tienen plazo de borrado. I-4: el límite de envíos podría eludirse con `X-Forwarded-For` (sin verificar). I-5: el upsert por correo sobrescribe `full_name`. I-6: el formulario no enlaza el aviso de privacidad. Hay además 11 hallazgos menores, entre ellos logs con posibles datos personales y orígenes `localhost` fijos en producción.
+- **Bloqueos humanos.** D-03: dominio, DNS y cuenta de Resend para verificar el remitente. Datos legales del responsable para cerrar el aviso (D-04). Logo SVG y favicon (D-05). Aprobación de los PRs de cierre a `main`.
+
+---
+
+## CH-014 · Oficina 3D de agentes de IA
 
 **Fecha:** 2026-11-29 · **Tipo:** `feat`
 
@@ -43,11 +76,12 @@
 - Página interna `oficina/` (Three.js r180 guardado en el repo por la CSP): sala en 3D, un robot por agente en su escritorio, ficha del agente, equipo y proyectos. Guía en `oficina/README.md`.
 - Primer proyecto registrado: los pendientes del README de la landing, repartidos entre los agentes.
 - Tokens `--color-agente-*` en `variables.css`.
-- Versión en vivo y privada como Artifact de claude.ai (`oficina/en-vivo.html` + `js/vivo.js`), con base de datos en tiempo real (estado de cada agente, proyectos y actividad). `oficina/` queda fuera del despliegue de Vercel (`.vercelignore`).
+- `oficina/`, `.claude/` y `graphify-out/` quedan fuera del despliegue de Vercel (`.vercelignore`). La oficina es de uso interno y no se publica en el sitio.
+- Numeración: esta entrada se registró primero como CH-013 y pasó a CH-014 porque la rama `claude/bold-johnson-sot94j`, anterior y aún sin fusionar, ya usa CH-013.
 
 **Verificación.** Chromium (Playwright) a 1440 × 900 y 390 × 844 con la CSP de `vercel.json`: sin errores de consola ni bloqueos de CSP; selección de agente y de proyecto probadas.
 
-**Pendiente.** Compartir el Artifact con la organización y con el socio desde su menú *Compartir*.
+**Pendiente.** Nada en la landing: la oficina no forma parte del sitio publicado.
 
 ---
 

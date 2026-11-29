@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795921699.0834591,
-    "seen": 1795921699.8457992,
-    "ast_hash": "819077d972343b1ee3211072e68a45e1",
+    "mtime": 1795929064.5217276,
+    "seen": 1795929068.0061917,
+    "ast_hash": "870a0b4d9879628220fc4accc11509d0",
     "semantic_hash": ""
   },
   "base-de-datos/README.md": {
@@ -252,15 +252,15 @@
     "semantic_hash": "39e45ca68c2da0b3b1f6683b1f3c712b"
   },
   "documentacion/backlog.md": {
-    "mtime": 1795919171.913531,
-    "seen": 1795919774.3516488,
-    "ast_hash": "74e43735699b26b2911048391fce3d2a",
-    "semantic_hash": "74e43735699b26b2911048391fce3d2a"
+    "mtime": 1795929064.5211148,
+    "seen": 1795929068.006197,
+    "ast_hash": "f743fac29026143a472dfdfb7ffec554",
+    "semantic_hash": ""
   },
   "documentacion/changelog.md": {
-    "mtime": 1795920869.1353846,
-    "seen": 1795920870.0701358,
-    "ast_hash": "e804816032480121ed04bf506ec316a3",
+    "mtime": 1795929050.4152815,
+    "seen": 1795929068.0061977,
+    "ast_hash": "45a3c39646ab75a16325ab42ea958f79",
     "semantic_hash": ""
   },
   "documentacion/decisiones-de-d.md": {

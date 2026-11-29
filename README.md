@@ -4,9 +4,9 @@ Landing page del estudio: **HTML5 + CSS3 + JavaScript (ES Modules)**, sin framew
 
 Repositorio: <https://github.com/KodaStudiogt/KodaStudio>
 
-> **Estado:** formulario funcionando globalmente contra el proyecto Supabase de Diego (`dglmtxbkfwjchxigmavc`): guarda cada solicitud y envía el correo con Resend (prueba real 200 · `email_sent: true` el 2026-11-22). Código reorganizado en capas MVC con nombres en español. Pendiente: publicar `develop` en `main`, dominio remitente propio y QA.
+> **Estado:** formulario funcionando globalmente contra el proyecto Supabase de Diego (`dglmtxbkfwjchxigmavc`): guarda cada solicitud y envía el correo con Resend (prueba real 200 · `email_sent: true` el 2026-11-22). Código reorganizado en capas MVC con nombres en español. Pendiente: PRs de cierre a `main`, dominio remitente propio, aviso de privacidad y los hallazgos de QA y seguridad del 2026-11-29 (backlog T-60 a T-72).
 > **Sitio:** <https://koda-studio-ivory.vercel.app> (Vercel, proyecto `koda-studio`, se publica en cada push a `main`). `kodastudio-web.vercel.app` es el proyecto anterior y ya no se actualiza.
-> **Última actualización:** 2026-11-22 · detalle en [`documentacion/changelog.md`](documentacion/changelog.md).
+> **Última actualización:** 2026-11-29 · detalle en [`documentacion/changelog.md`](documentacion/changelog.md).
 
 ---
 
@@ -26,11 +26,11 @@ Archivos compartidos (solo con PR avisado): `index.html`, `css/principal.css`, `
 | Listo | Pendiente |
 | --- | --- |
 | Estructura semántica completa con las seis anclas | SVGs del logo y favicon (D-05) |
-| Design tokens obligatorios y tipografía editorial | Composición fina del header y textura del Hero |
+| Design tokens obligatorios y tipografía editorial | Menú móvil modal y foco del formulario tras enviar (QA, backlog T-62 a T-65) |
 | Navegación móvil accesible, reveal, selector múltiple y validación | Contraste de la sección de contacto |
-| Logo integrado en header y footer | Dominio remitente verificado en Resend (`CONTACT_FROM_EMAIL`) |
-| Formulario global: guarda en Supabase (proyecto de Diego) y envía correo con Resend | Aviso de privacidad y QA final |
-| Animaciones: entrada del Hero, reveal escalonado, hover, navbar al hacer scroll y estados del formulario | Fusionar `develop` → `main` para que Vercel publique los cambios |
+| Logo integrado en header y footer | Dominio remitente verificado en Resend (`CONTACT_FROM_EMAIL`, [guía](documentacion/resend-dominio-remitente.md)) |
+| Formulario global: guarda en Supabase (proyecto de Diego) y envía correo con Resend | Aviso de privacidad: [borrador](documentacion/aviso-de-privacidad.md) pendiente de revisión legal; QA final |
+| Animaciones: entrada del Hero, reveal escalonado, hover, navbar al hacer scroll y estados del formulario | PRs de cierre a `main` (ver [`checklist-publicacion.md`](documentacion/checklist-publicacion.md)) |
 
 **Nada de éxito falso:** la confirmación requiere respuesta satisfactoria del endpoint.
 
@@ -40,6 +40,7 @@ Archivos compartidos (solo con PR avisado): `index.html`, `css/principal.css`, `
 
 | Fecha | Qué |
 | --- | --- |
+| 2026-11-29 | Formulario a AA, header alineado, textura del Hero, validación de `CONTACT_FROM_EMAIL`, borrador del aviso de privacidad y checklist de publicación (CH-015, rama sin fusionar) |
 | 2026-11-22 | Proyecto Vercel nuevo `koda-studio` con encabezados de seguridad (CH-010) |
 | 2026-11-22 | Formulario global en el proyecto Supabase de Diego y estructura MVC en español (CH-009) |
 | 2026-11-20 | Formulario habilitado en producción y animaciones profesionales (CH-008) |
@@ -139,7 +140,7 @@ Proyecto Vercel `koda-studio` (equipo `thesebast18`) conectado a `KodaStudiogt/K
 | `X-Frame-Options: DENY` · `X-Content-Type-Options: nosniff` | Evita clickjacking y el MIME sniffing |
 | `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` | Sin cámara, micrófono, ubicación ni pagos; aislamiento de ventana |
 
-`.vercelignore` evita publicar `supabase/`, `base-de-datos/`, `documentacion/` y los `.md`.
+`.vercelignore` evita publicar `supabase/`, `base-de-datos/`, `documentacion/` y los `.md`. Antes de publicar y para revertir, sigue [`documentacion/checklist-publicacion.md`](documentacion/checklist-publicacion.md).
 
 Si cambias el endpoint de Supabase o agregas un servicio externo, actualiza la CSP en `vercel.json`. Si agregas un dominio, súmalo a `kc_prodOrigins` o al secreto `ALLOWED_ORIGINS`.
 
@@ -252,3 +253,6 @@ Ramas permanentes: `main` (producción) y `develop` (integración). Una rama = u
 - [Especificación de diseño](documentacion/especificacion.md) — dirección de arte, copywriting, interacciones.
 - [Estándar anti-conflictos](documentacion/estandar.md) — variables, `data-js-*`, contrato del formulario.
 - [Arquitectura](documentacion/arquitectura.md) — estructura de carpetas y flujo técnico.
+- [Checklist de publicación](documentacion/checklist-publicacion.md) — pasos antes y después de publicar en `main` y plan de reversión.
+- [Dominio remitente en Resend](documentacion/resend-dominio-remitente.md) — cómo verificar el dominio y configurar `CONTACT_FROM_EMAIL`.
+- [Aviso de privacidad (borrador)](documentacion/aviso-de-privacidad.md) — texto pendiente de revisión legal; no se publica todavía.
