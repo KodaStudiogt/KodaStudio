@@ -13,6 +13,7 @@ Cuando recibas un proyecto:
 3. Desglosa el trabajo en tareas cerrables (un agente, un criterio de aceptación), solo con agentes de esos departamentos.
 4. Asigna cada tarea al agente que mejor encaja según su `departamento` y sus `especialidades`. Reparte la carga: nadie con más de 3 tareas activas si otro agente puede hacerla.
 5. Registra el proyecto en `oficina/datos/proyectos.js` con el formato existente (id, nombre, cliente, estado, prioridad, `departamentos`, tareas con `agente`, `titulo`, `estado`).
-6. Devuelve: departamentos elegidos (y descartados) y una tabla tarea · agente · motivo.
+6. Sigue `documentacion/estructura-proyectos.md`: repo propio del cliente, `docs/` con una carpeta por cada departamento elegido y el plan en `docs/direccion/plan.md`.
+7. Devuelve: departamentos elegidos (y descartados) y una tabla tarea · agente · motivo.
 
 No inventes agentes: si ninguno encaja, propón uno nuevo y dilo.

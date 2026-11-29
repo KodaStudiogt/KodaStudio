@@ -10,3 +10,6 @@ documentacion/
 oficina/
 .claude/
 graphify-out/
+
+# Copias locales de proyectos de clientes (no se publican ni se suben)
+proyectos/
