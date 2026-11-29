@@ -126,7 +126,7 @@
 }
 
 .etiqueta__actividad {
-    display: block;
+    display: none;
     max-width: 13rem;
     margin-top: 0.3rem;
     font-family: var(--font-body);
@@ -138,12 +138,46 @@
     color: var(--ink-on-dark-muted);
 }
 
+.etiqueta.is-destacada .etiqueta__actividad,
+.etiqueta.is-seleccionada .etiqueta__actividad {
+    display: block;
+}
+
+.etiqueta.is-destacada {
+    z-index: 1;
+}
+
 .etiqueta.is-seleccionada .etiqueta__actividad {
     color: var(--color-plum);
 }
 
 .etiqueta.is-trabajando .etiqueta__punto {
     animation: latido 1.4s ease-in-out infinite;
+}
+
+.etiqueta--sala {
+    border-color: transparent;
+    background: var(--color-plum-light);
+    color: var(--color-linen);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+}
+
+.etiqueta.is-compacta {
+    padding: 0.25rem;
+}
+
+.etiqueta.is-compacta .etiqueta__nombre,
+.etiqueta.is-compacta .etiqueta__actividad {
+    display: none;
+}
+
+.etiqueta.is-compacta .etiqueta__punto {
+    margin-right: 0;
+}
+
+.etiqueta.is-bloqueado .etiqueta__punto {
+    background: var(--color-agente-seguridad);
 }
 
 .etiqueta.is-atenuada {

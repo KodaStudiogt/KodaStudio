@@ -38,8 +38,8 @@ function hace(momento) {
 
 function pintarResumen() {
     const activos = estado.proyectos.filter((p) => p.estado === 'activo');
-    const trabajando = [...estado.agentes.values()].filter((a) => a.estado === 'trabajando').length;
-    $('resumen').textContent = `${trabajando} de ${AGENTES.length} agentes trabajando · ${activos.length} proyectos activos`;
+    const trabajando = [...estado.agentes.entries()].filter(([id, a]) => id !== 'claude' && a.estado === 'trabajando').length;
+    $('resumen').textContent = `${trabajando} de ${AGENTES.length - 1} agentes trabajando · ${activos.length} proyectos activos`;
 }
 
 function pintarPanel() {
@@ -55,17 +55,7 @@ function pintarPanel() {
 }
 
 function pintarEscena() {
-    if (!escena) return;
-    const trabajando = new Set();
-    const textos = new Map();
-    estado.agentes.forEach((datos, id) => {
-        if (datos.estado === 'trabajando') trabajando.add(id);
-        const prefijo = datos.estado === 'bloqueado' ? 'Bloqueado: ' : '';
-        if (datos.actividad && datos.estado !== 'disponible') textos.set(id, prefijo + String(datos.actividad));
-    });
-    escena.marcarTrabajando(trabajando);
-    escena.marcarActividad(textos);
-    escena.dibujarPizarra(estado.proyectos);
+    escena?.actualizar({ estados: estado.agentes, proyectos: estado.proyectos });
 }
 
 function pintarActividad() {
@@ -106,7 +96,7 @@ function elegirProyecto(id) {
     estado.proyecto = id;
     panel?.marcarProyecto(id);
     const proyecto = estado.proyectos.find((p) => p.id === id);
-    escena?.resaltar(proyecto ? proyecto.tareas.map((t) => t.agente) : null);
+    escena?.resaltar(proyecto ? proyecto.tareas.map((t) => t.agente) : null, id);
 }
 
 function marcarConexion(texto, conectado) {
@@ -171,7 +161,10 @@ function iniciar() {
         alSeleccionar: (id) => elegirAgente(id === estado.agente ? null : id),
     });
     if (!escena) $('aviso').hidden = false;
-    else document.fonts.ready.then(() => escena.dibujarPizarra(estado.proyectos));
+    else {
+        pintarEscena();
+        document.fonts.ready.then(pintarEscena);
+    }
 
     // Solo refresca los "hace X min" de la lista; no escribe nada.
     setInterval(() => {

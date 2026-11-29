@@ -1,17 +1,17 @@
 # Graph Report - KodaStudio  (2026-11-29)
 
 ## Corpus Check
-- 70 files · ~39,967 words
+- 70 files · ~41,844 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: (none) 8, .toml 1, .example 1)
 
 ## Summary
-- 414 nodes · 643 edges · 40 communities (20 shown, 20 thin omitted)
-- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 78 edges (avg confidence: 0.87)
+- 428 nodes · 672 edges · 40 communities (20 shown, 20 thin omitted)
+- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 79 edges (avg confidence: 0.87)
 - Token cost: 634,000 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5097ef02`
+- Built from commit: `6ea03b51`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -47,8 +47,8 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `Decisiones de D (registro)` - 19 edges
-2. `D-02 Recepción del formulario` - 15 edges
-3. `crearEscena()` - 14 edges
+2. `crearEscena()` - 16 edges
+3. `D-02 Recepción del formulario` - 15 edges
 4. `Landing page Koda Studio (index.html)` - 14 edges
 5. `Bitácora de cambios — Koda Studio` - 14 edges
 6. `Mandatory anti-conflict standard (D & A)` - 14 edges
@@ -66,8 +66,8 @@
   index.html → documentacion/decisiones-pendientes.md
 - `Project folder structure` --references--> `Database data model (ER)`  [EXTRACTED]
   README.md → base-de-datos/README.md
-- `DR-08 Sección Proyectos con casos de ejemplo` --rationale_for--> `Sección #proyectos`  [INFERRED]
-  documentacion/decisiones-rediseno.md → index.html
+- `Animations and micro-interactions` --implements--> `Scroll Reveal con IntersectionObserver`  [INFERRED]
+  README.md → documentacion/especificacion.md
 
 ## Import Cycles
 - None detected.
@@ -96,16 +96,16 @@ Cohesion: 0.10
 Nodes (24): CONTACT_ENDPOINT, CONTACT_TIMEOUT_MS, DOM_SELECTORS, FORM_FIELDS, REVEAL_THRESHOLD, STATE_CLASSES, iniciarFormularioContacto(), iniciarNavegacion() (+16 more)
 
 ### Community 2 - "Bitácora de cambios — Koda Studio"
-Cohesion: 0.10
-Nodes (30): Database data model (ER), kc_clients, kc_contact_request_services, kc_contact_requests, kc_project_services, kc_projects, kc_services, Mapeo ramas -> User Histories (US-01 a US-04) (+22 more)
+Cohesion: 0.09
+Nodes (32): Database data model (ER), kc_clients, kc_contact_request_services, kc_contact_requests, kc_project_services, kc_projects, kc_services, Mapeo ramas -> User Histories (US-01 a US-04) (+24 more)
 
 ### Community 3 - "Arquitectura MVC y flujo Git"
 Cohesion: 0.07
 Nodes (29): Convencion de commits (feat, fix, style, refactor, docs, test), Decisiones pendientes (despliegue, recepcion formulario, dominio, analitica, contenido), Estructura de carpetas recomendada, Estructura HTML semantica (#inicio, #esencia, #servicios, #contacto), Flujo Git main/develop/feature con Pull Requests, Formulario de contacto (validacion, envio, confirmacion accesible), Modelo servicios.js (VALID_SERVICES, SERVICE_LABELS), Modelo solicitud-contacto.js (payload, validacion, envio) (+21 more)
 
 ### Community 4 - "escena.js"
-Cohesion: 0.08
-Nodes (10): crearCamaraOrbital(), leerToken(), caja(), construirPuesto(), construirSala(), crearEscena(), animar(), colocarEtiquetas() (+2 more)
+Cohesion: 0.06
+Nodes (25): crearCamaraOrbital(), leerToken(), caja(), CENTRAL, construirEdificio(), construirEscritorio(), construirPlanta(), construirRobot() (+17 more)
 
 ### Community 5 - "Identidad visual y secciones"
 Cohesion: 0.09
@@ -124,8 +124,8 @@ Cohesion: 0.23
 Nodes (16): kc_clients, kc_clients_email_lower_uidx, kc_clients_updated_at, kc_contact_request_services, kc_contact_requests, kc_contact_requests_created_at_idx, kc_contact_requests_ip_created_idx, kc_contact_requests_status_idx (+8 more)
 
 ### Community 9 - "Sprint 1 identidad"
-Cohesion: 0.11
-Nodes (20): Sprint 1 - Identidad visual y acabado, T-12 Medallon tactil e isotipo vectorial SVG, Sistema de bandas a sangre (band--dark/plum/light/light-alt), CH-004 Logotipo oficial en la interfaz, CH-011 Rediseño con DESIGN.md, sección Proyectos y móvil, Sección #proyectos con casos de ejemplo, Sección de Contacto y Consultoría (#contacto), Dirección de Arte y Design Tokens (+12 more)
+Cohesion: 0.13
+Nodes (18): Sprint 1 - Identidad visual y acabado, T-12 Medallon tactil e isotipo vectorial SVG, Sistema de bandas a sangre (band--dark/plum/light/light-alt), CH-004 Logotipo oficial en la interfaz, CH-011 Rediseño con DESIGN.md, sección Proyectos y móvil, Sección #proyectos con casos de ejemplo, Dirección de Arte y Design Tokens, Sección Nuestra Esencia (#esencia) (+10 more)
 
 ### Community 10 - "Edge Function contact (código)"
 Cohesion: 0.22
@@ -144,7 +144,7 @@ Cohesion: 1.00
 Nodes (3): Sprint 4 - QA y publicacion, T-44 Deploy, dominio, HTTPS y buzon del correo, T-46 PR develop -> main y tag v1.0.0
 
 ### Community 22 - "oficina/js/principal.js"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (22): AGENTES, ZONAS, PROYECTOS, crearPanel(), pintarDetalle(), el(), ETIQUETA_ESTADO, punto() (+14 more)
 
 ### Community 23 - "D-02 Recepción del formulario"
@@ -175,22 +175,22 @@ Nodes (4): crearVistaFormularioContacto(), establecerError(), ocultarMensaje(), 
 
 ## Knowledge Gaps
 - **54 isolated node(s):** `Sección #esencia (Nosotros)`, `Pie de página #footer`, `Sección #servicios`, `Cinta de servicios (ticker)`, `graphify skill trigger (/graphify)` (+49 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 142 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 145 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `D-02 Recepción del formulario` connect `D-02 Recepción del formulario` to `Plan de trabajo — Landing Koda Studio`, `Bitácora de cambios — Koda Studio`, `Riesgos y mitigación`?**
-  _High betweenness centrality (0.090) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `crearEscena()` (e.g. with `ajustarTamano()` and `animar()`) actually correct?**
-  _`crearEscena()` has 2 INFERRED edges - model-reasoned connections that need verification._
+  _High betweenness centrality (0.084) - this node is a cross-community bridge._
+- **Are the 3 inferred relationships involving `crearEscena()` (e.g. with `actualizar()` and `ajustarTamano()`) actually correct?**
+  _`crearEscena()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Sección #esencia (Nosotros)`, `Pie de página #footer`, `Sección #servicios` to the rest of the system?**
   _54 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Controladores y selectores JS` be split into smaller, more focused modules?**
   _Cohesion score 0.1014799154334038 - nodes in this community are weakly interconnected._
 - **Why does `CH-001 Alineación con la especificación y el estándar` connect `Bitácora de cambios — Koda Studio` to `Sprint 1 identidad`, `D-02 Recepción del formulario`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

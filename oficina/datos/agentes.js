@@ -7,11 +7,13 @@
  * tienen que coincidir.
  *
  * `token`: variable de css/base/variables.css con el color del agente.
- * `puesto`: coordenadas del escritorio en la oficina (x, z) y hacia dónde
- * mira el agente (grados sobre el eje vertical; 0 = hacia la cámara).
+ * Dónde está cada uno lo decide la escena: trabajando, en el departamento de
+ * su proyecto; libre, en la sala de juntas. `claude` no se mueve: es la
+ * oficina central, desde donde se coordina todo.
  */
 
 export const ZONAS = [
+    { id: 'central', nombre: 'Oficina central' },
     { id: 'direccion', nombre: 'Dirección' },
     { id: 'producto', nombre: 'Producto e ingeniería' },
     { id: 'operaciones', nombre: 'Calidad y operaciones' },
@@ -19,13 +21,20 @@ export const ZONAS = [
 
 export const AGENTES = [
     {
+        id: 'claude',
+        nombre: 'Claude',
+        rol: 'Oficina central · coordinación',
+        zona: 'central',
+        token: '--color-agente-claude',
+        especialidades: ['Recibe los proyectos', 'Lanza a los agentes', 'Revisa entregas', 'Informa del avance'],
+    },
+    {
         id: 'director-proyectos',
         nombre: 'Dirección',
         rol: 'Dirección de proyectos',
         zona: 'direccion',
         token: '--color-agente-direccion',
         especialidades: ['Desglose de proyectos', 'Reparto de tareas', 'Prioridades', 'Seguimiento'],
-        puesto: { x: 0, z: -4.6, giro: 0 },
     },
     {
         id: 'disenador-ui',
@@ -34,7 +43,6 @@ export const AGENTES = [
         zona: 'producto',
         token: '--color-agente-diseno',
         especialidades: ['DESIGN.md', 'Tokens', 'Maquetas', 'Contraste'],
-        puesto: { x: -6, z: -0.8, giro: 0 },
     },
     {
         id: 'contenido-seo',
@@ -43,7 +51,6 @@ export const AGENTES = [
         zona: 'producto',
         token: '--color-agente-contenido',
         especialidades: ['Copy', 'Metadatos', 'Open Graph', 'Textos legales'],
-        puesto: { x: -2, z: -0.8, giro: 0 },
     },
     {
         id: 'desarrollador-frontend',
@@ -52,7 +59,6 @@ export const AGENTES = [
         zona: 'producto',
         token: '--color-agente-frontend',
         especialidades: ['HTML semántico', 'CSS por capas', 'ES modules', 'Interacciones'],
-        puesto: { x: 2, z: -0.8, giro: 0 },
     },
     {
         id: 'desarrollador-backend',
@@ -61,7 +67,6 @@ export const AGENTES = [
         zona: 'producto',
         token: '--color-agente-backend',
         especialidades: ['Supabase', 'Edge Functions', 'Base de datos', 'Resend'],
-        puesto: { x: 6, z: -0.8, giro: 0 },
     },
     {
         id: 'qa-accesibilidad',
@@ -70,7 +75,6 @@ export const AGENTES = [
         zona: 'operaciones',
         token: '--color-agente-qa',
         especialidades: ['Playwright', 'Responsive', 'Teclado y lectores', 'Contraste AA'],
-        puesto: { x: -6, z: 3.4, giro: 0 },
     },
     {
         id: 'seguridad',
@@ -79,7 +83,6 @@ export const AGENTES = [
         zona: 'operaciones',
         token: '--color-agente-seguridad',
         especialidades: ['CSP y cabeceras', 'Secretos', 'RLS', 'Validación de entradas'],
-        puesto: { x: -2, z: 3.4, giro: 0 },
     },
     {
         id: 'devops-despliegue',
@@ -88,7 +91,6 @@ export const AGENTES = [
         zona: 'operaciones',
         token: '--color-agente-devops',
         especialidades: ['Vercel', 'Ramas', 'Dominios', 'Checklist de publicación'],
-        puesto: { x: 2, z: 3.4, giro: 0 },
     },
     {
         id: 'documentacion',
@@ -97,6 +99,5 @@ export const AGENTES = [
         zona: 'operaciones',
         token: '--color-agente-documentacion',
         especialidades: ['README', 'Changelog', 'Backlog', 'graphify'],
-        puesto: { x: 6, z: 3.4, giro: 0 },
     },
 ];

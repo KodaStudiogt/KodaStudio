@@ -26,6 +26,7 @@
 
     /* ============ Oficina de agentes (oficina/) ============ */
     /* Un color apagado por agente, afinado para convivir con linen/plum. */
+    --color-agente-claude: #C4704F;
     --color-agente-direccion: #B08D79;
     --color-agente-diseno: #C27C88;
     --color-agente-contenido: #9B86B3;

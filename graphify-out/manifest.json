@@ -18,9 +18,9 @@
     "semantic_hash": "94e84459fcd206ac137aac6ab653ee8d"
   },
   "css/base/variables.css": {
-    "mtime": 1795919439.0667102,
-    "seen": 1795919774.3514855,
-    "ast_hash": "d4c3f62f98e9c4f720cc72d5ad40647b",
+    "mtime": 1795921176.018872,
+    "seen": 1795921562.010444,
+    "ast_hash": "f2b55e0d49a584703c56333de15dc776",
     "semantic_hash": ""
   },
   "css/componentes/botones.css": {
@@ -330,9 +330,9 @@
     "semantic_hash": "2d78117900dd8f68c98fb9e6adaadaa6"
   },
   "oficina/datos/agentes.js": {
-    "mtime": 1795919494.4564095,
-    "seen": 1795919774.351567,
-    "ast_hash": "b65a73f228abd95abd138525bb78d02a",
+    "mtime": 1795921176.0175269,
+    "seen": 1795921562.0104969,
+    "ast_hash": "28fde39a2fa20f275e404d21066370f8",
     "semantic_hash": ""
   },
   "oficina/datos/proyectos.js": {
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "oficina/js/camara.js": {
-    "mtime": 1795919704.3429797,
-    "seen": 1795919774.3515737,
-    "ast_hash": "21b03442ca7e0b37a27bb23da25685d9",
+    "mtime": 1795921469.7476866,
+    "seen": 1795921562.0105016,
+    "ast_hash": "607263e79600cf265e5e50ccb9873e9a",
     "semantic_hash": ""
   },
   "oficina/js/colores.js": {
@@ -354,9 +354,9 @@
     "semantic_hash": ""
   },
   "oficina/js/escena.js": {
-    "mtime": 1795920758.663705,
-    "seen": 1795920870.0701053,
-    "ast_hash": "3f82a16cd3c9bf06fa4c1bcdaeac79b4",
+    "mtime": 1795921469.7467792,
+    "seen": 1795921562.0105052,
+    "ast_hash": "035bb6b2225e03af377e60a1a7cdf05b",
     "semantic_hash": ""
   },
   "oficina/js/panel.js": {
@@ -366,15 +366,15 @@
     "semantic_hash": ""
   },
   "oficina/js/principal.js": {
-    "mtime": 1795919614.1467206,
-    "seen": 1795919774.3515844,
-    "ast_hash": "5c4ab8b9ce88981b7cc10ee040f935d3",
+    "mtime": 1795921396.4241765,
+    "seen": 1795921562.0105088,
+    "ast_hash": "987c3a8271d24d89e00f8a9e68f9d1c5",
     "semantic_hash": ""
   },
   "oficina/oficina.css": {
-    "mtime": 1795920758.6644185,
-    "seen": 1795920870.0701106,
-    "ast_hash": "112037625a07270dd41b7a72c39537d4",
+    "mtime": 1795921469.7473457,
+    "seen": 1795921562.0105124,
+    "ast_hash": "6bec9bfbd9029821425426ac0c0b9884",
     "semantic_hash": ""
   },
   ".claude/agents/contenido-seo.md": {
@@ -444,9 +444,9 @@
     "semantic_hash": ""
   },
   "oficina/js/vivo.js": {
-    "mtime": 1795920780.67079,
-    "seen": 1795920870.0701091,
-    "ast_hash": "0baced1d6fb78825068e1f02740aca16",
+    "mtime": 1795921396.4231737,
+    "seen": 1795921562.0105107,
+    "ast_hash": "ad76f85d8b02932810e28cd3d45f664e",
     "semantic_hash": ""
   },
   "oficina/en-vivo.html": {

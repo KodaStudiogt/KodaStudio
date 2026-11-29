@@ -6,7 +6,7 @@
 import { AGENTES } from '../datos/agentes.js';
 import { PROYECTOS } from '../datos/proyectos.js';
 import { crearEscena } from './escena.js';
-import { crearPanel, tareasDe } from './panel.js';
+import { crearPanel } from './panel.js';
 
 const $ = (nombre) => document.querySelector(`[data-js="${nombre}"]`);
 
@@ -36,7 +36,7 @@ function iniciar() {
         estado.proyecto = id;
         panel.marcarProyecto(id);
         const proyecto = PROYECTOS.find((p) => p.id === id);
-        escena?.resaltar(proyecto ? proyecto.tareas.map((t) => t.agente) : null);
+        escena?.resaltar(proyecto ? proyecto.tareas.map((t) => t.agente) : null, id);
     }
 
     escena = crearEscena({
@@ -51,12 +51,17 @@ function iniciar() {
         return;
     }
 
-    const trabajando = new Set(AGENTES
-        .filter((a) => tareasDe(a.id, activos).some((t) => t.estado === 'en-curso'))
-        .map((a) => a.id));
-    escena.marcarTrabajando(trabajando);
-    escena.dibujarPizarra(PROYECTOS);
-    document.fonts.ready.then(() => escena.dibujarPizarra(PROYECTOS));
+    // Versión estática: quien tiene una tarea en curso trabaja en su departamento.
+    const estados = new Map(AGENTES.map((a) => {
+        const tarea = activos.flatMap((p) => p.tareas.map((t) => ({ ...t, proyecto: p.id })))
+            .find((t) => t.agente === a.id && t.estado === 'en-curso');
+        return [a.id, tarea
+            ? { estado: 'trabajando', actividad: tarea.titulo, proyecto: tarea.proyecto }
+            : { estado: 'disponible' }];
+    }));
+    const pintar = () => escena.actualizar({ estados, proyectos: PROYECTOS });
+    pintar();
+    document.fonts.ready.then(pintar);
 
     document.addEventListener('keydown', (evento) => {
         if (evento.key === 'Escape') {
