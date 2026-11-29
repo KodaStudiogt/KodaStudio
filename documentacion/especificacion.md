@@ -134,6 +134,15 @@ El objetivo estético es proyectar una firma tecnológica **boutique, editorial,
   * Botón de envío: `Solicitar Llamada de Descubrimiento`
   * **Estado de Confirmación:** Al enviar, oculta el formulario y muestra un mensaje personalizado agradeciendo por su nombre y confirmando los servicios seleccionados.
 
+> **Implementación del formulario (referencia cruzada).** Los campos anteriores se envían con estos
+> `name`, que son contrato con la Edge Function `contact` y no se renombran:
+> `client_name`, `client_email`, `selected_services`, `project_message` y el honeypot `kc_website_hp`.
+> Ver [estandar.md §5 · Contrato de campos del formulario](./estandar.md).
+> El flujo de envío (formulario → Edge Function `contact` → Postgres → aviso por Resend) está en
+> [decisiones-pendientes.md · D-02](./decisiones-pendientes.md), y las tablas donde se guarda cada
+> solicitud (`kc_clients`, `kc_contact_requests`, `kc_contact_request_services`) en
+> [base-de-datos/README.md · Modelo](../base-de-datos/README.md#modelo).
+
 ---
 
 ### F. Footer (`<footer>`)

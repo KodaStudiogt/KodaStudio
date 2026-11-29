@@ -258,10 +258,10 @@
     "semantic_hash": "74e43735699b26b2911048391fce3d2a"
   },
   "documentacion/changelog.md": {
-    "mtime": 1795843162.7473896,
-    "seen": 1795843578.8399498,
-    "ast_hash": "e9649197b0128d08c657be4b4099ae77",
-    "semantic_hash": "e9649197b0128d08c657be4b4099ae77"
+    "mtime": 1795910744.866568,
+    "seen": 1795910892.5688922,
+    "ast_hash": "28f28ff6ee5bc52b75c8779d1065aaac",
+    "semantic_hash": "28f28ff6ee5bc52b75c8779d1065aaac"
   },
   "documentacion/decisiones-de-d.md": {
     "mtime": 1795843162.7473896,
@@ -282,10 +282,10 @@
     "semantic_hash": "1a9454dd52d320ead95f79dd6cdca283"
   },
   "documentacion/especificacion.md": {
-    "mtime": 1795843162.7473896,
-    "seen": 1795843578.8399534,
-    "ast_hash": "4bb46e44f87fd84bbf4dd9528a29cdf5",
-    "semantic_hash": "4bb46e44f87fd84bbf4dd9528a29cdf5"
+    "mtime": 1795910727.5173252,
+    "seen": 1795910892.568894,
+    "ast_hash": "ceda369d8305f2b757c6fa84d9ef64ae",
+    "semantic_hash": "ceda369d8305f2b757c6fa84d9ef64ae"
   },
   "documentacion/estandar.md": {
     "mtime": 1795843162.7473896,
