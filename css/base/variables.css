@@ -24,6 +24,18 @@
     --color-charcoal: #241D1F;
     --color-muted: #6E6366;
 
+    /* ============ Oficina de agentes (oficina/) ============ */
+    /* Un color apagado por agente, afinado para convivir con linen/plum. */
+    --color-agente-direccion: #B08D79;
+    --color-agente-diseno: #C27C88;
+    --color-agente-contenido: #9B86B3;
+    --color-agente-frontend: #6F8FA6;
+    --color-agente-backend: #7E9C7A;
+    --color-agente-qa: #C9A55A;
+    --color-agente-seguridad: #8A4B4B;
+    --color-agente-devops: #5E8C8A;
+    --color-agente-documentacion: #A08C6E;
+
     /* ============ Roles de superficie (bandas) ============ */
     --surface-dark: var(--color-plum-dark);
     --surface-plum: var(--color-plum);

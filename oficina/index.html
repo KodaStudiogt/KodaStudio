@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Oficina interna de Koda Studio: los agentes de IA del equipo y el reparto de proyectos.">
+    <meta name="theme-color" content="#362026">
+    <title>Oficina de agentes | Koda Studio</title>
+
+    <link rel="icon" href="../recursos/imagenes/logo/logo-kodastudio-mark.webp" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+
+    <link rel="stylesheet" href="../css/base/variables.css">
+    <link rel="stylesheet" href="../css/base/reset.css">
+    <link rel="stylesheet" href="oficina.css">
+    <script type="module" src="js/principal.js"></script>
+</head>
+<body class="oficina">
+
+    <header class="oficina__barra">
+        <a class="oficina__marca" href="../">
+            <img src="../recursos/imagenes/logo/logo-kodastudio-mark.webp" alt="" width="256" height="256" decoding="async">
+            <span>Koda Studio</span>
+        </a>
+        <p class="oficina__eyebrow">Oficina · Agentes de IA</p>
+        <p class="oficina__resumen" data-js="resumen"></p>
+    </header>
+
+    <main class="oficina__cuerpo">
+        <section class="oficina__escena" aria-label="Vista 3D de la oficina">
+            <canvas class="oficina__lienzo" data-js="lienzo"></canvas>
+            <div class="oficina__etiquetas" data-js="etiquetas" aria-hidden="true"></div>
+            <p class="oficina__ayuda">Arrastra para girar · rueda o pellizco para acercar · toca un agente</p>
+            <p class="oficina__aviso" data-js="aviso" hidden>Tu navegador no puede mostrar la vista 3D. El equipo y los proyectos siguen en el panel.</p>
+        </section>
+
+        <aside class="oficina__panel">
+            <section class="panel__bloque" aria-labelledby="titulo-agente">
+                <p class="panel__eyebrow">Agente</p>
+                <div data-js="detalle-agente">
+                    <h2 class="panel__titulo" id="titulo-agente">Elige un agente</h2>
+                    <p class="panel__texto">Toca un escritorio o un nombre del equipo para ver su rol y sus tareas.</p>
+                </div>
+            </section>
+
+            <section class="panel__bloque" aria-labelledby="titulo-equipo">
+                <p class="panel__eyebrow" id="titulo-equipo">Equipo</p>
+                <ul class="panel__equipo" data-js="lista-agentes"></ul>
+            </section>
+
+            <section class="panel__bloque" aria-labelledby="titulo-proyectos">
+                <p class="panel__eyebrow" id="titulo-proyectos">Proyectos</p>
+                <ul class="panel__proyectos" data-js="lista-proyectos"></ul>
+            </section>
+        </aside>
+    </main>
+
+</body>
+</html>

@@ -10,6 +10,10 @@ Léela antes de hacer cualquier cambio visual (HTML/CSS) y respeta su estructura
 - Los `data-js="…"` de `js/configuracion/selectores.js` y los `name` del formulario (contrato con la Edge Function `contact`).
 - El sitio es estático (HTML + CSS + ES modules, sin build) y la CSP de `vercel.json` no permite estilos ni scripts en línea.
 
+## Oficina de agentes
+El equipo de agentes de IA vive en `.claude/agents/` (subagentes de Claude Code) y se ve en 3D en `oficina/` (guía en `oficina/README.md`).
+Cuando el usuario pida un proyecto nuevo, usa el agente `director-proyectos`: desglosa en tareas, asígnalas según `oficina/datos/agentes.js` y registra el reparto al principio de `oficina/datos/proyectos.js`.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

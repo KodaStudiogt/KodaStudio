@@ -14,6 +14,7 @@
 
 | ID | Fecha | Tipo | Resumen | Ref. |
 | --- | --- | --- | --- | --- |
+| CH-013 | 2026-11-29 | `feat` | Oficina 3D con los agentes de IA y reparto de proyectos (`oficina/`, `.claude/agents/`) | Rama `claude/peaceful-rubin-ba7pdv` |
 | CH-012 | 2026-11-29 | `docs` + `chore` | Grafo de conocimiento con graphify y enlaces formulario → datos en la especificación | PR #29 (`af6714c`, `d7370e3`…) |
 | CH-011 | 2026-11-23 | `design` | Rediseño estilo `DESIGN.md` con paleta Koda, sección Proyectos y móvil | Rama `diseno_actualizado` (`195d2f7`…) |
 | CH-010 | 2026-11-22 | `chore` | Proyecto Vercel nuevo `koda-studio` con encabezados de seguridad y dominio permitido en la función | `37bd642` |
@@ -27,6 +28,25 @@
 | CH-002 | 2026-11-19 | `docs` | Estado consolidado: bitácora, plan, backlog y decisiones actualizados | Solo documentación |
 | CH-001 | 2026-11-19 | `refactor` | Alineación con la especificación editorial y el estándar anti-conflictos | `c0bd569` |
 | CH-000 | 2026-11-19 | `feat` | Andamio inicial: estructura de carpetas y módulos vacíos | `f114d9c` |
+
+---
+
+## CH-013 · Oficina 3D de agentes de IA
+
+**Fecha:** 2026-11-29 · **Tipo:** `feat`
+
+**Motivo.** Tener a la vista el equipo de agentes de IA del estudio y repartir entre ellos los proyectos nuevos.
+
+**Cambios**
+
+- Nueve subagentes de Claude Code en `.claude/agents/`: dirección de proyectos, diseño UI, contenido y SEO, frontend, backend, QA y accesibilidad, seguridad, DevOps y documentación.
+- Página interna `oficina/` (Three.js r180 guardado en el repo por la CSP): sala en 3D, un robot por agente en su escritorio, ficha del agente, equipo y proyectos. Guía en `oficina/README.md`.
+- Primer proyecto registrado: los pendientes del README de la landing, repartidos entre los agentes.
+- Tokens `--color-agente-*` en `variables.css`; cabecera `X-Robots-Tag: noindex` para `/oficina` en `vercel.json`.
+
+**Verificación.** Chromium (Playwright) a 1440 × 900 y 390 × 844 con la CSP de `vercel.json`: sin errores de consola ni bloqueos de CSP; selección de agente y de proyecto probadas.
+
+**Pendiente.** La página es pública aunque no esté indexada; si debe ser privada, hace falta protección en Vercel.
 
 ---
 
