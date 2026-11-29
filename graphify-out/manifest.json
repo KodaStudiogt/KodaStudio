@@ -54,9 +54,9 @@
     "semantic_hash": "16ac4f9603336a46d8792f5d76f47369"
   },
   "css/diseno/encabezado.css": {
-    "mtime": 1795921687.642844,
-    "seen": 1795921699.845717,
-    "ast_hash": "57cba20c5224b65633033bc48c5dbc95",
+    "mtime": 1795929571.8209383,
+    "seen": 1795929653.7061672,
+    "ast_hash": "802fa3a64a16e3286cc02b7fb5e8aee8",
     "semantic_hash": ""
   },
   "css/diseno/pie-de-pagina.css": {
@@ -78,10 +78,10 @@
     "semantic_hash": "38cad03887619a89bb9142604f04ecaa"
   },
   "css/utilidades/adaptable.css": {
-    "mtime": 1795919171.9131577,
-    "seen": 1795919774.351517,
-    "ast_hash": "42a974b2666ffd5fdf013b88fa29bd00",
-    "semantic_hash": "42a974b2666ffd5fdf013b88fa29bd00"
+    "mtime": 1795929553.608245,
+    "seen": 1795929653.7061722,
+    "ast_hash": "b52ce76587608b8f88556dfbe981c567",
+    "semantic_hash": ""
   },
   "css/utilidades/animaciones.css": {
     "mtime": 1795919171.9132829,
@@ -96,16 +96,16 @@
     "semantic_hash": "efe01334686754ca51d7cc81559f9f48"
   },
   "js/configuracion/selectores.js": {
-    "mtime": 1795919171.9179845,
-    "seen": 1795919774.3515253,
-    "ast_hash": "36a5eedee177f856c24a3f9d3867a659",
-    "semantic_hash": "36a5eedee177f856c24a3f9d3867a659"
+    "mtime": 1795929553.6078293,
+    "seen": 1795929653.7061746,
+    "ast_hash": "dcc63461fe4d9216a75754cdc196a35c",
+    "semantic_hash": ""
   },
   "js/controladores/formulario-contacto.controlador.js": {
-    "mtime": 1795919171.9179845,
-    "seen": 1795919774.3515282,
-    "ast_hash": "9ae7cd6ef9c2a1f4269592c1363ce7e5",
-    "semantic_hash": "9ae7cd6ef9c2a1f4269592c1363ce7e5"
+    "mtime": 1795929589.4910574,
+    "seen": 1795929653.706176,
+    "ast_hash": "8156dbc1d6c05b4c17809edb944b6153",
+    "semantic_hash": ""
   },
   "js/controladores/navegacion.controlador.js": {
     "mtime": 1795919171.9180853,
@@ -156,16 +156,16 @@
     "semantic_hash": "a6e2354af26691608f0b269b7ac24a7d"
   },
   "js/vistas/formulario-contacto.vista.js": {
-    "mtime": 1795919171.918178,
-    "seen": 1795919774.3515544,
-    "ast_hash": "f6058db3d0e1016c9964264e410ce7b1",
-    "semantic_hash": "f6058db3d0e1016c9964264e410ce7b1"
+    "mtime": 1795929586.3043034,
+    "seen": 1795929653.7061837,
+    "ast_hash": "d089e6250ab8493c8093601be72fd5aa",
+    "semantic_hash": ""
   },
   "js/vistas/navegacion.vista.js": {
-    "mtime": 1795919171.9183064,
-    "seen": 1795919774.351557,
-    "ast_hash": "0b1e873c486a8e964ca31eb11ba3a821",
-    "semantic_hash": "0b1e873c486a8e964ca31eb11ba3a821"
+    "mtime": 1795929571.82555,
+    "seen": 1795929653.7061844,
+    "ast_hash": "2328d8f27daa09c4406e25fa7fb3b971",
+    "semantic_hash": ""
   },
   "js/vistas/pie-de-pagina.vista.js": {
     "mtime": 1795919171.9183064,
@@ -186,9 +186,9 @@
     "semantic_hash": "1169cac61f67a0ef19e485eca9f5dbc1"
   },
   "supabase/functions/contact/index.ts": {
-    "mtime": 1795921635.2148407,
-    "seen": 1795921699.845781,
-    "ast_hash": "3dc4a6d7e2bfa2b59fc6eefcc15f1795",
+    "mtime": 1795929533.2699928,
+    "seen": 1795929653.7061968,
+    "ast_hash": "635b26de607eaccd89ea007552ab3629",
     "semantic_hash": ""
   },
   "supabase/migrations/20261120000000_core_schema.sql": {
@@ -228,16 +228,16 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795929064.5217276,
-    "seen": 1795929068.0061917,
-    "ast_hash": "870a0b4d9879628220fc4accc11509d0",
+    "mtime": 1795929627.6369457,
+    "seen": 1795929653.706215,
+    "ast_hash": "bfb578fda079740d10d4191330a71e7e",
     "semantic_hash": ""
   },
   "base-de-datos/README.md": {
-    "mtime": 1795919171.9120579,
-    "seen": 1795919774.3516395,
-    "ast_hash": "592e09e3f9f38d0fcbb9e100bfe2635c",
-    "semantic_hash": "592e09e3f9f38d0fcbb9e100bfe2635c"
+    "mtime": 1795929652.7467394,
+    "seen": 1795929653.7062156,
+    "ast_hash": "93af13e23e1ba3508c0175395ba8f008",
+    "semantic_hash": ""
   },
   "documentacion/DESIGN.md": {
     "mtime": 1795919171.9132829,
@@ -306,10 +306,10 @@
     "semantic_hash": "218ce1ccf8537a94470e77bb2ddcbb2a"
   },
   "index.html": {
-    "mtime": 1795919171.9147172,
-    "seen": 1795919774.3516757,
-    "ast_hash": "b8fccd0c64bc5b8e1f70a186ba7d6f32",
-    "semantic_hash": "b8fccd0c64bc5b8e1f70a186ba7d6f32"
+    "mtime": 1795929553.6073508,
+    "seen": 1795929653.706229,
+    "ast_hash": "19ce5bd42ebfc992a93451976f8ef3d8",
+    "semantic_hash": ""
   },
   "recursos/imagenes/logo/Logo-KodaStudio.jpeg": {
     "mtime": 1795919171.9185257,
@@ -462,9 +462,9 @@
     "semantic_hash": ""
   },
   "documentacion/checklist-publicacion.md": {
-    "mtime": 1795921695.9978821,
-    "seen": 1795921699.8458087,
-    "ast_hash": "83f62f91c7c8f19a5fec510e2660bfc4",
+    "mtime": 1795929627.6378393,
+    "seen": 1795929653.7062213,
+    "ast_hash": "5924573a97536ff06e5c64d19727f0f1",
     "semantic_hash": ""
   },
   "documentacion/resend-dominio-remitente.md": {
@@ -477,6 +477,30 @@
     "mtime": 1795921711.2829335,
     "seen": 1795921724.4157822,
     "ast_hash": "bd06a039e0780433f80f09261d9e597a",
+    "semantic_hash": ""
+  },
+  "supabase/functions/contact/ip-hash.ts": {
+    "mtime": 1795929519.0473094,
+    "seen": 1795929653.7061977,
+    "ast_hash": "9f2f2b7132f14f112a69f8c0610e372a",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20261129000000_contact_privacy.sql": {
+    "mtime": 1795929550.8593113,
+    "seen": 1795929653.7062008,
+    "ast_hash": "b4888d801742251256a36106340e85f2",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20261129000100_supabase_contact_privacy_security.sql": {
+    "mtime": 1795929550.86575,
+    "seen": 1795929653.7062018,
+    "ast_hash": "19b19f23bff689404463815f8ada8dfa",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20261129000200_supabase_ip_hash_purge_cron.sql": {
+    "mtime": 1795929550.8675447,
+    "seen": 1795929653.7062025,
+    "ast_hash": "9a7c994f40aa4bff8ecb6720ab4e242e",
     "semantic_hash": ""
   }
 }

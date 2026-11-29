@@ -76,12 +76,12 @@ Secretos de la función (Supabase › Edge Functions › Secrets). **El correo d
 | --- | --- | --- |
 | `RESEND_API_KEY` | Sí | Clave de la API de Resend |
 | `CONTACT_TO_EMAIL` | Sí | Uno o más buzones de destino separados por comas |
-| `IP_HASH_SALT` | Recomendado | Texto aleatorio para anonimizar la IP del límite de solicitudes |
+| `IP_HASH_SALT` | Sí | Clave HMAC (al menos 32 caracteres aleatorios) para anonimizar la IP del límite de solicitudes. Genérala con `openssl rand -hex 32` |
 | `ALLOWED_ORIGINS` | No | Dominios **adicionales**, separados por comas (ej. un dominio propio futuro). `https://kodastudio-web.vercel.app` y `localhost`/`127.0.0.1` en los puertos 8000, 5500 y 3000 ya están permitidos en el código |
 | `CONTACT_FROM_EMAIL` | Sí, si el destino no es el dueño de Resend | Remitente con dominio verificado en Resend. Sin él se usa `onboarding@resend.dev`, que **solo entrega al correo dueño de la cuenta Resend**. Pasos: [`documentacion/resend-dominio-remitente.md`](documentacion/resend-dominio-remitente.md) |
 | `RATE_LIMIT_MAX` | No | Solicitudes por conexión cada 10 min (5 por defecto) |
 
-Si falta `RESEND_API_KEY` o `CONTACT_TO_EMAIL`, o `CONTACT_FROM_EMAIL` no tiene formato válido, la solicitud se guarda, se registra el error y la función responde 503. Si Resend rechaza o no puede entregar el correo, responde 502. La función debe redesplegarse después de cambiar su código; los secretos se actualizan por separado en Supabase.
+Si falta `IP_HASH_SALT` o tiene menos de 32 caracteres, la función no guarda nada, registra «Falta IP_HASH_SALT…» y responde 500 (`error: "server"`); el formulario muestra «No pudimos enviar tu solicitud». Cambiar la sal cambia todas las huellas: el límite de 10 minutos se reinicia una vez. Si falta `RESEND_API_KEY` o `CONTACT_TO_EMAIL`, o `CONTACT_FROM_EMAIL` no tiene formato válido, la solicitud se guarda, se registra el error y la función responde 503. Si Resend rechaza o no puede entregar el correo, responde 502. La función debe redesplegarse después de cambiar su código; los secretos se actualizan por separado en Supabase.
 
 Instala Supabase CLI y Docker en el entorno de desarrollo; estos comandos son para el backend local:
 
@@ -102,12 +102,16 @@ curl -i http://127.0.0.1:54321/functions/v1/contact \
   --data '{"client_name":"Cliente de Prueba","client_email":"cliente@example.com","selected_services":["Desarrollo Web de Alta Gama"],"project_message":"Necesito renovar el sitio de mi empresa.","kc_website_hp":""}'
 ```
 
+Los registros de la función (`console.error`) solo llevan un mensaje fijo, el código de error y el estado HTTP; nunca el detalle de Postgres ni el cuerpo de la respuesta de Resend, que pueden contener nombre, correo o mensaje. La huella de IP se vacía a los 2 días y el user agent ya no se guarda (ver [`base-de-datos/README.md`](base-de-datos/README.md#conservación-de-datos)).
+
 Para desplegar en otro proyecto, créalo y define `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `RESEND_API_KEY`, `ALLOWED_ORIGINS`, `IP_HASH_SALT` y `RATE_LIMIT_MAX` como secretos. Supabase provee `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` al entorno desplegado. Verifica el dominio remitente en Resend y publica los registros DNS indicados antes de enviar.
 
 ```sh
 supabase link --project-ref <project-ref>
 supabase db push
-supabase secrets set CONTACT_TO_EMAIL=ventas@example.com CONTACT_FROM_EMAIL='Koda Studio <formularios@example.com>' RESEND_API_KEY=<clave> ALLOWED_ORIGINS=<origen-del-sitio> IP_HASH_SALT=<secreto-aleatorio> RATE_LIMIT_MAX=5
+# IP_HASH_SALT: 64 caracteres hexadecimales aleatorios; no lo guardes en el repositorio.
+supabase secrets set IP_HASH_SALT="$(openssl rand -hex 32)"
+supabase secrets set CONTACT_TO_EMAIL=ventas@example.com CONTACT_FROM_EMAIL='Koda Studio <formularios@example.com>' RESEND_API_KEY=<clave> ALLOWED_ORIGINS=<origen-del-sitio> RATE_LIMIT_MAX=5
 supabase functions deploy contact --no-verify-jwt
 ```
 

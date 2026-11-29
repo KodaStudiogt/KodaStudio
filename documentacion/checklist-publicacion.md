@@ -52,7 +52,7 @@ git push origin develop
 El sitio no usa variables de entorno de Vercel: el único dato de configuración es `CONTACT_ENDPOINT` en `js/configuracion/selectores.js`. Los secretos viven en Supabase › Edge Functions › Secrets (nunca en el repo).
 - [ ] **A:** `RESEND_API_KEY` y `CONTACT_TO_EMAIL` definidos (sin ellos la función responde 503). `CONTACT_TO_EMAIL` es el buzón real, no el de ejemplo (D-03).
 - [ ] **A:** `CONTACT_FROM_EMAIL` con dominio verificado en Resend; si no, `onboarding@resend.dev` **solo entrega al dueño de la cuenta Resend**. Dominio y remitente se coordinan con backend (A).
-- [ ] **A:** `IP_HASH_SALT` definido; `RATE_LIMIT_MAX` revisado.
+- [ ] **A:** `IP_HASH_SALT` definido con al menos 32 caracteres aleatorios (`openssl rand -hex 32`; sin él la función responde 500 y no guarda nada); `RATE_LIMIT_MAX` revisado.
 - [ ] **A:** si la publicación trae un dominio nuevo: añadido a `kc_prodOrigins` o a `ALLOWED_ORIGINS`, y función redesplegada si cambió su código.
 - [ ] **A + D:** `CONTACT_ENDPOINT` y `connect-src` de la CSP apuntan al mismo proyecto (`dglmtxbkfwjchxigmavc`).
 
