@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promociones · La Estancia</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.nav__lista a{font-size:16px}
+
+/* Encabezado */
+.cabecera{padding-block:clamp(64px,9vw,136px) clamp(48px,6vw,88px);text-align:center}
+.cabecera .etiqueta{color:var(--apagado);margin-bottom:28px}
+.cabecera h1{font-size:clamp(64px,11vw,168px)}
+.cabecera p{max-width:34ch;margin:32px auto 0;font-size:clamp(19px,1.6vw,22px);color:var(--apagado)}
+
+/* Fila editorial: pieza oficial completa + texto tipográfico */
+.fila{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,120px);align-items:start;padding-block:clamp(56px,7vw,112px);border-top:1px solid var(--linea)}
+.fila--inversa .fila__pieza{order:2}
+.fila__pieza img{width:100%;height:auto;border-radius:2px}
+.fila__texto{max-width:560px}
+.fila__texto h2{font-size:clamp(44px,5.4vw,80px);margin:18px 0 0}
+.fila__texto h3{font-family:var(--titulo);font-weight:400;font-size:clamp(30px,3vw,42px);line-height:1.05;margin:0 0 6px}
+.fila__texto .etiqueta{color:var(--apagado)}
+.bloque{margin-top:clamp(36px,4vw,56px)}
+.bloque:first-of-type{margin-top:36px}
+.bloque > p{color:var(--apagado)}
+.carta{margin-top:14px;border-top:1px solid var(--linea)}
+.carta .precio{font-family:var(--titulo);font-size:26px;line-height:1.1}
+.carta--vino .precio{color:var(--vino)}
+.carta li{align-items:baseline}
+.condicion{margin-top:22px;font-style:italic;color:var(--apagado)}
+.tarjetas{margin-top:12px;font-size:19px}
+
+/* Banda de color: la única de la página */
+.banda .fila{border-top:0;padding-block:0}
+.banda .etiqueta,.banda .fila__texto .desc{color:var(--blanco);opacity:.72}
+.banda .carta{border-color:rgba(255,255,255,.28)}
+.banda .carta li{border-color:rgba(255,255,255,.28)}
+.banda .carta .precio{color:var(--blanco)}
+.banda .desc{font-size:19px;line-height:1.6;margin-top:28px;max-width:44ch}
+.banda .fila__pieza img{border-radius:2px}
+
+/* Pie de página de la sección */
+.nota{padding-block:clamp(48px,6vw,88px);display:flex;gap:24px 48px;justify-content:space-between;align-items:center;flex-wrap:wrap;border-top:1px solid var(--linea)}
+.nota p{color:var(--apagado)}
+.nota .boton{color:var(--tinta)}
+.nota .boton:hover{background:var(--tinta);color:var(--hueso);border-color:var(--tinta)}
+
+@media (max-width:820px){
+  .fila,.fila--inversa{grid-template-columns:1fr;gap:36px}
+  .fila--inversa .fila__pieza{order:0}
+  .fila__pieza img{max-width:440px;margin-inline:auto}
+  .banda .fila{padding-block:0}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav nav--solida" aria-label="Principal">
+  <a class="nav__logo" href="01-portada.html" aria-label="La Estancia, inicio"><img src="../recursos/imagenes/marca/logo-la-estancia.webp" alt="La Estancia Steak House, desde 1974" width="56" height="56"></a>
+  <ul class="nav__lista">
+    <li><a href="03-menu.html">Menú</a></li>
+    <li><a href="#">Buffet</a></li>
+    <li><a href="05-promociones.html" aria-current="page">Promociones</a></li>
+    <li><a href="#">Eventos</a></li>
+    <li><a href="06-ubicaciones.html">Ubicaciones</a></li>
+    <li><a href="#">Contacto</a></li>
+  </ul>
+  <button class="nav__abrir etiqueta" type="button">Menú</button>
+</nav>
+
+<main>
+  <header class="cabecera contenedor">
+    <p class="etiqueta revela">Piezas oficiales del menú</p>
+    <h1 class="titulo revela">Promociones</h1>
+    <p class="revela">Pastas, tarjetas y tabla gourmet, tal como las publica La Estancia.</p>
+  </header>
+
+  <section class="contenedor" aria-label="Pastas y promociones con tarjetas">
+    <article class="fila">
+      <figure class="fila__pieza revela" style="margin:0">
+        <img src="../recursos/imagenes/promociones/promo-01-pastas-tarjetas.webp" width="1500" height="1875" alt="Pieza oficial: Pastas, Alfredo con crema y camarones Q159.00; Penne Rigate o Spaguetti en promoción 2x1 con salsas Pomodoro Q129.00, Alfredo Q129.00 y Alfredo con pollo Q135.00; Promociones con tarjetas MiMundo BAC y Club Bi.">
+      </figure>
+      <div class="fila__texto">
+        <p class="etiqueta">01 · Pastas</p>
+        <h2 class="titulo">Pastas y 2x1</h2>
+
+        <div class="bloque">
+          <h3>Alfredo con crema y camarones</h3>
+          <ul class="carta carta--vino">
+            <li><span class="nombre">Pastas · Alfredo con crema y camarones</span><span class="precio">Q159.00</span></li>
+          </ul>
+        </div>
+
+        <div class="bloque">
+          <h3>2x1 en Penne Rigate y Spaguetti</h3>
+          <p>Penne Rigate o Spaguetti, con las salsas:</p>
+          <ul class="carta carta--vino">
+            <li><span class="nombre">Pomodoro</span><span class="precio">Q129.00</span></li>
+            <li><span class="nombre">Alfredo</span><span class="precio">Q129.00</span></li>
+            <li><span class="nombre">Alfredo con pollo</span><span class="precio">Q135.00</span></li>
+          </ul>
+        </div>
+
+        <div class="bloque">
+          <p class="etiqueta">02 · Promociones con tarjetas</p>
+          <p class="tarjetas">Tarjetas BAC MiMundo y Club Bi.</p>
+        </div>
+
+        <div class="bloque">
+          <h3>Platos individuales</h3>
+          <ul class="carta carta--vino">
+            <li>
+              <span class="nombre">5 onzas de lomo, chorizo uruguayo de 4 onzas</span><span class="precio">Q89.95</span>
+              <span class="desc">Acompañado de papa rellena y espinaca gratinada.</span>
+            </li>
+            <li>
+              <span class="nombre">8 onzas de filete de pollo a la parrilla</span><span class="precio">Q84.95</span>
+              <span class="desc">Acompañado de papa rellena y espinaca gratinada.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bloque">
+          <h3>2x1</h3>
+          <ul class="carta carta--vino">
+            <li><span class="nombre">Pescado al ajillo</span><span class="precio">Q139.95</span></li>
+            <li><span class="nombre">Choripán clásico</span><span class="precio">Q99.95</span></li>
+          </ul>
+          <p class="condicion">1 promoción válida por tarjeta. Aplican restricciones.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="banda banda--profunda" aria-label="Tabla Gourmet">
+    <div class="contenedor">
+      <article class="fila fila--inversa">
+        <figure class="fila__pieza revela" style="margin:0">
+          <img src="../recursos/imagenes/promociones/promo-02-tabla-gourmet.webp" width="1500" height="1875" alt="Pieza oficial: Tabla Gourmet Q149.00, con promoción Tabla + Vino Q225.00. Tabla de madera con tapenade, tortilla de papa, quesos, chorizo y jamón, junto a una copa y una jarra de vino tinto." loading="lazy">
+        </figure>
+        <div class="fila__texto">
+          <p class="etiqueta">03 · Para compartir</p>
+          <h2 class="titulo">Tabla Gourmet</h2>
+          <p class="desc">Tapenade, tortilla de papa, ensalada de chile pimiento asado, berenjenas y champiñones confitados, pickles de cebolla morada, queso gouda ahumado, chorizo extremeño, queso de cabra, jamón serrano.</p>
+          <ul class="carta" style="margin-top:40px">
+            <li><span class="nombre">Tabla Gourmet</span><span class="precio">Q149.00</span></li>
+            <li><span class="nombre">Tabla + Vino</span><span class="precio">Q225.00</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="contenedor nota">
+    <p>*Precios no aplican para delivery.</p>
+    <a class="boton" href="06-ubicaciones.html">Ver sedes</a>
+  </div>
+</main>
+
+</body>
+</html>
