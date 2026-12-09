@@ -21,7 +21,7 @@ Regla del proyecto: **nada inventado**. Todo texto, precio, dirección u horario
 
 ### Menú (cifras de la transcripción)
 - **Desayunos:** 75 productos · 9 categorías (bebidas calientes, bebidas naturales, desayunos con steak, clásicos La Estancia, omelettes, especialidades gourmet, creaciones dulces, 2X1, extras).
-- **Almuerzos y cenas:** 92 productos · bebidas, cócteles, vinos, entradas, ensaladas, cortes de carne, parrilladas, bowl para compartir, pescados y mariscos, costillas BBQ, hamburguesas y sándwiches, pastas, guarniciones y promociones con tarjetas.
+- **Almuerzos y cenas:** 90 productos · bebidas, cócteles, vinos, entradas, ensaladas, cortes de carne, parrilladas, bowl para compartir, pescados y mariscos, costillas BBQ, hamburguesas y sándwiches, pastas, guarniciones y promociones con tarjetas.
 - **Postres y bebidas** y **Convecombos:** extraídos del texto de su PDF.
 - Nota en cada bloque de la web: *"Precios no aplican para delivery"*.
 
