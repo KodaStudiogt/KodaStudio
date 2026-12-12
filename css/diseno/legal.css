@@ -1,0 +1,164 @@
+/**
+ * css/diseno/legal.css
+ * Página de política de privacidad y cookies (privacidad.html).
+ * Cabecera en banda oscura con titular centrado; cuerpo de lectura en banda
+ * clara con columna estrecha, índice monoespaciado y tablas planas.
+ */
+
+/* ---------- Cabecera ---------- */
+.legal-hero {
+    padding-top: clamp(4rem, 12vw, 7.5rem);
+    padding-bottom: clamp(3rem, 8vw, 5rem);
+}
+
+.legal-hero__inner {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.legal-hero__title {
+    max-width: 16ch;
+}
+
+.legal-hero__meta {
+    color: var(--ink-on-dark-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* ---------- Cuerpo ---------- */
+.legal__inner {
+    display: grid;
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 46rem);
+    justify-content: center;
+    gap: clamp(2rem, 6vw, 4.5rem);
+    max-width: var(--kc-container);
+    margin-inline: auto;
+}
+
+.legal__toc {
+    position: sticky;
+    top: calc(var(--kc-header-height) + 1.5rem);
+    align-self: start;
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: var(--border-subtle);
+    border-radius: var(--radius-card);
+}
+
+.legal__toc ol {
+    display: grid;
+    gap: 0.35rem;
+    padding-left: 1.25rem;
+    font-size: 0.9rem;
+}
+
+.legal__toc a {
+    color: var(--color-plum);
+    transition: color var(--transition-base);
+}
+
+.legal__toc a:hover {
+    color: var(--color-bronze-dark);
+}
+
+.legal__body {
+    display: grid;
+    gap: 1rem;
+}
+
+.legal__body h2 {
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    line-height: 1.1;
+    scroll-margin-top: calc(var(--kc-header-height) + 1rem);
+}
+
+.legal__lead {
+    color: var(--color-plum);
+    font-size: clamp(1.125rem, 2.4vw, 1.3rem);
+    line-height: 1.5;
+}
+
+.legal__body ul {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 62ch;
+    padding-left: 1.25rem;
+    list-style: disc;
+}
+
+.legal__body ul li::marker {
+    color: var(--color-bronze-dark);
+}
+
+.legal__body a:not(.button) {
+    color: var(--color-plum);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.legal__body a:not(.button):hover {
+    color: var(--color-bronze-dark);
+}
+
+.legal__body code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+}
+
+/* ---------- Tablas planas ---------- */
+.legal__table-wrap {
+    overflow-x: auto;
+    border: var(--border-subtle);
+    border-radius: var(--radius-card);
+}
+
+.legal__table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+.legal__table th,
+.legal__table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.legal__table th {
+    background: var(--surface-light-alt);
+    color: var(--color-plum);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.legal__table tbody tr + tr td {
+    border-top: var(--border-subtle);
+}
+
+.legal__back {
+    margin-top: 2rem;
+}
+
+/* ---------- Adaptable ---------- */
+@media (max-width: 56rem) {
+    .legal__inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .legal__toc {
+        position: static;
+    }
+}
