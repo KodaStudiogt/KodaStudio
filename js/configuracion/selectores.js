@@ -21,8 +21,16 @@ export const DOM_SELECTORS = Object.freeze({
     feedbackText: '[data-js="feedback-text"]',
     formResetBtn: '[data-js="form-reset"]',
     formSubmit: '[data-js="form-submit"]',
-    currentYear: '[data-js="current-year"]'
+    currentYear: '[data-js="current-year"]',
+    cookieNotice: '[data-js="cookie-notice"]',
+    cookieAccept: '[data-js="cookie-accept"]'
 });
+
+/**
+ * Clave de almacenamiento local que recuerda que el aviso de cookies ya se cerró.
+ * Debe coincidir con la tabla de privacidad.html#cookies.
+ */
+export const COOKIE_NOTICE_STORAGE_KEY = "kc_aviso_cookies";
 
 /** Edge Function de Supabase (proyecto kodastudio). Local: http://127.0.0.1:54321/functions/v1/contact */
 export const CONTACT_ENDPOINT = "https://dglmtxbkfwjchxigmavc.supabase.co/functions/v1/contact";
