@@ -75,7 +75,7 @@ Secretos de la función (Supabase › Edge Functions › Secrets). **El correo d
 | --- | --- | --- |
 | `RESEND_API_KEY` | Sí | Clave de la API de Resend |
 | `CONTACT_TO_EMAIL` | Sí | Uno o más buzones de destino separados por comas |
-| `IP_HASH_SALT` | Recomendado | Texto aleatorio para anonimizar la IP del límite de solicitudes |
+| `IP_HASH_SALT` | Sí (≥ 16 caracteres) | Texto aleatorio para anonimizar la IP del límite de solicitudes |
 | `ALLOWED_ORIGINS` | No | Dominios **adicionales**, separados por comas (ej. un dominio propio futuro). `https://kodastudio-web.vercel.app` y `localhost`/`127.0.0.1` en los puertos 8000, 5500 y 3000 ya están permitidos en el código |
 | `CONTACT_FROM_EMAIL` | Sí, si el destino no es el dueño de Resend | Remitente con dominio verificado en Resend. Sin él se usa `onboarding@resend.dev`, que **solo entrega al correo dueño de la cuenta Resend** |
 | `RATE_LIMIT_MAX` | No | Solicitudes por conexión cada 10 min (5 por defecto) |
@@ -134,12 +134,21 @@ Proyecto Vercel `koda-studio` (equipo `thesebast18`) conectado a `KodaStudiogt/K
 
 | Encabezado | Valor / efecto |
 | --- | --- |
-| `Content-Security-Policy` | Solo scripts y estilos propios, Google Fonts y `connect-src` hacia el endpoint de Supabase; sin iframes (`frame-ancestors 'none'`) |
+| `Content-Security-Policy` | Solo scripts y estilos propios, Google Fonts y `connect-src` hacia el endpoint de Supabase; sin iframes, workers ni plugins; Trusted Types obligatorio (ningún `innerHTML`) |
 | `Strict-Transport-Security` | HTTPS obligatorio por 2 años |
 | `X-Frame-Options: DENY` · `X-Content-Type-Options: nosniff` | Evita clickjacking y el MIME sniffing |
-| `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` | Sin cámara, micrófono, ubicación ni pagos; aislamiento de ventana |
+| `Referrer-Policy`, `Permissions-Policy` | No se filtra la URL completa a terceros; sin cámara, micrófono, ubicación, pagos, USB ni sensores |
+| `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `Origin-Agent-Cluster` | Aislamiento de ventana y de recursos frente a otros sitios |
+| `X-Permitted-Cross-Domain-Policies: none` | Bloquea políticas de Flash/PDF entre dominios |
 
-`.vercelignore` evita publicar `supabase/`, `base-de-datos/`, `documentacion/` y los `.md`.
+`.vercelignore` evita publicar `supabase/`, `base-de-datos/`, `documentacion/`, los `.md`, `.claude/`, `.github/` y `graphify-out/` (el grafo describe todo el código y no debe quedar público). `/.well-known/security.txt` indica a quién reportar una vulnerabilidad.
+
+### Capas de seguridad del formulario
+
+1. **Navegador:** validación en `js/modelos/solicitud-contacto.js`, honeypot `kc_website_hp` y CSP sin código en línea.
+2. **Edge Function `contact`:** solo acepta `POST` JSON desde orígenes de la lista (sin `Origin` se rechaza), máximo 20 KB, valida y limpia cada campo (caracteres de control, longitud, servicios permitidos), escapa el HTML del correo, limita a `RATE_LIMIT_MAX` envíos cada 10 minutos por IP (con hash y sal `IP_HASH_SALT`) y responde con `no-store` y `nosniff`.
+3. **Base de datos:** RLS activa sin políticas y sin permisos de tabla para `anon`/`authenticated`; solo la `service_role` de la función escribe, mediante funciones con `search_path` fijo.
+4. **Repositorio:** `.github/workflows/seguridad.yml` busca secretos con gitleaks en cada PR y revisa que la CSP y las cabeceras no se debiliten (`.github/scripts/revisar_seguridad.py`).
 
 Si cambias el endpoint de Supabase o agregas un servicio externo, actualiza la CSP en `vercel.json`. Si agregas un dominio, súmalo a `kc_prodOrigins` o al secreto `ALLOWED_ORIGINS`.
 

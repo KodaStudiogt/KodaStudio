@@ -5,3 +5,10 @@ documentacion/
 *.md
 .gitattributes
 .gitignore
+# Herramientas internas: no deben quedar públicas en el sitio
+.claude/
+.github/
+.vscode/
+graphify-out/
+*.sql
+*.toml
