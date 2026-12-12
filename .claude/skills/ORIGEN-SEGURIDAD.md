@@ -17,3 +17,10 @@ Se revisó el contenido antes de copiarlo: los `scripts/*.py` solo hacen peticio
 de prueba a la URL que se les pase o llaman a `gitleaks`; nada se ejecuta solo.
 Úsalos únicamente contra dominios de Koda Studio (preview o producción propia).
 Para actualizar, volver a copiar desde el repositorio original y revisar el diff.
+
+## mobile-agent-testers
+
+Copiada el 2026-12-12 de https://github.com/pierridotite/mobile-agent-testers
+(commit `c402b903f4de83a4806afdc5cc90bd91250f1983`, licencia MIT; se conservan LICENSE y NOTICE). Solo el `SKILL.md`:
+la skill no descarga ni ejecuta código; guía la configuración de un repositorio de
+testers aparte. Personas, brief y resultados en `documentacion/pruebas/`.
