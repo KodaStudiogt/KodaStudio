@@ -12,3 +12,5 @@ documentacion/
 graphify-out/
 *.sql
 *.toml
+_headers
+.assetsignore
