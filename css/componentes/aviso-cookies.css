@@ -1,0 +1,54 @@
+/**
+ * css/componentes/aviso-cookies.css
+ * Aviso informativo de cookies: barra plana fija abajo, plum oscuro,
+ * línea fina en bronce, radio de tarjeta, sin sombras (DESIGN.md).
+ */
+
+.cookie-notice {
+    position: fixed;
+    right: var(--kc-gutter);
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: var(--kc-gutter);
+    z-index: 60;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    max-width: 46rem;
+    margin-inline: auto;
+    padding: 1rem 1.25rem;
+    border: var(--border-accent);
+    border-radius: var(--radius-card);
+    background: var(--surface-dark);
+    color: var(--ink-on-dark);
+    animation: kc-cookie-enter 400ms var(--ease-out) both;
+}
+
+/* `display: flex` anula el atributo hidden: se restablece aquí */
+.cookie-notice[hidden] {
+    display: none;
+}
+
+.cookie-notice__text {
+    flex: 1 1 20rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.cookie-notice__text a {
+    color: var(--accent-on-dark);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+@keyframes kc-cookie-enter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cookie-notice {
+        animation: none;
+    }
+}

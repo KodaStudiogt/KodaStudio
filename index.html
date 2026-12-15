@@ -404,6 +404,11 @@
                             <button class="button button--primary contact-form__submit" type="submit" data-js="form-submit">
                                 Solicitar llamada <span aria-hidden="true">↗</span>
                             </button>
+
+                            <p class="contact-form__legal">
+                                Al enviar, acepta que usemos estos datos solo para responder a su solicitud,
+                                según nuestra <a href="privacidad.html">Política de privacidad</a>.
+                            </p>
                         </form>
 
                         <div class="contact-form__feedback is-hidden" data-js="form-feedback" role="status" aria-live="polite">
@@ -438,9 +443,22 @@
             <div class="footer__bottom">
                 <p>&copy; <span data-js="current-year">2026</span> Koda Studio. Todos los derechos reservados.</p>
                 <p>Diseñado y desarrollado a la medida por D &amp; A.</p>
+                <p class="footer__legal">
+                    <a href="privacidad.html">Privacidad</a>
+                    <a href="privacidad.html#cookies">Cookies</a>
+                </p>
             </div>
         </div>
     </footer>
+
+    <!-- Aviso de cookies: oculto por defecto; JS lo muestra si no se ha cerrado antes -->
+    <aside class="cookie-notice" data-js="cookie-notice" aria-label="Aviso de cookies" hidden>
+        <p class="cookie-notice__text">
+            Este sitio <strong>no usa cookies</strong> de rastreo ni de publicidad. Solo recordamos en su
+            navegador que ya vio este aviso. <a href="privacidad.html#cookies">Más información</a>.
+        </p>
+        <button class="button button--filled button--small" type="button" data-js="cookie-accept">Entendido</button>
+    </aside>
 
 </body>
 </html>

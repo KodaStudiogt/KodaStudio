@@ -1,7 +1,7 @@
 # Bitácora de cambios — Koda Studio
 
 > Registro cronológico de lo que se ha hecho en el proyecto. **Se actualiza en cada entrega**, no solo en los hitos.
-> **Última actualización:** 2026-11-29. Grafo de conocimiento con graphify y referencia cruzada del formulario en la especificación (CH-012, rama `claude/bold-johnson-sot94j`, PR #29 a `main`).
+> **Última actualización:** 2026-12-12. Política de privacidad y cookies, aviso legal en el formulario y aviso de cookies (CH-013, rama `claude/eloquent-feynman-jwovjw`).
 
 ## Convención
 
@@ -14,6 +14,7 @@
 
 | ID | Fecha | Tipo | Resumen | Ref. |
 | --- | --- | --- | --- | --- |
+| CH-013 | 2026-12-12 | `feat` + `docs` | Política de privacidad y cookies (`privacidad.html`), aviso en el formulario y aviso de cookies | Rama `claude/eloquent-feynman-jwovjw` |
 | CH-012 | 2026-11-29 | `docs` + `chore` | Grafo de conocimiento con graphify y enlaces formulario → datos en la especificación | PR #29 (`af6714c`, `d7370e3`…) |
 | CH-011 | 2026-11-23 | `design` | Rediseño estilo `DESIGN.md` con paleta Koda, sección Proyectos y móvil | Rama `diseno_actualizado` (`195d2f7`…) |
 | CH-010 | 2026-11-22 | `chore` | Proyecto Vercel nuevo `koda-studio` con encabezados de seguridad y dominio permitido en la función | `37bd642` |
@@ -27,6 +28,18 @@
 | CH-002 | 2026-11-19 | `docs` | Estado consolidado: bitácora, plan, backlog y decisiones actualizados | Solo documentación |
 | CH-001 | 2026-11-19 | `refactor` | Alineación con la especificación editorial y el estándar anti-conflictos | `c0bd569` |
 | CH-000 | 2026-11-19 | `feat` | Andamio inicial: estructura de carpetas y módulos vacíos | `f114d9c` |
+
+---
+
+## CH-013 · Política de privacidad y aviso de cookies
+
+- **Tipo:** `feat` + `docs`.
+- **Alcance:**
+  - `privacidad.html` (servida como `/privacidad` por `cleanUrls`): responsable, datos que recoge el formulario (nombre, correo, servicios, mensaje, huella SHA-256 de la IP y user agent), finalidades, base legal, proveedores (Supabase, Resend, Vercel, Google Fonts), conservación, seguridad, derechos, cookies (`#cookies`), menores, cambios y contacto. Estilos en `css/diseno/legal.css`.
+  - `index.html`: nota bajo «Solicitar llamada» con enlace a la política (sin campos nuevos: el contrato de `name` no cambia) y enlaces «Privacidad» y «Cookies» en el pie.
+  - Aviso de cookies informativo (`data-js="cookie-notice"` / `"cookie-accept"`): el sitio **no crea cookies**; el aviso solo guarda `kc_aviso_cookies` en `localStorage` al pulsar «Entendido». Módulos MVC `aviso-cookies` (modelo, vista, controlador), estilos en `css/componentes/aviso-cookies.css`. Nuevos selectores en `selectores.js` e inicialización en `principal.js` (archivos compartidos, §6.3).
+- **Verificación:** Chromium (Playwright) a 1440 y 390 px con la CSP de `vercel.json` más `require-trusted-types-for 'script'` (PR #31): sin errores de consola ni de CSP; el aviso aparece, se cierra, no reaparece al recargar y `context.cookies()` queda en 0.
+- **Pendiente:** revisión legal del texto (plazo de conservación de 24 meses y respuesta en 20 días hábiles son propuestas); confirmar el buzón `hola@kodastudio.com` (D-03); opcional, alojar las fuentes para que Google no reciba la IP de los visitantes.
 
 ---
 

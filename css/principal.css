@@ -15,6 +15,7 @@
 @import url("./diseno/encabezado.css");
 @import url("./diseno/secciones.css");
 @import url("./diseno/pie-de-pagina.css");
+@import url("./diseno/legal.css");
 
 /* ---------- Componentes ---------- */
 @import url("./componentes/botones.css");
@@ -22,6 +23,7 @@
 @import url("./componentes/formularios.css");
 @import url("./componentes/selector-servicios.css");
 @import url("./componentes/proyectos.css");
+@import url("./componentes/aviso-cookies.css");
 
 /* ---------- Utilidades ---------- */
 @import url("./utilidades/ayudantes.css");

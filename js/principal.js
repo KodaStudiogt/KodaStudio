@@ -9,6 +9,7 @@ import { iniciarRevelado } from "./controladores/revelado.controlador.js";
 import { iniciarSelectorServicios } from "./controladores/selector-servicios.controlador.js";
 import { iniciarFormularioContacto } from "./controladores/formulario-contacto.controlador.js";
 import { iniciarPieDePagina } from "./controladores/pie-de-pagina.controlador.js";
+import { iniciarAvisoCookies } from "./controladores/aviso-cookies.controlador.js";
 
 // Los módulos son scripts diferidos: el DOM ya está disponible al ejecutarse.
 iniciarNavegacion();
@@ -16,3 +17,4 @@ iniciarRevelado();
 iniciarSelectorServicios();
 iniciarFormularioContacto();
 iniciarPieDePagina();
+iniciarAvisoCookies();
