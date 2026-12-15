@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desayunos · Menú · Restaurante La Estancia</title>
+<link rel="stylesheet" href="base.css">
+<style>
+body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.cab{padding-block:clamp(48px,7vw,104px) clamp(40px,5vw,80px)}
+.migas{color:var(--apagado)}
+.migas a{border-bottom:1px solid var(--linea)}
+.migas a:hover{border-color:var(--tinta)}
+.cab h1{font-size:clamp(76px,15vw,220px);margin-top:28px;letter-spacing:-.02em}
+.cab .fila{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;margin-top:28px}
+.cab .lead{font-size:clamp(19px,1.6vw,22px);color:var(--apagado)}
+.cab .etiqueta{color:var(--vino)}
+
+.cuerpo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(32px,6vw,104px);padding-bottom:clamp(64px,8vw,120px)}
+.lateral{position:sticky;top:24px;align-self:start;z-index:1;grid-column:1;grid-row:1/span 30}
+.cuerpo>.cat{grid-column:2}
+.cuerpo>.foto-banda{grid-column:1/-1}
+.cuerpo>.cat{justify-self:stretch}
+.lateral .etiqueta{color:var(--vino);display:block;margin-bottom:20px}
+.lateral ul{border-top:1px solid var(--tinta)}
+.lateral a{display:grid;grid-template-columns:2.2em 1fr auto;align-items:baseline;gap:4px;padding:11px 0;border-bottom:1px solid var(--linea);font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:padding .35s ease}
+.lateral a:hover{padding-left:8px}
+.lateral .n{color:var(--vino)}
+.lateral .c{color:var(--apagado);font-variant-numeric:tabular-nums}
+
+.cat{padding-block:clamp(40px,5vw,72px) clamp(24px,3vw,40px);max-width:900px}
+.cat .num{color:var(--vino)}
+.cat h2{font-size:clamp(46px,6.2vw,92px);margin-top:16px}
+.notas{margin-top:20px;max-width:56ch}
+.notas p{font-size:19px;color:var(--apagado)}
+.notas p+p{margin-top:6px}
+.notas .incluye{color:var(--tinta);font-style:italic}
+.cat .carta{margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--tinta)}
+.carta li{padding-block:18px;column-gap:clamp(20px,4vw,56px)}
+.carta .nombre{font-size:19px}
+.carta .precio{text-align:right;line-height:1.4}
+.carta .desc{max-width:62ch;line-height:1.5}
+.carta--corta li{padding-block:12px}
+.tag{margin-left:14px;color:var(--vino);font-size:11px}
+
+.foto-banda{position:relative;z-index:2;width:100vw;margin-left:calc(50% - 50vw);margin-block:clamp(32px,5vw,72px);height:clamp(260px,42vw,580px);overflow:hidden}
+.foto-banda img{width:100%;max-width:none;height:100%;object-fit:cover}
+
+.sig{padding-block:clamp(64px,8vw,120px)}
+.sig a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 32px;border-top:1px solid rgba(255,255,255,.4);padding-top:32px}
+.sig .titulo{font-size:clamp(44px,7vw,104px)}
+.sig .etiqueta{opacity:.75}
+.sig a .flecha{transition:transform .5s ease}
+.sig a:hover .flecha{transform:translateX(10px)}
+.nota-pie{margin-top:40px;font-size:16px;opacity:.8}
+
+@media (max-width:820px){
+  html{scroll-padding-top:60px}
+  .cuerpo{display:block}
+  .cuerpo>.cat{max-width:none}
+  .lateral{position:sticky;top:0;z-index:3;width:100vw;margin-left:calc(-1*var(--margen));background:var(--hueso);border-bottom:1px solid var(--linea)}
+  .lateral .etiqueta{display:none}
+  .lateral ul{display:flex;overflow-x:auto;border-top:0;padding-inline:var(--margen);gap:28px;scrollbar-width:none}
+  .lateral li{flex:none}
+  .lateral a{display:block;border:0;padding:16px 0;white-space:nowrap;font-size:11px}
+  .lateral a:hover{padding-left:0}
+  .lateral .n,.lateral .c{display:none}
+  .carta .nombre{font-size:18px}
+  .cab h1{font-size:clamp(64px,22vw,110px)}
+  .foto-banda{margin-left:calc(-1*var(--margen))}
+}
+</style>
+</head>
+<body>
+<header class="nav nav--solida">
+  <a class="nav__logo" href="#" aria-label="La Estancia, inicio"><img src="../recursos/imagenes/marca/logo-la-estancia.webp" alt="La Estancia Steak House, desde 1974" width="56" height="56"></a>
+  <nav aria-label="Principal"><ul class="nav__lista etiqueta">
+    <li><a href="03-menu-indice.html" aria-current="page">Menú</a></li><li><a href="#">Buffet</a></li><li><a href="#">Promociones</a></li><li><a href="#">Eventos</a></li><li><a href="#">Ubicaciones</a></li><li><a href="#">Contacto</a></li>
+  </ul></nav>
+  <button class="nav__abrir etiqueta" type="button">Abrir menú</button>
+</header>
+
+<main>
+  <section class="cab contenedor">
+    <p class="etiqueta migas revela"><a href="03-menu-indice.html">Menú</a> &nbsp;/&nbsp; Desayunos</p>
+    <h1 class="titulo revela">Desayunos</h1>
+    <div class="fila revela">
+      <p class="lead">Inspiración para tu mañana.</p>
+      <p class="etiqueta">75 productos · 9 categorías</p>
+    </div>
+  </section>
+
+  <div class="contenedor cuerpo">
+    <nav class="lateral" aria-label="Categorías de desayunos">
+      <span class="etiqueta">Categorías</span>
+      <ul><li><a href="#bebidas-calientes"><span class="n">01</span>Bebidas calientes<span class="c">22</span></a></li><li><a href="#bebidas-naturales"><span class="n">02</span>Bebidas naturales<span class="c">2</span></a></li><li><a href="#desayunos-con-steak"><span class="n">03</span>Desayunos con steak<span class="c">8</span></a></li><li><a href="#clasicos-la-estancia"><span class="n">04</span>Clásicos La Estancia<span class="c">6</span></a></li><li><a href="#omelettes"><span class="n">05</span>Omelettes<span class="c">7</span></a></li><li><a href="#especialidades-gourmet"><span class="n">06</span>Especialidades gourmet<span class="c">5</span></a></li><li><a href="#creaciones-dulces"><span class="n">07</span>Creaciones dulces<span class="c">5</span></a></li><li><a href="#2x1"><span class="n">08</span>2X1<span class="c">5</span></a></li><li><a href="#extras"><span class="n">09</span>Extras<span class="c">15</span></a></li></ul>
+    </nav>
+    <section class="cat" id="bebidas-calientes" aria-labelledby="h-bebidas-calientes">
+<p class="etiqueta num">01 / 09</p>
+<h2 class="titulo" id="h-bebidas-calientes">Bebidas calientes</h2>
+<div class="notas"><p>Aromas y sabores que hacen de cada mañana un ritual.</p><p class="incluye">Todos los desayunos incluyen: Jugo de naranja, café o té.</p></div>
+<ul class="carta carta--corta"><li><span class="nombre">Café americano</span><span class="precio">Q18.00</span></li><li><span class="nombre">Café con leche</span><span class="precio">Q20.00</span></li><li><span class="nombre">Café cortado</span><span class="precio">Q18.00</span></li><li><span class="nombre">Cappuccino</span><span class="precio">Q25.00</span></li><li><span class="nombre">Expreso</span><span class="precio">Q18.00</span></li><li><span class="nombre">Expreso doble</span><span class="precio">Q27.00</span></li><li><span class="nombre">Té variado</span><span class="precio">Q20.00</span></li><li><span class="nombre">Té con leche</span><span class="precio">Q22.00</span></li><li><span class="nombre">Té de infusión</span><span class="precio">Q39.00</span></li><li><span class="nombre">Jugo de naranja</span><span class="precio">Med. Q25.00<br>Gde. Q35.95</span></li><li><span class="nombre">Té frío</span><span class="precio">Med. Q23.00<br>Gde. Q32.95</span></li><li><span class="nombre">Fruit punch</span><span class="precio">Med. Q23.00<br>Gde. Q32.95</span></li><li><span class="nombre">Naranjada</span><span class="precio">Med. Q23.00<br>Gde. Q32.95</span></li><li><span class="nombre">Limonada</span><span class="precio">Med. Q23.00<br>Gde. Q32.95</span></li><li><span class="nombre">Rosa de jamaica</span><span class="precio">Med. Q23.00<br>Gde. Q32.95</span></li><li><span class="nombre">Horchata</span><span class="precio">Med. Q23.00<br>Gde. Q32.95</span></li><li><span class="nombre">Pepsi y sabores</span><span class="precio">Med. Q23.00<br>Gde. Q32.95</span></li><li><span class="nombre">Cimarrona</span><span class="precio">Med. Q23.00<br>Gde. Q32.95</span></li><li><span class="nombre">Jugo de tomate</span><span class="precio">Med. Q25.00<br>Gde. Q35.95</span></li><li><span class="nombre">Agua pura</span><span class="precio">Q14.95</span></li><li><span class="nombre">Agua mineral San Pellegrino</span><span class="precio">Q34.95</span></li><li><span class="nombre">Agranda tu jugo 12 oz.</span><span class="precio">Q6.00</span></li></ul>
+</section>
+<section class="cat" id="bebidas-naturales" aria-labelledby="h-bebidas-naturales">
+<p class="etiqueta num">02 / 09</p>
+<h2 class="titulo" id="h-bebidas-naturales">Bebidas naturales</h2>
+<div class="notas"><p>Refrescantes combinaciones naturales que despiertan los sentidos y celebran la frescura del amanecer.</p></div>
+<ul class="carta"><li><span class="nombre">Licuados</span><span class="precio">Q29.00<br>2 x Q50</span><span class="desc">Sabores: Sandía, Fresa, Hierbabuena / Banano, Crema de coco, Almendras / Apio, Cilantro, Piña, Naranja / Piña, Naranja, Miel / Manzana verde, Avena, Miel, Naranja, Limón / Banano, Arándanos, Limón, Naranja</span></li><li><span class="nombre">Mimosas</span><span class="precio">2 x Q45</span></li></ul>
+</section>
+<section class="cat" id="desayunos-con-steak" aria-labelledby="h-desayunos-con-steak">
+<p class="etiqueta num">03 / 09</p>
+<h2 class="titulo" id="h-desayunos-con-steak">Desayunos con steak</h2>
+<div class="notas"><p>El arte del steak y el fuego llevados al primer momento del día.</p></div>
+<ul class="carta"><li><span class="nombre">El Parrillero</span><span class="precio">Q109.95</span><span class="desc">4 oz de lomito importado, 2 huevos al gusto, papas baby salteadas con parmesano y chimichurri, plátanos fritos, queso fresco, frijoles, chirmol y pan.</span></li><li><span class="nombre">Country La Estancia</span><span class="precio">Q79.95</span><span class="desc">2 huevos al gusto sobre una torta de carne de 5 oz acompañada de salsa chimichurri, plátanos fritos, queso fresco, frijoles, pan y salsa pomodoro.</span></li><li><span class="nombre">El Gaucho</span><span class="precio">Q89.95</span><span class="desc">5 oz de lomito importado, 2 huevos al gusto, frijoles, guacamol, cebollines asados, queso fresco, chirmol y pan.</span></li><li><span class="nombre">Chimichurri Steak</span><span class="precio">Q99.95</span><span class="desc">2 huevos al gusto sobre una cama de 4 oz de lomito importado salteado con cebolla, cebollín, champiñones, tomate y chimichurri. Acompañado de aguacate y pan tostado con ajo o mantequilla.</span></li><li><span class="nombre">Chapín con lomito importado</span><span class="precio">Q109.95</span><span class="desc">4 oz de lomito importado, chorizo uruguayo o longaniza, 2 huevos al gusto, plátanos fritos, guacamol con nachos, queso fresco, frijoles, pan y salsa pomodoro.</span></li><li><span class="nombre">Chapín con puyazo importado</span><span class="precio">Q119.95</span><span class="desc">5 oz de puyazo importado, chorizo uruguayo o longaniza, 2 huevos al gusto, plátanos fritos, guacamol con nachos, queso fresco, frijoles, pan y salsa pomodoro.</span></li><li><span class="nombre">El Tecpaneco</span><span class="precio">Q109.95</span><span class="desc">4 oz de lomito importado, 2 huevos al gusto, 2 tortillas con queso tecpaneco. Acompañado de aguacate flameado y pico de gallo, frijoles, queso fresco y chirmol.</span></li><li><span class="nombre">Del Asador</span><span class="precio">Q89.95</span><span class="desc">2 huevos al gusto sobre una cama de papa rallada a la plancha con queso mozzarella y chorizo extremeño. Acompañado de plátanos fritos, queso fresco, frijoles, salsa pomodoro y pan.</span></li></ul>
+</section>
+<div class="foto-banda" aria-hidden="true"><img src="../recursos/imagenes/fotos/parrilla-brasas.webp" alt=""></div>
+<section class="cat" id="clasicos-la-estancia" aria-labelledby="h-clasicos-la-estancia">
+<p class="etiqueta num">04 / 09</p>
+<h2 class="titulo" id="h-clasicos-la-estancia">Clásicos La Estancia</h2>
+<div class="notas"><p>Los favoritos de siempre, preparados con nuestro sello inconfundible.</p></div>
+<ul class="carta"><li><span class="nombre">El Catrín</span><span class="precio">Q59.95</span><span class="desc">2 huevos al gusto, acompañados de plátanos fritos, salsa pomodoro, queso fresco, frijoles y pan.</span></li><li><span class="nombre">Huevos divorciados</span><span class="precio">Q69.95</span><span class="desc">2 huevos al gusto bañados en salsa verde y salsa pomodoro, acompañados de plátanos fritos, queso fresco, frijoles y pan.</span></li><li><span class="nombre">El Charro</span><span class="precio">Q84.95</span><span class="desc">2 huevos al gusto sobre una base de frijoles sofritos con tocino, cebolla y chile pimiento, chips de tortilla, 5 oz de fajitas de lomito importado, tomate y cilantro.</span></li><li><span class="nombre">Chilaquiles de pollo</span><span class="precio">Q85.00</span><span class="desc">Base de nachos con salsa a elección (roja, verde o ambas), acompañados de filete de pollo, queso fresco, cebolla morada en julianas, aguacate, cilantro y crema.</span></li><li><span class="nombre">Chilaquiles de carne</span><span class="precio">Q95.00</span><span class="desc">Base de nachos con salsa a elección (roja, verde o ambas), acompañados de 4 oz de lomito importado, queso fresco, cebolla morada en julianas, aguacate, cilantro y crema.</span></li><li><span class="nombre">El de Acá</span><span class="precio">Q69.95</span><span class="desc">2 huevos al gusto con salsa pomodoro, acompañados de chorizo uruguayo o longaniza, plátanos fritos, queso fresco, frijoles y pan.</span></li></ul>
+</section>
+<section class="cat" id="omelettes" aria-labelledby="h-omelettes">
+<p class="etiqueta num">05 / 09</p>
+<h2 class="titulo" id="h-omelettes">Omelettes</h2>
+<div class="notas"><p>Exquisitas combinaciones con ingredientes de primera calidad preparadas al momento.</p></div>
+<ul class="carta"><li><span class="nombre">Omelette Caprese</span><span class="precio">Q79.95</span><span class="desc">Relleno de tomate, albahaca fresca y queso mozzarella, con sofrito de tomate, cebolla y cilantro. Acompañado de frijoles, plátanos fritos, queso, crema y pan.</span></li><li><span class="nombre">Omelette BBQ</span><span class="precio">Q79.95</span><span class="desc">Relleno de chorizo uruguayo, salsa de queso mozzarella y salsa BBQ. Acompañado de frijoles, plátanos fritos, queso, crema y pan.</span></li><li><span class="nombre">Omelette Espinaca</span><span class="precio">Q75.00</span><span class="desc">Relleno de espinaca y queso fresco, con sofrito de tomate, cebolla y cilantro. Acompañado de frijoles, plátanos fritos, queso, crema y pan.</span></li><li><span class="nombre">Omelette Napolitano</span><span class="precio">Q75.00</span><span class="desc">Relleno de jamón clásico La Estancia, queso mozzarella, salsa pomodoro y sofrito de tomate, cebolla y cilantro. Acompañado de frijoles, plátanos fritos, queso, crema y pan.</span></li><li><span class="nombre">Omelette Pan Pita</span><span class="precio">Q84.95</span><span class="desc">Omelette con pan pita relleno de salsa especial de tocino, sofrito de vegetales y queso mozzarella. Acompañado de frijoles, plátanos fritos, queso y crema.</span></li><li><span class="nombre">Omelette Tecpaneco</span><span class="precio">Q75.00</span><span class="desc">Relleno de crema y queso tecpaneco con tocino y sofrito de vegetales. Acompañado de frijoles, plátanos fritos, queso, crema y pan.</span></li><li><span class="nombre">Omelette al gusto</span><span class="precio">Q75.00</span><span class="desc">4 ingredientes a elección: Jamón, Queso, Champiñón, Tocino, Cebolla, Tomate</span></li></ul>
+</section>
+<section class="cat" id="especialidades-gourmet" aria-labelledby="h-especialidades-gourmet">
+<p class="etiqueta num">06 / 09</p>
+<h2 class="titulo" id="h-especialidades-gourmet">Especialidades gourmet</h2>
+<div class="notas"><p>Creaciones únicas pensadas para convertir el desayuno en una experiencia extraordinaria.</p></div>
+<ul class="carta"><li><span class="nombre">Cazuela de La Estancia</span><span class="precio">Q89.00</span><span class="desc">2 huevos estrellados con jamón serrano y queso mozzarella, bañados en salsa de tomate rostizado. Acompañado de pan pita frito.</span></li><li><span class="nombre">El Escondido</span><span class="precio">Q85.00</span><span class="desc">Cazuela de 2 huevos al gusto, rellena de salsa bechamel y mezcla de cebolla, cebollín, champiñones, tomate y chorizo uruguayo. Gratinado con queso mozzarella.</span></li><li><span class="nombre">Queso panela asado</span><span class="precio">Q79.95</span><span class="desc">2 huevos revueltos, aguacate, tomates cherry con aceite de oliva y lascas de queso panela asado sobre pan criollo tostado. Acompañado de ensalada verde y fruta.</span></li><li><span class="nombre">Huevos poché serrano</span><span class="precio">Q95.00</span><span class="desc">2 huevos poché, jamón serrano, arúgula, queso crema y aguacate flameado sobre pan criollo tostado. Acompañado de fruta y avena.</span></li><li><span class="nombre">Salmón ahumado</span><span class="precio">Q109.00</span><span class="desc">Lascas de salmón ahumado, aguacate flameado, sofrito de tomate, cebolla y cilantro sobre pan tostado con queso crema. Acompañado de 2 huevos al gusto, salsa de parmesano y ensalada de arúgula con aceite de oliva y limón.</span></li></ul>
+</section>
+<div class="foto-banda" aria-hidden="true"><img src="../recursos/imagenes/fotos/salon-mesa.webp" alt=""></div>
+<section class="cat" id="creaciones-dulces" aria-labelledby="h-creaciones-dulces">
+<p class="etiqueta num">07 / 09</p>
+<h2 class="titulo" id="h-creaciones-dulces">Creaciones dulces</h2>
+<div class="notas"><p>Sabores dulces que acompañan el amanecer con un toque de placer y calidez.</p></div>
+<ul class="carta"><li><span class="nombre">Waffles con banano rostizado</span><span class="precio">Q69.00</span><span class="desc">2 waffles con ganache de banano rostizado, frutos rojos, salsa de chocolate y cobertura de chocolate rallado.</span></li><li><span class="nombre">Golden Brioche con avellana</span><span class="precio">Q69.00</span><span class="desc">Crujiente brioche relleno de avellana, acompañado de salsa de frutos rojos, crema batida y fresas.</span></li><li><span class="nombre">Tostadas a la francesa</span><span class="precio">Q65.00</span><span class="desc">Tostadas de brioche artesanal, sumergidas en chocolate artesanal de Antigua Guatemala y finalizado con una corteza caramelizada y crujiente. Acompañadas de frutos rojos, salsa de chocolate y crema batida.</span></li><li><span class="nombre">Parfait de melocotón</span><span class="precio">Q65.00</span><span class="desc">Mezcla de yogur y chía, galleta de manzana verde, galletas de arroz, melocotón en almíbar, salsa de frutos rojos y miel de abeja.</span></li><li><span class="nombre">Parfait de fresa</span><span class="precio">Q65.00</span><span class="desc">Mezcla de yogur y chía, galleta de manzana verde, galletas de arroz, fresas, salsa de frutos rojos y miel de abeja.</span></li></ul>
+</section>
+<section class="cat" id="2x1" aria-labelledby="h-2x1">
+<p class="etiqueta num">08 / 09</p>
+<h2 class="titulo" id="h-2x1">2X1</h2>
+<div class="notas"><p>Dos experiencias que se encuentran para disfrutar la mañana al máximo.</p><p>Con tarjetas Banco Promerica y Club Bi</p></div>
+<ul class="carta"><li><span class="nombre">Panqueques</span><span class="precio">Q79.95</span><span class="desc">3 suaves panqueques acompañados con delicioso jarabe de maple, mantequilla y mermelada. *Agrega chocolate Hershey +Q10</span></li><li><span class="nombre">Huevos en dos salsas</span><span class="precio">Q109.95</span><span class="desc">2 huevos al gusto sobre pan de la casa con queso gratinado, bañados con salsa pomodoro y salsa de espinaca. Acompañados de frijoles, queso fresco y plátano frito.</span></li><li><span class="nombre">Huevos al estilo Jalisco</span><span class="precio">Q109.95</span><span class="desc">2 huevos estrellados sobre tortilla de maíz frita, frijoles volteados, salsa pomodoro, jamón, alverjas y queso cheddar gratinado.</span></li><li><span class="nombre">El Trío</span><span class="precio">Q109.95</span><span class="desc">Huevo revuelto con tomate y cebollín sobre 3 crujientes tacos de tortilla de harina con jamón y una variedad de rellenos. (Espinaca con crema, bechamel con tocino y queso).</span></li><li><span class="nombre">El Motuleño</span><span class="precio">Q109.95</span><span class="desc">2 huevos estrellados, queso fresco, trocitos de aguacate, plátanos fritos, frijoles, salsa pomodoro y chile pimiento salteado.</span></li></ul>
+</section>
+<section class="cat" id="extras" aria-labelledby="h-extras">
+<p class="etiqueta num">09 / 09</p>
+<h2 class="titulo" id="h-extras">Extras</h2>
+<div class="notas"></div>
+<ul class="carta carta--corta"><li><span class="nombre">Tocino (3 tiras)</span><span class="precio">Q18.00</span></li><li><span class="nombre">Crema</span><span class="precio">Q10.00</span></li><li><span class="nombre">Leche adicional</span><span class="precio">Q5.00</span></li><li><span class="nombre">Queso fresco (5 cuadraditos)</span><span class="precio">Q10.00</span></li><li><span class="nombre">Plátanos (6 rodajas)</span><span class="precio">Q18.00</span></li><li><span class="nombre">Jamón (3 fetas)</span><span class="precio">Q15.00</span></li><li><span class="nombre">Chorizo o longaniza</span><span class="precio">Q19.50</span></li><li><span class="nombre">Nachos</span><span class="precio">Q9.00</span></li><li><span class="nombre">Frijoles extra</span><span class="precio">Q18.50</span></li><li><span class="nombre">Avena (1 taza)</span><span class="precio">Q15.00</span></li><li><span class="nombre">Pan (unidad) con ajo o mantequilla</span><span class="precio">Q6.50</span></li><li><span class="nombre">Porción de pan (3 rebanadas) con ajo o mantequilla</span><span class="precio">Q19.95</span></li><li><span class="nombre">Guacamol</span><span class="precio">Q18.00</span></li><li><span class="nombre">Vegetales salteados</span><span class="precio">Q18.00</span></li><li><span class="nombre">Porción de churros (8 unidades)</span><span class="precio">Q59.00</span></li></ul>
+</section>
+
+  </div>
+</main>
+
+<footer class="banda banda--profunda sig">
+  <div class="contenedor">
+    <a href="#">
+      <span><span class="etiqueta">Siguiente sección · 02</span><br><span class="titulo">Almuerzos y cenas</span></span>
+      <span class="titulo flecha" aria-hidden="true">→</span>
+    </a>
+    <p class="nota-pie">*Precios no aplican para delivery</p>
+  </div>
+</footer>
+</body>
+</html>

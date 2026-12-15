@@ -1,0 +1,100 @@
+{
+  "paginas": "13-24",
+  "categorias": [
+    {
+      "nombre": "Parrilladas",
+      "nota": "Títulos de categoría no impresos en las páginas 13-14; agrupación por contenido. Parrillada Deluxe (p.14) lleva promoción 'Agrega Vino +Q125.00' (vino Traversa Tannat-Merlot).",
+      "productos": [
+        {"nombre": "Parrillada del Sur", "descripcion": "PARA DOS› Lomito, puyazo, pollo, chorizo uruguayo y longaniza. Incluye 4 guarniciones.", "precio": "Q409.00", "pagina": 13, "etiquetas": []},
+        {"nombre": "Parrillada del Sur BBQ", "descripcion": "CON COSTILLA BBQ. PARA DOS› Lomito, puyazo, pollo, costilla, chorizo extremeño, chorizo uruguayo. Incluye 4 guarniciones.", "precio": "Q459.00", "pagina": 13, "etiquetas": []},
+        {"nombre": "Parrillada de Antaño", "descripcion": "PARA TRES› Lomito, puyazo, entraña, pollo, chorizo uruguayo y longaniza. Incluye 6 guarniciones.", "precio": "Q569.00", "pagina": 13, "etiquetas": []},
+        {"nombre": "Parrillada de Antaño BBQ", "descripcion": "CON COSTILLA BBQ. PARA TRES› Lomito, puyazo, pollo, costilla, chorizo extremeño, chorizo uruguayo, longaniza. Incluye 6 guarniciones.", "precio": "Q595.00", "pagina": 13, "etiquetas": []},
+        {"nombre": "Parrillada Deluxe", "descripcion": "PARA CUATRO› Asado de tira, lomito, puyazo, entraña y camarones. Incluye 8 guarniciones.", "precio": "Q799.00", "pagina": 14, "etiquetas": ["Promoción: Agrega Vino +Q125.00"]}
+      ]
+    },
+    {
+      "nombre": "Bowl para Compartir",
+      "nota": "UNA LIBRA Y MEDIA: Elige 4 guarniciones. 2 LIBRAS: Elige 4 guarniciones. PROMOCIÓN: *Agrega Vino +Q125.00.",
+      "productos": [
+        {"nombre": "De Lomito (Una libra y media)", "descripcion": "UNA LIBRA Y MEDIA. Elige 4 guarniciones.", "precio": "Q409.00", "pagina": 15, "etiquetas": ["Promoción: Agrega Vino +Q125.00"]},
+        {"nombre": "De Puyazo (Una libra y media)", "descripcion": "UNA LIBRA Y MEDIA. Elige 4 guarniciones.", "precio": "Q409.00", "pagina": 15, "etiquetas": ["Promoción: Agrega Vino +Q125.00"]},
+        {"nombre": "El Mixto (Una libra y media)", "descripcion": "UNA LIBRA Y MEDIA. Elige 4 guarniciones.", "precio": "Q409.00", "pagina": 15, "etiquetas": ["Promoción: Agrega Vino +Q125.00"]},
+        {"nombre": "De Entraña (Una libra y media)", "descripcion": "UNA LIBRA Y MEDIA. Elige 4 guarniciones.", "precio": "Q599.95", "pagina": 15, "etiquetas": ["Promoción: Agrega Vino +Q125.00"]},
+        {"nombre": "De Lomito (2 libras)", "descripcion": "2 LIBRAS. Elige 4 guarniciones.", "precio": "Q599.00", "pagina": 15, "etiquetas": ["Promoción: Agrega Vino +Q125.00"]},
+        {"nombre": "De Puyazo (2 libras)", "descripcion": "2 LIBRAS. Elige 4 guarniciones.", "precio": "Q599.00", "pagina": 15, "etiquetas": ["Promoción: Agrega Vino +Q125.00"]},
+        {"nombre": "El Mixto (2 libras)", "descripcion": "2 LIBRAS. Elige 4 guarniciones.", "precio": "Q599.00", "pagina": 15, "etiquetas": ["Promoción: Agrega Vino +Q125.00"]}
+      ]
+    },
+    {
+      "nombre": "Pescados y Mariscos",
+      "nota": "Título de categoría no impreso; agrupación por contenido (páginas 16 y 20, logo Gambore Seafood Company en p.20). Filete de pescado en salsa de crema y camarones no trae descripción impresa.",
+      "productos": [
+        {"nombre": "Salmón", "descripcion": "Filete de salmón a la parrilla sobre una cama de espinaca a la crema, alcaparra y limón. Acompañado de papas noissette.", "precio": "Q179.95", "pagina": 16, "etiquetas": []},
+        {"nombre": "Camarones al gusto 1 lb", "descripcion": "Al ajo o mantequilla.", "precio": "Q239.00", "pagina": 20, "etiquetas": []},
+        {"nombre": "Filete de pescado en salsa de crema y camarones", "descripcion": "", "precio": "Q139.00", "pagina": 20, "etiquetas": []},
+        {"nombre": "Pescado a la Bilbao", "descripcion": "Filete de pescado a la plancha bañado con salsa de camarones y champiñones frescos. Acompañado de arroz blanco y vegetales salteados a la mantequilla.", "precio": "Q139.00", "pagina": 20, "etiquetas": []}
+      ]
+    },
+    {
+      "nombre": "Costillas BBQ",
+      "nota": "Logos U.S. Pork y U.S. Meat Export Federation en la página.",
+      "productos": [
+        {"nombre": "Costillas BBQ (1/2 Libra)", "descripcion": "Acompañadas con papas fritas & cole slaw.", "precio": "Q119.95", "pagina": 17, "etiquetas": []},
+        {"nombre": "Costillas BBQ (Entera)", "descripcion": "Acompañadas con papas fritas & cole slaw.", "precio": "Q159.95", "pagina": 17, "etiquetas": []}
+      ]
+    },
+    {
+      "nombre": "Hamburguesas y Sándwiches",
+      "nota": "Título de categoría no impreso; agrupación por contenido (páginas 18-19).",
+      "productos": [
+        {"nombre": "Bacon Prime Burger (1/4 Libra)", "descripcion": "Carne de res, lechuga, tomate, cebolla asada, queso mozzarella, tocino y mayonesa. Acompañada de papas fritas.", "precio": "Q84.95", "pagina": 18, "etiquetas": ["Sello: Carne 100% Puyazo"]},
+        {"nombre": "Bacon Prime Burger (1/2 Libra)", "descripcion": "Carne de res, lechuga, tomate, cebolla asada, queso mozzarella, tocino y mayonesa. Acompañada de papas fritas.", "precio": "Q99.95", "pagina": 18, "etiquetas": ["Sello: Carne 100% Puyazo"]},
+        {"nombre": "Philadelphia", "descripcion": "Fajitas de lomito salteadas con cebolla y queso mozzarella. Acompañado de papas fritas.", "precio": "Q99.95", "pagina": 18, "etiquetas": []},
+        {"nombre": "El Auténtico Chivito uruguayo", "descripcion": "Un clásico› Lomito importado, tomate, lechuga, jamón, tocino, queso mozzarella, huevo duro o frito, mayonesa. Acompañado de papas fritas.", "precio": "Q109.95", "pagina": 19, "etiquetas": ["Sello: El Original 100% Auténtico", "Bandera de Uruguay"]}
+      ]
+    },
+    {
+      "nombre": "Pastas",
+      "nota": "Pastas disponibles: Penne Rigate, Spaguetti (con Promoción 2x1). Salsas listadas bajo el encabezado 'Salsas'.",
+      "productos": [
+        {"nombre": "Pastas: Alfredo con crema y camarones", "descripcion": "Alfredo con crema y camarones", "precio": "Q159.00", "pagina": 21, "etiquetas": []},
+        {"nombre": "Salsas: Pomodoro", "descripcion": "Penne Rigate / Spaguetti", "precio": "Q129.00", "pagina": 21, "etiquetas": ["Promoción 2x1"]},
+        {"nombre": "Salsas: Alfredo", "descripcion": "Penne Rigate / Spaguetti", "precio": "Q129.00", "pagina": 21, "etiquetas": ["Promoción 2x1"]},
+        {"nombre": "Salsas: Alfredo con pollo", "descripcion": "Penne Rigate / Spaguetti", "precio": "Q135.00", "pagina": 21, "etiquetas": ["Promoción 2x1"]}
+      ]
+    },
+    {
+      "nombre": "Guarniciones extras",
+      "nota": "CADA UNA Q23.00. Lista: Vegetales salteados. / Papa rellena. / Ensalada de lechuga, aguacate, tomate y cebolla. / Espinaca gratinada. / Frijol volteado. / Guacamol. / Papas fritas. / Arroz.",
+      "productos": [
+        {"nombre": "Vegetales salteados", "descripcion": "", "precio": "Q23.00", "pagina": 22, "etiquetas": ["Cada una"]},
+        {"nombre": "Papa rellena", "descripcion": "", "precio": "Q23.00", "pagina": 22, "etiquetas": ["Cada una"]},
+        {"nombre": "Ensalada de lechuga, aguacate, tomate y cebolla", "descripcion": "", "precio": "Q23.00", "pagina": 22, "etiquetas": ["Cada una"]},
+        {"nombre": "Espinaca gratinada", "descripcion": "", "precio": "Q23.00", "pagina": 22, "etiquetas": ["Cada una"]},
+        {"nombre": "Frijol volteado", "descripcion": "", "precio": "Q23.00", "pagina": 22, "etiquetas": ["Cada una"]},
+        {"nombre": "Guacamol", "descripcion": "", "precio": "Q23.00", "pagina": 22, "etiquetas": ["Cada una"]},
+        {"nombre": "Papas fritas", "descripcion": "", "precio": "Q23.00", "pagina": 22, "etiquetas": ["Cada una"]},
+        {"nombre": "Arroz", "descripcion": "", "precio": "Q23.00", "pagina": 22, "etiquetas": ["Cada una"]}
+      ]
+    },
+    {
+      "nombre": "Promociones con Tarjetas",
+      "nota": "Logos MiMundo BAC y Club Bi. Texto al pie: '1 promoción válida por tarjeta. *Aplican restricciones.'",
+      "productos": [
+        {"nombre": "Platos individuales: lomo y chorizo uruguayo", "descripcion": "5 onzas de lomo, chorizo uruguayo de 4 onzas acompañado de papa rellena y espinaca gratinada.", "precio": "Q89.95", "pagina": 23, "etiquetas": ["Platos individuales"]},
+        {"nombre": "Platos individuales: filete de pollo", "descripcion": "8 onzas de filete de pollo a la parrilla acompañado de papa rellena y espinaca gratinada.", "precio": "Q84.95", "pagina": 23, "etiquetas": ["Platos individuales"]},
+        {"nombre": "Pescado al ajillo", "descripcion": "2x1", "precio": "Q139.95", "pagina": 23, "etiquetas": ["2x1"]},
+        {"nombre": "Choripán Clásico", "descripcion": "2x1", "precio": "Q99.95", "pagina": 23, "etiquetas": ["2x1"]}
+      ]
+    }
+  ],
+  "notas_generales": [
+    "Las páginas 13-24 no traen encabezados de categoría impresos salvo 'Bowl para Compartir', 'Pastas', 'Salsas', 'Guarniciones extras' y 'Promociones con Tarjetas'; los demás nombres de categoría (Parrilladas, Pescados y Mariscos, Hamburguesas y Sándwiches) son agrupación por contenido.",
+    "No hay categoría continuada desde la página 12 evidente en estas páginas; la página 13 inicia con Parrillada del Sur sin encabezado visible (el encabezado 'Parrilladas' podría estar en la p.12, no verificado).",
+    "Precios transcritos con superíndice como decimales (p. ej. Q409 con 00 en superíndice = Q409.00).",
+    "Promoción 'Agrega Vino +Q125.00' (vino Traversa Tannat-Merlot) aparece en Parrillada Deluxe (p.14) y Bowl para Compartir (p.15).",
+    "Página 24: contraportada sin productos. Contenido: La Estancia Steak House desde 1974; www.restauranteestancia.com; /restauranteestancia (Instagram, TikTok, Facebook); servicioalcliente@restauranteestancia.com; Tropigas; 'Reserva tu evento o Servicio de catering 2410-2000'; Delivery La Estancia 2410-2000; '2026'.",
+    "Página 22 (Guarniciones extras) y 23 (Promociones con Tarjetas) no son platos fuertes; página 23 son promociones con tarjetas BAC/Club Bi.",
+    "Logos Gambore Seafood Company en páginas 14 y 20."
+  ]
+}

@@ -1,0 +1,443 @@
+{
+ "paginas": "1-12",
+ "categorias": [
+  {
+   "nombre": "Bebidas naturales",
+   "nota": "1/2 Litro Q39.95 c/u",
+   "productos": [
+    {
+     "nombre": "Citrus bliss",
+     "descripcion": "Naranja con pepita",
+     "precio": "Q39.95 c/u (1/2 Litro)",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Berry bliss",
+     "descripcion": "Limonada con frutos rojos",
+     "precio": "Q39.95 c/u (1/2 Litro)",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Tropical bliss",
+     "descripcion": "Piña y maracuyá",
+     "precio": "Q39.95 c/u (1/2 Litro)",
+     "pagina": 2,
+     "etiquetas": []
+    }
+   ]
+  },
+  {
+   "nombre": "Bebidas frías",
+   "nota": "Columnas: Mediano, Grande, Pichel. Agua Pura solo tiene precio en Mediano; Cimarrona sin precio en Pichel.",
+   "productos": [
+    {
+     "nombre": "Naranjada",
+     "descripcion": "",
+     "precio": "Mediano Q25.00 / Grande Q35.00 / Pichel Q95.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Limonada",
+     "descripcion": "",
+     "precio": "Mediano Q25.00 / Grande Q35.00 / Pichel Q95.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Rosa Jamaica",
+     "descripcion": "",
+     "precio": "Mediano Q25.00 / Grande Q35.00 / Pichel Q95.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Té Frío",
+     "descripcion": "",
+     "precio": "Mediano Q25.00 / Grande Q35.00 / Pichel Q95.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Fruit Punch",
+     "descripcion": "",
+     "precio": "Mediano Q25.00 / Grande Q35.00 / Pichel Q95.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Jugo De Naranja",
+     "descripcion": "",
+     "precio": "Mediano Q27.00 / Grande Q37.95 / Pichel Q95.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Pepsi y Sabores",
+     "descripcion": "",
+     "precio": "Mediano Q25.00 / Grande Q35.00 / Pichel Q95.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Jugo De Tomate",
+     "descripcion": "",
+     "precio": "Mediano Q27.00 / Grande Q37.95 / Pichel Q100.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Cimarrona",
+     "descripcion": "",
+     "precio": "Mediano Q25.00 / Grande Q35.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Agua Pura",
+     "descripcion": "",
+     "precio": "Mediano Q17.00",
+     "pagina": 2,
+     "etiquetas": []
+    }
+   ]
+  },
+  {
+   "nombre": "Cócteles",
+   "nota": "Cada cóctel muestra precio individual y '2x' en la misma línea.",
+   "productos": [
+    {
+     "nombre": "Margarita Sandía",
+     "descripcion": "Tequila, jugo de sandia, triple sec y escarchado de tajin.",
+     "precio": "Q49.00 (2xQ79.00)",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Fresa Spritz",
+     "descripcion": "Vino blanco, vodka, soda de limón y fresas.",
+     "precio": "Q49.00 (2xQ79.00)",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Toronja Spritz",
+     "descripcion": "Vino rosado, jugo de toronja y soda.",
+     "precio": "Q49.00 (2xQ79.00)",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Tinto Mora",
+     "descripcion": "Vino tinto, vodka y moras.",
+     "precio": "Q49.00 (2xQ79.00)",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Gin Del Bosque",
+     "descripcion": "Gin, agua tónica, pepino y romero.",
+     "precio": "Q49.00 (2xQ79.00)",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Gin Carmesí",
+     "descripcion": "Gin, agua tónica, arándanos, jugo de limón, fresa.",
+     "precio": "Q49.00 (2xQ79.00)",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Carajillo",
+     "descripcion": "Licor 43 y café espresso.",
+     "precio": "Q49.00 (2xQ79.00)",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Paloma",
+     "descripcion": "Tequila blanco y jugo de toronja.",
+     "precio": "Q49.00 (2xQ79.00)",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Zacapa Mojito",
+     "descripcion": "Ron Zacapa, agua mineral, azúcar, hierbabuena.",
+     "precio": "Q59.00 (2xQ99.00)",
+     "pagina": 3,
+     "etiquetas": []
+    }
+   ]
+  },
+  {
+   "nombre": "Vinos",
+   "nota": "Columnas: Copa, Botella.",
+   "productos": [
+    {
+     "nombre": "Robert Mondavi Cabernet Sauvignon",
+     "descripcion": "",
+     "precio": "Copa Q69.00 / Botella Q299.00",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Robert Mondavi Red Blend",
+     "descripcion": "",
+     "precio": "Copa Q69.00 / Botella Q299.00",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Catena Malbec",
+     "descripcion": "",
+     "precio": "Copa Q59.00 / Botella Q275.00",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Robert Mondavi Chardonnay",
+     "descripcion": "",
+     "precio": "Copa Q55.00 / Botella Q275.00",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Leyda Sauvignon Blanc",
+     "descripcion": "",
+     "precio": "Copa Q55.00 / Botella Q199.00",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Vino De La Casa Uruguayo Tannat - Merlot",
+     "descripcion": "",
+     "precio": "Copa Q49.00 / Botella Q159.00",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Sangría",
+     "descripcion": "",
+     "precio": "Copa Q45.00 / Botella Q99.00",
+     "pagina": 3,
+     "etiquetas": []
+    }
+   ]
+  },
+  {
+   "nombre": "[Título no visible en las imágenes] Entradas (agrupación inferida, págs. 4-5)",
+   "nota": "No se ve rótulo de categoría; solo agrupación visual.",
+   "productos": [
+    {
+     "nombre": "Tabla Gourmet",
+     "descripcion": "Tapenade, tortilla de papa, ensalada de chile pimiento asado, berenjenas y champiñones confitados, pickles de cebolla morada, queso gouda ahumado, chorizo extremeño, queso de cabra, jamón serrano.",
+     "precio": "Q149.00",
+     "pagina": 4,
+     "etiquetas": [
+      "PROMOCIÓN: Tabla + Vino Q225.00"
+     ]
+    },
+    {
+     "nombre": "Entrada Chapina",
+     "descripcion": "PARA DOS› Frijol, guacamol, queso fresco, chile pimiento asado y nachos.",
+     "precio": "Q79.00",
+     "pagina": 4,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Queso Fundido",
+     "descripcion": "A elección con chorizo o champiñones",
+     "precio": "Q89.95",
+     "pagina": 4,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Tortillas con queso tecpaneco",
+     "descripcion": "Tortillas recién salidas del comal, doradas a la perfección en parrilla, rellenas con un auténtico y cremoso queso tecpaneco. Agrega lomito o puyazo + Q60.00",
+     "precio": "Q80.00",
+     "pagina": 4,
+     "etiquetas": [
+      "Agrega lomito o puyazo: + Q60.00"
+     ]
+    },
+    {
+     "nombre": "Picada de chorizo artesanal uruguayo",
+     "descripcion": "PARA DOS› Chorizo artesanal, pan de la casa, guacamol, frijol volteado, queso fresco y ensalada de chile pimiento asado.",
+     "precio": "Q119.95",
+     "pagina": 5,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Camarones al Ajillo",
+     "descripcion": "PARA DOS› 8 onzas de frescos camarones en salsa de ajillo.",
+     "precio": "Q129.95",
+     "pagina": 5,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Camarones empanizados con salsa tártara",
+     "descripcion": "Camarones empanizados con salsa tártara acompañados de aguacate y tomate.",
+     "precio": "Q129.95",
+     "pagina": 5,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Sopa Vaquera",
+     "descripcion": "Crema de pollo acompañada de tortilla frita, queso cheddar, aguacate, cilantro y trocitos de pollo a la parrilla.",
+     "precio": "Q89.95",
+     "pagina": 5,
+     "etiquetas": [
+      "PROMOCIÓN 2x1"
+     ]
+    },
+    {
+     "nombre": "Carpaccio",
+     "descripcion": "Finas rodajas de lomito, marinadas en aceite de oliva, limón, pimienta y sal, alcaparras, queso parmesano, puerro y tostadas.",
+     "precio": "Q109.95",
+     "pagina": 5,
+     "etiquetas": []
+    }
+   ]
+  },
+  {
+   "nombre": "[Título no visible en las imágenes] Ensaladas (agrupación inferida, págs. 6-7)",
+   "nota": "No se ve rótulo de categoría.",
+   "productos": [
+    {
+     "nombre": "Ensalada de Aguacate",
+     "descripcion": "Aguacate, lechuga, tomate, zanahoria rallada, grisinis, aros de cebolla y chile pimiento asado.",
+     "precio": "Q69.95",
+     "pagina": 6,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Oriental con pollo",
+     "descripcion": "Fresca lechuga, pollo, almendras y ajonjolí tostado con aderezo de sésamo.",
+     "precio": "Q99.95",
+     "pagina": 6,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Oriental con camarón",
+     "descripcion": "Fresca lechuga, camarones, almendras y ajonjolí tostado con aderezo de sésamo.",
+     "precio": "Q109.95",
+     "pagina": 6,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Antigüeña",
+     "descripcion": "Fresca variedad de lechugas con aceite de oliva, champiñones, chile pimiento asado, aguacate, queso fresco, cebolla morada. Con pollo Q99.95 / Con camarones Q119.95 / Con lomito Q129.95",
+     "precio": "Con pollo Q99.95 / Con camarones Q119.95 / Con lomito Q129.95",
+     "pagina": 7,
+     "etiquetas": []
+    }
+   ]
+  },
+  {
+   "nombre": "[Título no visible en las imágenes] Cortes de carne (agrupación inferida, págs. 8-12)",
+   "nota": "Pág. 8-9: 'Elige 2 de tus guarniciones favoritas para acompañar: Vegetales salteados, papa rellena, ensalada verde con aguacate, espinaca gratinada, frijol, guacamol o papas fritas.' '*Pídelo con guarniciones al estilo chapin.' aparece en págs. 8, 9 y 10 (junto a Lomito premium, Puyazo premium y Entraña). Pág. 11: '*Sujeto a disponibilidad'.",
+   "productos": [
+    {
+     "nombre": "Lomito importado La Estancia",
+     "descripcion": "Recomendación del chef: Corte abierto ideal para término 3/4 o bien asado. Corte grueso ideal para término medio.",
+     "precio": "8 onzas Q169.00 / 12 onzas Q209.95",
+     "pagina": 8,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Lomito importado premium en trozo",
+     "descripcion": "Recomendación del chef: Ideal para disfrutar en término medio o rojo. *Pídelo con guarniciones al estilo chapin.",
+     "precio": "8 onzas Q189.95 / 12 onzas Q229.95 / 16 onzas Q309.95",
+     "pagina": 8,
+     "etiquetas": [
+      "Corte especial Premium"
+     ]
+    },
+    {
+     "nombre": "Puyazo importado La Estancia",
+     "descripcion": "Recomendación del chef: Corte abierto ideal para término 3/4 o bien asado. Corte grueso ideal para término medio.",
+     "precio": "8 onzas Q169.95 / 12 onzas Q209.95",
+     "pagina": 9,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Puyazo importado premium en trozo",
+     "descripcion": "Recomendación del chef: Ideal para disfrutar en término medio o rojo. *Pídelo con guarniciones al estilo chapin.",
+     "precio": "8 onzas Q189.95 / 12 onzas Q229.95 / 16 onzas Q309.95",
+     "pagina": 9,
+     "etiquetas": [
+      "Corte especial Premium"
+     ]
+    },
+    {
+     "nombre": "Lomito o puyazo importado al estilo chapín",
+     "descripcion": "Lomito, frijoles, guacamol, chorizo uruguayo, nachos, plátanos fritos y queso fresco.",
+     "precio": "8 onzas Q189.95 / 12 onzas Q229.95",
+     "pagina": 10,
+     "etiquetas": [
+      "Corte especial (sello Steak House 1974)"
+     ]
+    },
+    {
+     "nombre": "Entraña importada",
+     "descripcion": "*Pídelo con guarniciones al estilo chapin.",
+     "precio": "8 onzas Q279.95 / 12 onzas Q325.95",
+     "pagina": 10,
+     "etiquetas": [
+      "Corte especial Premium"
+     ]
+    },
+    {
+     "nombre": "Asado de Tira Importado",
+     "descripcion": "16 onzas",
+     "precio": "Q259.95",
+     "pagina": 11,
+     "etiquetas": [
+      "Corte especial Premium"
+     ]
+    },
+    {
+     "nombre": "MAR & TIERRA",
+     "descripcion": "8 onzas de lomito a la parrilla, 3 camarones jumbo con salsa pesto, cebolla asada, 2 guarniciones a elección.",
+     "precio": "Q269.95",
+     "pagina": 11,
+     "etiquetas": [
+      "Corte especial Premium"
+     ]
+    },
+    {
+     "nombre": "Bife importado",
+     "descripcion": "12 onzas",
+     "precio": "Q224.95",
+     "pagina": 12,
+     "etiquetas": [
+      "Corte especial Premium",
+      "PROMOCIÓN: *Copa de Vino de La Casa +Q30.00 (sujeto a disponibilidad)"
+     ]
+    },
+    {
+     "nombre": "Delmónico importado",
+     "descripcion": "12 onzas. Incluye 1 guarnición.",
+     "precio": "12 onzas Q224.95",
+     "pagina": 12,
+     "etiquetas": [
+      "Corte especial Premium"
+     ]
+    }
+   ]
+  }
+ ],
+ "notas_generales": [
+  "Pág. 1: portada (título 'Nuestro Menú', logo La Estancia Steak House desde 1974, foto Delmónico). Sin productos.",
+  "Págs. 2-3 llevan bebidas, cócteles y vinos al inicio del PDF; categorías de comida (entradas, ensaladas, carnes) no muestran título de categoría visible en las imágenes: nombres entre corchetes son agrupación del agente.",
+  "Los precios con superíndice se transcribieron con decimales (p. ej. Q 149⁰⁰ -> Q149.00; 39⁹⁵ -> Q39.95).",
+  "Pág. 8 y 10: etiquetas visuales 'Premium' / 'Corte especial' registradas en etiquetas. Sellos U.S. Meat Export Federation / U.S. Beef (y Gambore Seafood Company en pág. 11) aparecen como logotipos.",
+  "Pág. 12 es la última leída; el último producto (Delmónico importado, pág. 12) no muestra continuación de categoría; verificar en pág. 13 si la sección de carnes continúa.",
+  "Pág. 12: el precio Q224.95 del banner rojo 'PROMOCIÓN' está sobre el bloque de Bife importado; Delmónico importado 12 onzas muestra su propio Q224.95. Posible ambigüedad: el banner puede ser el precio de Bife importado con promoción de copa de vino +Q30.00.",
+  "Pág. 5: 'Sopa Vaquera' tiene sello 'Promoción 2x1'. Pág. 4: Tabla Gourmet 'Promoción Tabla + Vino Q225.00'."
+ ]
+}

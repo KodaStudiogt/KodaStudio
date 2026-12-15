@@ -1,0 +1,593 @@
+{
+ "pagina_origen": null,
+ "categorias": [
+  {
+   "nombre": "Bebidas calientes",
+   "nota": "Aromas y sabores que hacen de cada mañana un ritual. | Todos los desayunos incluyen: Jugo de naranja, café o té. | (La lista de la página incluye también bebidas frías y aguas.)",
+   "productos": [
+    {
+     "nombre": "Café americano",
+     "descripcion": "",
+     "precio": "Q18.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Café con leche",
+     "descripcion": "",
+     "precio": "Q20.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Café cortado",
+     "descripcion": "",
+     "precio": "Q18.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Cappuccino",
+     "descripcion": "",
+     "precio": "Q25.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Expreso",
+     "descripcion": "",
+     "precio": "Q18.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Expreso doble",
+     "descripcion": "",
+     "precio": "Q27.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Té variado",
+     "descripcion": "",
+     "precio": "Q20.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Té con leche",
+     "descripcion": "",
+     "precio": "Q22.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Té de infusión",
+     "descripcion": "",
+     "precio": "Q39.00",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Jugo de naranja",
+     "descripcion": "",
+     "precio": "Med. Q25.00 / Gde. Q35.95",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Té frío",
+     "descripcion": "",
+     "precio": "Med. Q23.00 / Gde. Q32.95",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Fruit punch",
+     "descripcion": "",
+     "precio": "Med. Q23.00 / Gde. Q32.95",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Naranjada",
+     "descripcion": "",
+     "precio": "Med. Q23.00 / Gde. Q32.95",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Limonada",
+     "descripcion": "",
+     "precio": "Med. Q23.00 / Gde. Q32.95",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Rosa de jamaica",
+     "descripcion": "",
+     "precio": "Med. Q23.00 / Gde. Q32.95",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Horchata",
+     "descripcion": "",
+     "precio": "Med. Q23.00 / Gde. Q32.95",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Pepsi y sabores",
+     "descripcion": "",
+     "precio": "Med. Q23.00 / Gde. Q32.95",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Cimarrona",
+     "descripcion": "",
+     "precio": "Med. Q23.00 / Gde. Q32.95",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Jugo de tomate",
+     "descripcion": "",
+     "precio": "Med. Q25.00 / Gde. Q35.95",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Agua pura",
+     "descripcion": "",
+     "precio": "Q14.95",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Agua mineral San Pellegrino",
+     "descripcion": "",
+     "precio": "Q34.95",
+     "pagina": 2,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Agranda tu jugo 12 oz.",
+     "descripcion": "",
+     "precio": "Q6.00",
+     "pagina": 2,
+     "etiquetas": []
+    }
+   ]
+  },
+  {
+   "nombre": "Bebidas naturales",
+   "nota": "Refrescantes combinaciones naturales que despiertan los sentidos y celebran la frescura del amanecer.",
+   "productos": [
+    {
+     "nombre": "Licuados",
+     "descripcion": "Sabores: Sandía, Fresa, Hierbabuena / Banano, Crema de coco, Almendras / Apio, Cilantro, Piña, Naranja / Piña, Naranja, Miel / Manzana verde, Avena, Miel, Naranja, Limón / Banano, Arándanos, Limón, Naranja",
+     "precio": "Q29.00 | 2 x Q50",
+     "pagina": 3,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Mimosas",
+     "descripcion": "",
+     "precio": "2 x Q45",
+     "pagina": 3,
+     "etiquetas": []
+    }
+   ]
+  },
+  {
+   "nombre": "Desayunos con steak",
+   "nota": "El arte del steak y el fuego llevados al primer momento del día.",
+   "productos": [
+    {
+     "nombre": "El Parrillero",
+     "descripcion": "4 oz de lomito importado, 2 huevos al gusto, papas baby salteadas con parmesano y chimichurri, plátanos fritos, queso fresco, frijoles, chirmol y pan.",
+     "precio": "Q109.95",
+     "pagina": 4,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Country La Estancia",
+     "descripcion": "2 huevos al gusto sobre una torta de carne de 5 oz acompañada de salsa chimichurri, plátanos fritos, queso fresco, frijoles, pan y salsa pomodoro.",
+     "precio": "Q79.95",
+     "pagina": 4,
+     "etiquetas": []
+    },
+    {
+     "nombre": "El Gaucho",
+     "descripcion": "5 oz de lomito importado, 2 huevos al gusto, frijoles, guacamol, cebollines asados, queso fresco, chirmol y pan.",
+     "precio": "Q89.95",
+     "pagina": 4,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Chimichurri Steak",
+     "descripcion": "2 huevos al gusto sobre una cama de 4 oz de lomito importado salteado con cebolla, cebollín, champiñones, tomate y chimichurri. Acompañado de aguacate y pan tostado con ajo o mantequilla.",
+     "precio": "Q99.95",
+     "pagina": 4,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Chapín con lomito importado",
+     "descripcion": "4 oz de lomito importado, chorizo uruguayo o longaniza, 2 huevos al gusto, plátanos fritos, guacamol con nachos, queso fresco, frijoles, pan y salsa pomodoro.",
+     "precio": "Q109.95",
+     "pagina": 5,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Chapín con puyazo importado",
+     "descripcion": "5 oz de puyazo importado, chorizo uruguayo o longaniza, 2 huevos al gusto, plátanos fritos, guacamol con nachos, queso fresco, frijoles, pan y salsa pomodoro.",
+     "precio": "Q119.95",
+     "pagina": 5,
+     "etiquetas": []
+    },
+    {
+     "nombre": "El Tecpaneco",
+     "descripcion": "4 oz de lomito importado, 2 huevos al gusto, 2 tortillas con queso tecpaneco. Acompañado de aguacate flameado y pico de gallo, frijoles, queso fresco y chirmol.",
+     "precio": "Q109.95",
+     "pagina": 5,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Del Asador",
+     "descripcion": "2 huevos al gusto sobre una cama de papa rallada a la plancha con queso mozzarella y chorizo extremeño. Acompañado de plátanos fritos, queso fresco, frijoles, salsa pomodoro y pan.",
+     "precio": "Q89.95",
+     "pagina": 5,
+     "etiquetas": []
+    }
+   ]
+  },
+  {
+   "nombre": "Clásicos La Estancia",
+   "nota": "Los favoritos de siempre, preparados con nuestro sello inconfundible.",
+   "productos": [
+    {
+     "nombre": "El Catrín",
+     "descripcion": "2 huevos al gusto, acompañados de plátanos fritos, salsa pomodoro, queso fresco, frijoles y pan.",
+     "precio": "Q59.95",
+     "pagina": 6,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Huevos divorciados",
+     "descripcion": "2 huevos al gusto bañados en salsa verde y salsa pomodoro, acompañados de plátanos fritos, queso fresco, frijoles y pan.",
+     "precio": "Q69.95",
+     "pagina": 6,
+     "etiquetas": []
+    },
+    {
+     "nombre": "El Charro",
+     "descripcion": "2 huevos al gusto sobre una base de frijoles sofritos con tocino, cebolla y chile pimiento, chips de tortilla, 5 oz de fajitas de lomito importado, tomate y cilantro.",
+     "precio": "Q84.95",
+     "pagina": 6,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Chilaquiles de pollo",
+     "descripcion": "Base de nachos con salsa a elección (roja, verde o ambas), acompañados de filete de pollo, queso fresco, cebolla morada en julianas, aguacate, cilantro y crema.",
+     "precio": "Q85.00",
+     "pagina": 7,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Chilaquiles de carne",
+     "descripcion": "Base de nachos con salsa a elección (roja, verde o ambas), acompañados de 4 oz de lomito importado, queso fresco, cebolla morada en julianas, aguacate, cilantro y crema.",
+     "precio": "Q95.00",
+     "pagina": 7,
+     "etiquetas": []
+    },
+    {
+     "nombre": "El de Acá",
+     "descripcion": "2 huevos al gusto con salsa pomodoro, acompañados de chorizo uruguayo o longaniza, plátanos fritos, queso fresco, frijoles y pan.",
+     "precio": "Q69.95",
+     "pagina": 7,
+     "etiquetas": []
+    }
+   ]
+  },
+  {
+   "nombre": "Omelettes",
+   "nota": "Exquisitas combinaciones con ingredientes de primera calidad preparadas al momento.",
+   "productos": [
+    {
+     "nombre": "Omelette Caprese",
+     "descripcion": "Relleno de tomate, albahaca fresca y queso mozzarella, con sofrito de tomate, cebolla y cilantro. Acompañado de frijoles, plátanos fritos, queso, crema y pan.",
+     "precio": "Q79.95",
+     "pagina": 8,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Omelette BBQ",
+     "descripcion": "Relleno de chorizo uruguayo, salsa de queso mozzarella y salsa BBQ. Acompañado de frijoles, plátanos fritos, queso, crema y pan.",
+     "precio": "Q79.95",
+     "pagina": 8,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Omelette Espinaca",
+     "descripcion": "Relleno de espinaca y queso fresco, con sofrito de tomate, cebolla y cilantro. Acompañado de frijoles, plátanos fritos, queso, crema y pan.",
+     "precio": "Q75.00",
+     "pagina": 8,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Omelette Napolitano",
+     "descripcion": "Relleno de jamón clásico La Estancia, queso mozzarella, salsa pomodoro y sofrito de tomate, cebolla y cilantro. Acompañado de frijoles, plátanos fritos, queso, crema y pan.",
+     "precio": "Q75.00",
+     "pagina": 9,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Omelette Pan Pita",
+     "descripcion": "Omelette con pan pita relleno de salsa especial de tocino, sofrito de vegetales y queso mozzarella. Acompañado de frijoles, plátanos fritos, queso y crema.",
+     "precio": "Q84.95",
+     "pagina": 9,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Omelette Tecpaneco",
+     "descripcion": "Relleno de crema y queso tecpaneco con tocino y sofrito de vegetales. Acompañado de frijoles, plátanos fritos, queso, crema y pan.",
+     "precio": "Q75.00",
+     "pagina": 9,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Omelette al gusto",
+     "descripcion": "4 ingredientes a elección: Jamón, Queso, Champiñón, Tocino, Cebolla, Tomate",
+     "precio": "Q75.00",
+     "pagina": 9,
+     "etiquetas": []
+    }
+   ]
+  },
+  {
+   "nombre": "Especialidades gourmet",
+   "nota": "Creaciones únicas pensadas para convertir el desayuno en una experiencia extraordinaria.",
+   "productos": [
+    {
+     "nombre": "Cazuela de La Estancia",
+     "descripcion": "2 huevos estrellados con jamón serrano y queso mozzarella, bañados en salsa de tomate rostizado. Acompañado de pan pita frito.",
+     "precio": "Q89.00",
+     "pagina": 10,
+     "etiquetas": []
+    },
+    {
+     "nombre": "El Escondido",
+     "descripcion": "Cazuela de 2 huevos al gusto, rellena de salsa bechamel y mezcla de cebolla, cebollín, champiñones, tomate y chorizo uruguayo. Gratinado con queso mozzarella.",
+     "precio": "Q85.00",
+     "pagina": 10,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Queso panela asado",
+     "descripcion": "2 huevos revueltos, aguacate, tomates cherry con aceite de oliva y lascas de queso panela asado sobre pan criollo tostado. Acompañado de ensalada verde y fruta.",
+     "precio": "Q79.95",
+     "pagina": 10,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Huevos poché serrano",
+     "descripcion": "2 huevos poché, jamón serrano, arúgula, queso crema y aguacate flameado sobre pan criollo tostado. Acompañado de fruta y avena.",
+     "precio": "Q95.00",
+     "pagina": 11,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Salmón ahumado",
+     "descripcion": "Lascas de salmón ahumado, aguacate flameado, sofrito de tomate, cebolla y cilantro sobre pan tostado con queso crema. Acompañado de 2 huevos al gusto, salsa de parmesano y ensalada de arúgula con aceite de oliva y limón.",
+     "precio": "Q109.00",
+     "pagina": 11,
+     "etiquetas": []
+    }
+   ]
+  },
+  {
+   "nombre": "Creaciones dulces",
+   "nota": "Sabores dulces que acompañan el amanecer con un toque de placer y calidez.",
+   "productos": [
+    {
+     "nombre": "Waffles con banano rostizado",
+     "descripcion": "2 waffles con ganache de banano rostizado, frutos rojos, salsa de chocolate y cobertura de chocolate rallado.",
+     "precio": "Q69.00",
+     "pagina": 12,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Golden Brioche con avellana",
+     "descripcion": "Crujiente brioche relleno de avellana, acompañado de salsa de frutos rojos, crema batida y fresas.",
+     "precio": "Q69.00",
+     "pagina": 12,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Tostadas a la francesa",
+     "descripcion": "Tostadas de brioche artesanal, sumergidas en chocolate artesanal de Antigua Guatemala y finalizado con una corteza caramelizada y crujiente. Acompañadas de frutos rojos, salsa de chocolate y crema batida.",
+     "precio": "Q65.00",
+     "pagina": 13,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Parfait de melocotón",
+     "descripcion": "Mezcla de yogur y chía, galleta de manzana verde, galletas de arroz, melocotón en almíbar, salsa de frutos rojos y miel de abeja.",
+     "precio": "Q65.00",
+     "pagina": 13,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Parfait de fresa",
+     "descripcion": "Mezcla de yogur y chía, galleta de manzana verde, galletas de arroz, fresas, salsa de frutos rojos y miel de abeja.",
+     "precio": "Q65.00",
+     "pagina": 13,
+     "etiquetas": []
+    }
+   ]
+  },
+  {
+   "nombre": "2X1",
+   "nota": "Dos experiencias que se encuentran para disfrutar la mañana al máximo. | TARJETAS Banco Promerica, Club Bi (logos en la página)",
+   "productos": [
+    {
+     "nombre": "Panqueques",
+     "descripcion": "3 suaves panqueques acompañados con delicioso jarabe de maple, mantequilla y mermelada. *Agrega chocolate Hershey +Q10",
+     "precio": "Q79.95",
+     "pagina": 14,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Huevos en dos salsas",
+     "descripcion": "2 huevos al gusto sobre pan de la casa con queso gratinado, bañados con salsa pomodoro y salsa de espinaca. Acompañados de frijoles, queso fresco y plátano frito.",
+     "precio": "Q109.95",
+     "pagina": 14,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Huevos al estilo Jalisco",
+     "descripcion": "2 huevos estrellados sobre tortilla de maíz frita, frijoles volteados, salsa pomodoro, jamón, alverjas y queso cheddar gratinado.",
+     "precio": "Q109.95",
+     "pagina": 14,
+     "etiquetas": []
+    },
+    {
+     "nombre": "El Trío",
+     "descripcion": "Huevo revuelto con tomate y cebollín sobre 3 crujientes tacos de tortilla de harina con jamón y una variedad de rellenos. (Espinaca con crema, bechamel con tocino y queso).",
+     "precio": "Q109.95",
+     "pagina": 14,
+     "etiquetas": []
+    },
+    {
+     "nombre": "El Motuleño",
+     "descripcion": "2 huevos estrellados, queso fresco, trocitos de aguacate, plátanos fritos, frijoles, salsa pomodoro y chile pimiento salteado.",
+     "precio": "Q109.95",
+     "pagina": 14,
+     "etiquetas": []
+    }
+   ]
+  },
+  {
+   "nombre": "Extras",
+   "nota": "",
+   "productos": [
+    {
+     "nombre": "Tocino (3 tiras)",
+     "descripcion": "",
+     "precio": "Q18.00",
+     "pagina": 15,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Crema",
+     "descripcion": "",
+     "precio": "Q10.00",
+     "pagina": 15,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Leche adicional",
+     "descripcion": "",
+     "precio": "Q5.00",
+     "pagina": 15,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Queso fresco (5 cuadraditos)",
+     "descripcion": "",
+     "precio": "Q10.00",
+     "pagina": 15,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Plátanos (6 rodajas)",
+     "descripcion": "",
+     "precio": "Q18.00",
+     "pagina": 15,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Jamón (3 fetas)",
+     "descripcion": "",
+     "precio": "Q15.00",
+     "pagina": 15,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Chorizo o longaniza",
+     "descripcion": "",
+     "precio": "Q19.50",
+     "pagina": 15,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Nachos",
+     "descripcion": "",
+     "precio": "Q9.00",
+     "pagina": 15,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Frijoles extra",
+     "descripcion": "",
+     "precio": "Q18.50",
+     "pagina": 15,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Avena (1 taza)",
+     "descripcion": "",
+     "precio": "Q15.00",
+     "pagina": 15,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Pan (unidad) con ajo o mantequilla",
+     "descripcion": "",
+     "precio": "Q6.50",
+     "pagina": 15,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Porción de pan (3 rebanadas) con ajo o mantequilla",
+     "descripcion": "",
+     "precio": "Q19.95",
+     "pagina": 15,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Guacamol",
+     "descripcion": "",
+     "precio": "Q18.00",
+     "pagina": 15,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Vegetales salteados",
+     "descripcion": "",
+     "precio": "Q18.00",
+     "pagina": 15,
+     "etiquetas": []
+    },
+    {
+     "nombre": "Porción de churros (8 unidades)",
+     "descripcion": "",
+     "precio": "Q59.00",
+     "pagina": 15,
+     "etiquetas": []
+    }
+   ]
+  }
+ ],
+ "notas_generales": [
+  "Pág. 1: portada ('Inspiración para tu mañana / Desayunos', logo La Estancia Steak House desde 1974). Sin productos.",
+  "Pág. 16: contraportada sin productos: www.restauranteestancia.com, /restauranteestancia, servicioalcliente@restauranteestancia.com; 'Reserva tu evento o Servicio de catering 2410-2000'; Delivery La Estancia 2410-2000.",
+  "Pág. 2: 'Todos los desayunos incluyen: Jugo de naranja, café o té.'",
+  "Pág. 2: la lista bajo 'Bebidas calientes' mezcla bebidas calientes, frías (Med./Gde.) y aguas; se transcribió en una sola categoría tal como aparece.",
+  "Pág. 3: licuados sin precio individual: 'Licuados Q29.00  2 x Q50'; 6 combinaciones de ingredientes listadas como en el menú; 'Mimosas 2 x Q45'.",
+  "Pág. 14: sección 2X1 con 'TARJETAS' Banco Promerica y Club Bi (logos); el menú no aclara textualmente las condiciones del 2x1.",
+  "Las páginas 1-16 son del PDF desayunos.pdf; el campo pagina de cada producto indica la página del PDF. Precios con superíndice transcritos con decimales (p. ej. Q149.95 / Q18.00)."
+ ]
+}

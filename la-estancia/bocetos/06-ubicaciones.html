@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ubicaciones · La Estancia</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.nav__lista a{font-size:16px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.lista{padding:clamp(40px,5vw,80px) clamp(24px,5vw,72px) 96px var(--margen);max-width:760px;justify-self:end;width:100%}
+.lista .etiqueta{color:var(--apagado)}
+.lista h1{font-size:clamp(56px,7vw,104px);margin:20px 0 40px}
+
+/* Buscador: campo subrayado */
+.buscador{display:block;margin-bottom:12px}
+.buscador input{width:100%;background:none;border:0;border-bottom:1px solid var(--tinta);border-radius:0;padding:14px 0;font:400 22px/1.2 var(--texto);color:var(--tinta);outline:0}
+.buscador input::placeholder{color:var(--apagado)}
+.buscador input:focus{border-bottom-width:2px;padding-bottom:13px}
+.cuenta{color:var(--apagado);font-size:15px;margin:0 0 28px;min-height:1.5em}
+
+/* Acordeón numerado */
+.sede{border-top:1px solid var(--linea)}
+.sede:last-child{border-bottom:1px solid var(--linea)}
+.sede[hidden]{display:none}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px 1fr 20px;align-items:baseline;gap:8px;padding:20px 0}
+summary::-webkit-details-marker{display:none}
+.num{font:500 12px/1 var(--texto);letter-spacing:.18em;color:var(--apagado)}
+.nom{font-family:var(--titulo);font-size:clamp(26px,2.4vw,34px);line-height:1.1;transition:color .3s}
+summary:hover .nom{color:var(--vino)}
+details[open] .nom{color:var(--vino)}
+details[open] .num{color:var(--vino)}
+.mas{position:relative;width:12px;height:12px;justify-self:end;align-self:center}
+.mas::before,.mas::after{content:'';position:absolute;background:var(--tinta);left:0;top:5.5px;width:12px;height:1px;transition:transform .3s}
+.mas::after{transform:rotate(90deg)}
+details[open] .mas::after{transform:rotate(0)}
+summary:focus-visible{outline:2px solid var(--vino);outline-offset:2px}
+.ficha{padding:0 0 32px 56px;max-width:560px}
+@media (prefers-reduced-motion:no-preference){.ficha{animation:entra .5s ease both}}
+.dir{font-size:19px}
+.serv{margin:12px 0 0;color:var(--apagado);line-height:1.6;font-size:11px}
+.serv a{text-decoration:underline;text-underline-offset:3px}
+.horarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px 32px;margin-top:28px}
+.horario h4{color:var(--apagado);margin:0 0 10px;font-weight:500}
+.horario li{display:flex;justify-content:space-between;gap:16px;font-size:16px;padding-block:3px;border-top:1px solid var(--linea)}
+.horario li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.aviso{margin-top:20px;font-style:italic;color:var(--apagado);font-size:16px}
+.enlaces{display:flex;gap:32px;margin-top:28px}
+.enlace{position:relative;padding-bottom:4px;font:500 12px/1 var(--texto);letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--tinta);transition:color .3s,border-color .3s}
+.enlace:first-child{color:var(--vino);border-color:var(--vino)}
+.enlace:hover{color:var(--vino);border-color:var(--vino)}
+.vacio{display:none;padding:32px 0;color:var(--apagado);border-top:1px solid var(--linea)}
+
+/* Mapa esquemático pegajoso */
+.mapa{position:sticky;top:0;height:100vh;border-left:1px solid var(--linea);background:var(--verde-suave);padding:clamp(16px,2vw,32px);display:flex;align-items:center;justify-content:center}
+.esquema{height:100%;width:100%;max-height:100%}
+.esquema .marco{fill:none;stroke:var(--linea);stroke-width:1}
+.esquema .zona{fill:none;stroke:var(--apagado);stroke-width:1;stroke-dasharray:3 3}
+.esquema .guia{stroke:var(--apagado);stroke-width:.8;opacity:.6}
+.esquema .dot{fill:var(--tinta);transition:fill .3s}
+.esquema .lab{fill:var(--hueso);stroke:var(--apagado);stroke-width:1;transition:fill .3s,stroke .3s}
+.esquema text{font:500 9.5px var(--texto);fill:var(--tinta);text-anchor:middle;letter-spacing:.02em;pointer-events:none;transition:fill .3s}
+.esquema text.rot{font:500 10px var(--texto);letter-spacing:.16em;text-transform:uppercase;fill:var(--apagado);text-anchor:start}
+.esquema text.rot[text-anchor=end]{text-anchor:end}
+.esquema .escala{fill:none;stroke:var(--apagado);stroke-width:1}
+.esquema a{cursor:pointer}
+.esquema .pt.fuera{opacity:.18}
+body:has(#s01[open]) .esquema .pt[data-i="1"] .dot,body:has(#s02[open]) .esquema .pt[data-i="2"] .dot,body:has(#s03[open]) .esquema .pt[data-i="3"] .dot,body:has(#s04[open]) .esquema .pt[data-i="4"] .dot,body:has(#s05[open]) .esquema .pt[data-i="5"] .dot,body:has(#s06[open]) .esquema .pt[data-i="6"] .dot,body:has(#s07[open]) .esquema .pt[data-i="7"] .dot,body:has(#s08[open]) .esquema .pt[data-i="8"] .dot,body:has(#s09[open]) .esquema .pt[data-i="9"] .dot,body:has(#s10[open]) .esquema .pt[data-i="10"] .dot,body:has(#s11[open]) .esquema .pt[data-i="11"] .dot,body:has(#s12[open]) .esquema .pt[data-i="12"] .dot,body:has(#s13[open]) .esquema .pt[data-i="13"] .dot,body:has(#s14[open]) .esquema .pt[data-i="14"] .dot,body:has(#s15[open]) .esquema .pt[data-i="15"] .dot,body:has(#s16[open]) .esquema .pt[data-i="16"] .dot,body:has(#s17[open]) .esquema .pt[data-i="17"] .dot,body:has(#s18[open]) .esquema .pt[data-i="18"] .dot,body:has(#s19[open]) .esquema .pt[data-i="19"] .dot{fill:var(--vino)}
+body:has(#s01[open]) .esquema .pt[data-i="1"] .lab,body:has(#s02[open]) .esquema .pt[data-i="2"] .lab,body:has(#s03[open]) .esquema .pt[data-i="3"] .lab,body:has(#s04[open]) .esquema .pt[data-i="4"] .lab,body:has(#s05[open]) .esquema .pt[data-i="5"] .lab,body:has(#s06[open]) .esquema .pt[data-i="6"] .lab,body:has(#s07[open]) .esquema .pt[data-i="7"] .lab,body:has(#s08[open]) .esquema .pt[data-i="8"] .lab,body:has(#s09[open]) .esquema .pt[data-i="9"] .lab,body:has(#s10[open]) .esquema .pt[data-i="10"] .lab,body:has(#s11[open]) .esquema .pt[data-i="11"] .lab,body:has(#s12[open]) .esquema .pt[data-i="12"] .lab,body:has(#s13[open]) .esquema .pt[data-i="13"] .lab,body:has(#s14[open]) .esquema .pt[data-i="14"] .lab,body:has(#s15[open]) .esquema .pt[data-i="15"] .lab,body:has(#s16[open]) .esquema .pt[data-i="16"] .lab,body:has(#s17[open]) .esquema .pt[data-i="17"] .lab,body:has(#s18[open]) .esquema .pt[data-i="18"] .lab,body:has(#s19[open]) .esquema .pt[data-i="19"] .lab{fill:var(--vino);stroke:var(--vino)}
+body:has(#s01[open]) .esquema .pt[data-i="1"] text,body:has(#s02[open]) .esquema .pt[data-i="2"] text,body:has(#s03[open]) .esquema .pt[data-i="3"] text,body:has(#s04[open]) .esquema .pt[data-i="4"] text,body:has(#s05[open]) .esquema .pt[data-i="5"] text,body:has(#s06[open]) .esquema .pt[data-i="6"] text,body:has(#s07[open]) .esquema .pt[data-i="7"] text,body:has(#s08[open]) .esquema .pt[data-i="8"] text,body:has(#s09[open]) .esquema .pt[data-i="9"] text,body:has(#s10[open]) .esquema .pt[data-i="10"] text,body:has(#s11[open]) .esquema .pt[data-i="11"] text,body:has(#s12[open]) .esquema .pt[data-i="12"] text,body:has(#s13[open]) .esquema .pt[data-i="13"] text,body:has(#s14[open]) .esquema .pt[data-i="14"] text,body:has(#s15[open]) .esquema .pt[data-i="15"] text,body:has(#s16[open]) .esquema .pt[data-i="16"] text,body:has(#s17[open]) .esquema .pt[data-i="17"] text,body:has(#s18[open]) .esquema .pt[data-i="18"] text,body:has(#s19[open]) .esquema .pt[data-i="19"] text{fill:var(--blanco)}
+body:has(#s01[open]) .esquema .pt[data-i="1"] .guia,body:has(#s02[open]) .esquema .pt[data-i="2"] .guia,body:has(#s03[open]) .esquema .pt[data-i="3"] .guia,body:has(#s04[open]) .esquema .pt[data-i="4"] .guia,body:has(#s05[open]) .esquema .pt[data-i="5"] .guia,body:has(#s06[open]) .esquema .pt[data-i="6"] .guia,body:has(#s07[open]) .esquema .pt[data-i="7"] .guia,body:has(#s08[open]) .esquema .pt[data-i="8"] .guia,body:has(#s09[open]) .esquema .pt[data-i="9"] .guia,body:has(#s10[open]) .esquema .pt[data-i="10"] .guia,body:has(#s11[open]) .esquema .pt[data-i="11"] .guia,body:has(#s12[open]) .esquema .pt[data-i="12"] .guia,body:has(#s13[open]) .esquema .pt[data-i="13"] .guia,body:has(#s14[open]) .esquema .pt[data-i="14"] .guia,body:has(#s15[open]) .esquema .pt[data-i="15"] .guia,body:has(#s16[open]) .esquema .pt[data-i="16"] .guia,body:has(#s17[open]) .esquema .pt[data-i="17"] .guia,body:has(#s18[open]) .esquema .pt[data-i="18"] .guia,body:has(#s19[open]) .esquema .pt[data-i="19"] .guia{stroke:var(--vino);opacity:1}
+.esquema .pt:hover .lab{stroke:var(--vino)}
+
+@media (max-width:900px){
+  .panel{grid-template-columns:1fr}
+  .mapa{position:static;height:auto;order:-1;border-left:0;border-bottom:1px solid var(--linea);padding:16px var(--margen)}
+  .esquema{height:auto;max-height:none}
+  .lista{padding:40px var(--margen) 72px;max-width:none}
+  .lista h1{font-size:64px;margin-bottom:28px}
+  summary{grid-template-columns:40px 1fr 20px}
+  .ficha{padding-left:48px}
+  .enlaces{gap:24px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav nav--solida" aria-label="Principal">
+  <a class="nav__logo" href="01-portada.html" aria-label="La Estancia, inicio"><img src="../recursos/imagenes/marca/logo-la-estancia.webp" alt="La Estancia Steak House, desde 1974" width="56" height="56"></a>
+  <ul class="nav__lista">
+    <li><a href="03-menu.html">Menú</a></li>
+    <li><a href="#">Buffet</a></li>
+    <li><a href="05-promociones.html">Promociones</a></li>
+    <li><a href="#">Eventos</a></li>
+    <li><a href="06-ubicaciones.html" aria-current="page">Ubicaciones</a></li>
+    <li><a href="#">Contacto</a></li>
+  </ul>
+  <button class="nav__abrir etiqueta" type="button">Menú</button>
+</nav>
+
+<main class="panel">
+  <section class="lista" aria-label="Sedes">
+    <p class="etiqueta revela">19 sedes</p>
+    <h1 class="titulo revela">Ubicaciones</h1>
+    <label class="buscador revela"><span class="etiqueta" hidden>Buscar</span><input id="q" type="search" placeholder="Buscar sede o zona" autocomplete="off"></label>
+    <p class="cuenta" id="cuenta" aria-live="polite"></p>
+    <ul id="sedes">
+<li class="sede" data-q="plaza prados free standing, el frutal el frutal blvd. el frutal 13-15, zona 5 el frutal, villa nueva" data-i="1">
+<details id="s01" name="sedes" open>
+<summary><span class="num">01</span><span class="nom">Plaza Prados Free Standing, El Frutal</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">Blvd. El Frutal 13-15, zona 5 El Frutal, Villa Nueva</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a jueves</span><span>07:00 a 22:00</span></li><li><span>Viernes y sábado</span><span>07:00 a 23:00</span></li><li><span>Domingo</span><span>07:00 a 22:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a domingo</span><span>07:00 a 21:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.5200106,-90.5634671" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.5200106,-90.5634671" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="amatitlan amatitlan km. 27.5 ca-09, centro comercial zona sur, local 11" data-i="2">
+<details id="s02" name="sedes">
+<summary><span class="num">02</span><span class="nom">Amatitlán</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">Km. 27.5 CA-09, Centro Comercial Zona Sur, local 11</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a sábado</span><span>06:00 a 22:00</span></li><li><span>Domingo</span><span>06:00 a 21:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a domingo</span><span>07:00 a 21:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.4846615,-90.6283659" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.4846615,-90.6283659" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="antigua antigua 4ta calle poniente no. 15 a, antigua guatemala" data-i="3">
+<details id="s03" name="sedes">
+<summary><span class="num">03</span><span class="nom">Antigua</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">4ta Calle Poniente No. 15 A, Antigua Guatemala</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a sábado</span><span>07:00 a 22:00</span></li><li><span>Domingo</span><span>07:00 a 21:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Desayuno</h4><ul><li><span>Sábado y domingo</span><span>Hasta las 11:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a domingo</span><span>07:00 a 21:00</span></li></ul></div></div><p class="aviso">Aplican restricciones.</p>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.5571045,-90.7355847" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.5571045,-90.7355847" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="avenida reforma av. reforma avenida reforma 6-89, zona 10, ciudad de guatemala" data-i="4">
+<details id="s04" name="sedes">
+<summary><span class="num">04</span><span class="nom">Avenida Reforma</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">Avenida Reforma 6-89, zona 10, Ciudad de Guatemala</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a sábado</span><span>06:00 a 22:00</span></li><li><span>Domingo</span><span>07:00 a 21:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a domingo</span><span>07:00 a 21:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.6074934,-90.5148773" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.6074934,-90.5148773" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="carretera san jose pinula san jose pinula km. 19.5, lado izquierdo, aldea santa ines, san jose pinula" data-i="5">
+<details id="s05" name="sedes">
+<summary><span class="num">05</span><span class="nom">Carretera San José Pinula</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">Km. 19.5, lado izquierdo, aldea Santa Inés, San José Pinula</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a sábado</span><span>07:00 a 22:00</span></li><li><span>Domingo</span><span>07:00 a 21:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Desayuno</h4><ul><li><span>Sábado y domingo</span><span>Hasta las 11:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a domingo</span><span>07:00 a 21:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.544967,-90.4307258" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.544967,-90.4307258" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="vista hermosa vista hermosa 2a. calle 18-67, zona 15, ciudad de guatemala" data-i="6">
+<details id="s06" name="sedes">
+<summary><span class="num">06</span><span class="nom">Vista Hermosa</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">2a. Calle 18-67, zona 15, Ciudad de Guatemala</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a viernes</span><span>06:00 a 22:00</span></li><li><span>Sábado</span><span>07:00 a 22:00</span></li><li><span>Domingo</span><span>07:00 a 21:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a domingo</span><span>07:00 a 21:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.5933624,-90.4932104" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.5933624,-90.4932104" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="centro comercial econo roosevelt econo roosevelt calzada roosevelt 22-50, zona 7, centro comercial econo roosevelt" data-i="7">
+<details id="s07" name="sedes">
+<summary><span class="num">07</span><span class="nom">Centro Comercial Econo Roosevelt</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">Calzada Roosevelt 22-50, zona 7, Centro Comercial Econo Roosevelt</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a sábado</span><span>06:00 a 22:00</span></li><li><span>Domingo</span><span>06:00 a 21:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Desayuno</h4><ul><li><span>Lunes a domingo</span><span>Hasta las 11:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a domingo</span><span>08:00 a 21:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.6241448,-90.5533832" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.6241448,-90.5533832" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="centro comercial miraflores miraflores 21 avenida 4-32, zona 11, centro comercial miraflores" data-i="8">
+<details id="s08" name="sedes">
+<summary><span class="num">08</span><span class="nom">Centro Comercial Miraflores</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">21 avenida 4-32, zona 11, Centro Comercial Miraflores</p>
+<p class="serv etiqueta">Servicio en mesas · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Domingo a jueves</span><span>07:00 a 21:00</span></li><li><span>Viernes y sábado</span><span>07:00 a 22:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.6204267,-90.5542255" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.6204267,-90.5542255" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="centro comercial plaza canada plaza canada avenida petapa 50-75, zona 12, primer nivel" data-i="9">
+<details id="s09" name="sedes">
+<summary><span class="num">09</span><span class="nom">Centro Comercial Plaza Canadá</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">Avenida Petapa 50-75, zona 12, primer nivel</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Domingo a jueves</span><span>06:00 a 21:00</span></li><li><span>Viernes y sábado</span><span>06:00 a 22:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a domingo</span><span>07:00 a 21:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.5613721,-90.5496998" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.5613721,-90.5496998" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="centro comercial plaza majadas plaza majadas 8 calle 28-00, zona 11, plaza majadas" data-i="10">
+<details id="s10" name="sedes">
+<summary><span class="num">10</span><span class="nom">Centro Comercial Plaza Majadas</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">8 Calle 28-00, zona 11, Plaza Majadas</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a sábado</span><span>07:00 a 22:00</span></li><li><span>Domingo</span><span>07:00 a 21:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Desayuno</h4><ul><li><span>Lunes a domingo</span><span>Hasta las 11:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a domingo</span><span>07:00 a 21:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.6219672,-90.5622856" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.6219672,-90.5622856" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="centro comercial naranjo mall naranjo mall 23 calle 10-00, zona 4, condado naranjo" data-i="11">
+<details id="s11" name="sedes">
+<summary><span class="num">11</span><span class="nom">Centro Comercial Naranjo Mall</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">23 Calle 10-00, zona 4, Condado Naranjo</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a jueves</span><span>07:00 a 21:00</span></li><li><span>Viernes y sábado</span><span>07:00 a 22:00</span></li><li><span>Domingo</span><span>07:00 a 20:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a domingo</span><span>07:00 a 21:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.651101,-90.5416242" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.651101,-90.5416242" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="huehuetenango alturas mall huehuetenango 4ta. avenida 9-29, zona 5, colonia el bosque, alturas mall, huehuetenango" data-i="12">
+<details id="s12" name="sedes">
+<summary><span class="num">12</span><span class="nom">Huehuetenango Alturas Mall</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">4ta. Avenida 9-29, zona 5, Colonia El Bosque, Alturas Mall, Huehuetenango</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a domingo</span><span>06:00 a 22:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=15.3247439,-91.4882414" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=15.3247439,-91.4882414" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="centro comercial santa clara santa clara km. 18.5 carretera al pacifico, barcenas, villa nueva" data-i="13">
+<details id="s13" name="sedes">
+<summary><span class="num">13</span><span class="nom">Centro Comercial Santa Clara</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">Km. 18.5 Carretera al Pacífico, Bárcenas, Villa Nueva</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Domingo a miércoles</span><span>07:00 a 21:00</span></li><li><span>Jueves a sábado</span><span>07:00 a 22:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Desayuno</h4><ul><li><span>Lunes a domingo</span><span>Hasta las 11:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a domingo</span><span>08:00 a 21:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.5315275,-90.5994339" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.5315275,-90.5994339" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="el campo el campo 4a. avenida “a” 8-99, zona 14, ciudad de guatemala" data-i="14">
+<details id="s14" name="sedes">
+<summary><span class="num">14</span><span class="nom">El Campo</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">4a. Avenida “A” 8-99, zona 14, Ciudad de Guatemala</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a sábado</span><span>06:00 a 22:00</span></li><li><span>Domingo</span><span>06:00 a 21:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a domingo</span><span>08:00 a 21:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.5849183,-90.5165038" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.5849183,-90.5165038" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="plazuela plazuela 12 calle 7-69, zona 9, ciudad de guatemala" data-i="15">
+<details id="s15" name="sedes">
+<summary><span class="num">15</span><span class="nom">Plazuela</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">12 Calle 7-69, zona 9, Ciudad de Guatemala</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a sábado</span><span>06:00 a 22:00</span></li><li><span>Domingo</span><span>07:00 a 21:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Desayuno</h4><ul><li><span>Lunes a domingo</span><span>Hasta las 11:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a viernes</span><span>08:00 a 20:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.6014692,-90.5174387" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.6014692,-90.5174387" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="pradera xela pradera xela avenida las americas 7-12, zona 3, c.c. pradera xela, primer nivel, quetzaltenango" data-i="16">
+<details id="s16" name="sedes">
+<summary><span class="num">16</span><span class="nom">Pradera Xela</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">Avenida Las Américas 7-12, zona 3, C.C. Pradera Xela, primer nivel, Quetzaltenango</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a domingo</span><span>08:00 a 21:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a domingo</span><span>07:00 a 21:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.8500374,-91.5346326" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.8500374,-91.5346326" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="centro comercial portales portales ruta al atlantico 03-20, zona 17, ciudad de guatemala" data-i="17">
+<details id="s17" name="sedes">
+<summary><span class="num">17</span><span class="nom">Centro Comercial Portales</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">Ruta al Atlántico 03-20, zona 17, Ciudad de Guatemala</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Domingo a jueves</span><span>07:00 a 21:00</span></li><li><span>Viernes y sábado</span><span>07:00 a 22:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Delivery</h4><ul><li><span>Lunes a domingo</span><span>07:00 a 21:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.6485176,-90.4820588" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.6485176,-90.4820588" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="boulevard liberacion boulevard liberacion 14 calle 13-10, zona 9, ciudad de guatemala" data-i="18">
+<details id="s18" name="sedes">
+<summary><span class="num">18</span><span class="nom">Boulevard Liberación</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">14 Calle 13-10, zona 9, Ciudad de Guatemala</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a jueves</span><span>05:00 a 22:00</span></li><li><span>Viernes y sábado</span><span>06:00 a 23:00</span></li><li><span>Domingo</span><span>05:00 a 22:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.5995639,-90.5241784" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.5995639,-90.5241784" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+<li class="sede" data-q="chimaltenango zona ox chimaltenango zona ox kilometro 49.5, ruta interamericana, incorporacion del libramiento, el tejar, chimaltenango" data-i="19">
+<details id="s19" name="sedes">
+<summary><span class="num">19</span><span class="nom">Chimaltenango Zona OX</span><span class="mas" aria-hidden="true"></span></summary>
+<div class="ficha">
+<p class="dir">Kilómetro 49.5, Ruta Interamericana, incorporación del libramiento, El Tejar, Chimaltenango</p>
+<p class="serv etiqueta">Servicio en mesas &amp; domicilio · Tel. <a href="tel:24102000">2410-2000</a></p>
+<div class="horarios"><div class="horario"><h4 class="etiqueta">Salón</h4><ul><li><span>Lunes a sábado</span><span>06:00 a 22:00</span></li><li><span>Domingo</span><span>06:00 a 21:00</span></li></ul></div><div class="horario"><h4 class="etiqueta">Desayuno</h4><ul><li><span>Lunes a domingo</span><span>Hasta las 11:00</span></li></ul></div></div>
+<p class="enlaces"><a class="enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=14.6588638,-90.8245812" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=14.6588638,-90.8245812" target="_blank" rel="noopener">Ver en mapa</a></p>
+</div></details></li>
+    </ul>
+    <p class="vacio" id="vacio">Ninguna sede coincide con la búsqueda.</p>
+  </section>
+
+  <aside class="mapa" id="mapa" aria-label="Mapa esquemático">
+<svg class="esquema" viewBox="0 0 640 900" role="img" aria-labelledby="mt"><title id="mt">Mapa esquemático de las 19 sedes de La Estancia, según su latitud y longitud</title><rect class="marco" x="76.5" y="20.0" width="487.0" height="380.0"/>
+<rect class="zona" x="455.7" y="305.0" width="91.8" height="82.6"/>
+<g class="pt" data-i="1"><circle class="dot" cx="490.3" cy="367.0" r="2.6"/></g>
+<g class="pt" data-i="2"><circle class="dot" cx="464.3" cy="381.6" r="2.6"/></g>
+<g class="pt" data-i="4"><circle class="dot" cx="509.6" cy="330.8" r="2.6"/></g>
+<g class="pt" data-i="5"><circle class="dot" cx="543.2" cy="356.6" r="2.6"/></g>
+<g class="pt" data-i="6"><circle class="dot" cx="518.3" cy="336.7" r="2.6"/></g>
+<g class="pt" data-i="7"><circle class="dot" cx="494.3" cy="323.9" r="2.6"/></g>
+<g class="pt" data-i="8"><circle class="dot" cx="493.9" cy="325.5" r="2.6"/></g>
+<g class="pt" data-i="9"><circle class="dot" cx="495.7" cy="349.9" r="2.6"/></g>
+<g class="pt" data-i="10"><circle class="dot" cx="490.7" cy="324.8" r="2.6"/></g>
+<g class="pt" data-i="11"><circle class="dot" cx="499.0" cy="312.8" r="2.6"/></g>
+<g class="pt" data-i="13"><circle class="dot" cx="475.9" cy="362.2" r="2.6"/></g>
+<g class="pt" data-i="14"><circle class="dot" cx="509.0" cy="340.1" r="2.6"/></g>
+<g class="pt" data-i="15"><circle class="dot" cx="508.6" cy="333.3" r="2.6"/></g>
+<g class="pt" data-i="17"><circle class="dot" cx="522.7" cy="313.9" r="2.6"/></g>
+<g class="pt" data-i="18"><circle class="dot" cx="505.9" cy="334.1" r="2.6"/></g>
+<a class="pt" data-i="3" href="#s03"><title>Antigua</title><line class="guia" x1="421.6" y1="351.6" x2="399.6" y2="361.6"/><circle class="dot" cx="421.6" cy="351.6" r="3"/><circle class="lab" cx="399.6" cy="361.6" r="10"/><text x="399.6" y="365.6">03</text></a>
+<a class="pt" data-i="12" href="#s12"><title>Huehuetenango</title><line class="guia" x1="121.1" y1="34.6" x2="103.1" y2="20.6"/><circle class="dot" cx="121.1" cy="34.6" r="3"/><circle class="lab" cx="103.1" cy="20.6" r="10"/><text x="103.1" y="24.6">12</text></a>
+<a class="pt" data-i="16" href="#s16"><title>Pradera Xela</title><line class="guia" x1="102.6" y1="230.6" x2="84.6" y2="216.6"/><circle class="dot" cx="102.6" cy="230.6" r="3"/><circle class="lab" cx="84.6" cy="216.6" r="10"/><text x="84.6" y="220.6">16</text></a>
+<a class="pt" data-i="19" href="#s19"><title>Chimaltenango Zona OX</title><line class="guia" x1="386.0" y1="309.6" x2="368.0" y2="295.6"/><circle class="dot" cx="386.0" cy="309.6" r="3"/><circle class="lab" cx="368.0" cy="295.6" r="10"/><text x="368.0" y="299.6">19</text></a>
+<path class="escala" d="M90.5 380.0V384.0H276.6V380.0"/><text class="rot" x="90.5" y="375.0">50 km</text>
+<rect class="marco" x="80.7" y="440.0" width="478.6" height="430.0"/>
+<a class="pt" data-i="1" href="#s01"><title>El Frutal</title><line class="guia" x1="260.8" y1="762.5" x2="260.8" y2="762.5"/><circle class="dot" cx="260.8" cy="762.5" r="2.6"/><circle class="lab" cx="260.8" cy="762.5" r="10"/><text x="260.8" y="766.5">01</text></a>
+<a class="pt" data-i="2" href="#s02"><title>Amatitlán</title><line class="guia" x1="125.7" y1="838.5" x2="125.7" y2="838.5"/><circle class="dot" cx="125.7" cy="838.5" r="2.6"/><circle class="lab" cx="125.7" cy="838.5" r="10"/><text x="125.7" y="842.5">02</text></a>
+<a class="pt" data-i="4" href="#s04"><title>Av. Reforma</title><line class="guia" x1="361.9" y1="574.4" x2="362.2" y2="569.6"/><circle class="dot" cx="361.9" cy="574.4" r="2.6"/><circle class="lab" cx="362.2" cy="569.6" r="10"/><text x="362.2" y="573.6">04</text></a>
+<a class="pt" data-i="5" href="#s05"><title>San José Pinula</title><line class="guia" x1="537.0" y1="708.8" x2="537.0" y2="708.8"/><circle class="dot" cx="537.0" cy="708.8" r="2.6"/><circle class="lab" cx="537.0" cy="708.8" r="10"/><text x="537.0" y="712.8">05</text></a>
+<a class="pt" data-i="6" href="#s06"><title>Vista Hermosa</title><line class="guia" x1="407.0" y1="604.8" x2="407.0" y2="604.8"/><circle class="dot" cx="407.0" cy="604.8" r="2.6"/><circle class="lab" cx="407.0" cy="604.8" r="10"/><text x="407.0" y="608.8">06</text></a>
+<a class="pt" data-i="7" href="#s07"><title>Econo Roosevelt</title><line class="guia" x1="281.7" y1="538.6" x2="282.0" y2="531.7"/><circle class="dot" cx="281.7" cy="538.6" r="2.6"/><circle class="lab" cx="282.0" cy="531.7" r="10"/><text x="282.0" y="535.7">07</text></a>
+<a class="pt" data-i="8" href="#s08"><title>Miraflores</title><line class="guia" x1="280.0" y1="546.6" x2="281.2" y2="554.4"/><circle class="dot" cx="280.0" cy="546.6" r="2.6"/><circle class="lab" cx="281.2" cy="554.4" r="10"/><text x="281.2" y="558.4">08</text></a>
+<a class="pt" data-i="9" href="#s09"><title>Plaza Canadá</title><line class="guia" x1="289.4" y1="673.5" x2="289.4" y2="673.5"/><circle class="dot" cx="289.4" cy="673.5" r="2.6"/><circle class="lab" cx="289.4" cy="673.5" r="10"/><text x="289.4" y="677.5">09</text></a>
+<a class="pt" data-i="10" href="#s10"><title>Plaza Majadas</title><line class="guia" x1="263.2" y1="543.3" x2="261.7" y2="542.4"/><circle class="dot" cx="263.2" cy="543.3" r="2.6"/><circle class="lab" cx="261.7" cy="542.4" r="10"/><text x="261.7" y="546.4">10</text></a>
+<a class="pt" data-i="11" href="#s11"><title>Naranjo Mall</title><line class="guia" x1="306.2" y1="480.6" x2="306.2" y2="480.6"/><circle class="dot" cx="306.2" cy="480.6" r="2.6"/><circle class="lab" cx="306.2" cy="480.6" r="10"/><text x="306.2" y="484.6">11</text></a>
+<a class="pt" data-i="13" href="#s13"><title>Santa Clara</title><line class="guia" x1="185.9" y1="737.7" x2="185.9" y2="737.7"/><circle class="dot" cx="185.9" cy="737.7" r="2.6"/><circle class="lab" cx="185.9" cy="737.7" r="10"/><text x="185.9" y="741.7">13</text></a>
+<a class="pt" data-i="14" href="#s14"><title>El Campo</title><line class="guia" x1="358.5" y1="622.9" x2="358.5" y2="622.9"/><circle class="dot" cx="358.5" cy="622.9" r="2.6"/><circle class="lab" cx="358.5" cy="622.9" r="10"/><text x="358.5" y="626.9">14</text></a>
+<a class="pt" data-i="15" href="#s15"><title>Plazuela</title><line class="guia" x1="356.5" y1="587.3" x2="360.8" y2="592.4"/><circle class="dot" cx="356.5" cy="587.3" r="2.6"/><circle class="lab" cx="360.8" cy="592.4" r="10"/><text x="360.8" y="596.4">15</text></a>
+<a class="pt" data-i="17" href="#s17"><title>Portales</title><line class="guia" x1="430.2" y1="486.2" x2="430.2" y2="486.2"/><circle class="dot" cx="430.2" cy="486.2" r="2.6"/><circle class="lab" cx="430.2" cy="486.2" r="10"/><text x="430.2" y="490.2">17</text></a>
+<a class="pt" data-i="18" href="#s18"><title>Boulevard Liberación</title><line class="guia" x1="342.5" y1="591.4" x2="338.0" y2="591.2"/><circle class="dot" cx="342.5" cy="591.4" r="2.6"/><circle class="lab" cx="338.0" cy="591.2" r="10"/><text x="338.0" y="595.2">18</text></a>
+<path class="escala" d="M448.5 850.0V854.0H545.3V850.0"/><text class="rot" x="448.5" y="845.0">5 km</text>
+<text class="rot" x="80.7" y="430.0">Área metropolitana, ampliada</text></svg>
+  </aside>
+</main>
+
+<script>
+/* Boceto del buscador; en la versión final irá como módulo ES externo (la CSP no permite JS en línea). */
+(function(){
+  var q=document.getElementById('q'),sedes=[].slice.call(document.querySelectorAll('.sede')),
+      cuenta=document.getElementById('cuenta'),vacio=document.getElementById('vacio'),
+      puntos=[].slice.call(document.querySelectorAll('.esquema .pt'));
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+  function filtra(){
+    var t=norm(q.value.trim()),n=0,vis={};
+    sedes.forEach(function(li){var ok=!t||li.dataset.q.indexOf(t)>-1;li.hidden=!ok;if(ok){n++;vis[li.dataset.i]=1}});
+    puntos.forEach(function(p){p.classList.toggle('fuera',!vis[p.dataset.i])});
+    cuenta.textContent=t?(n+(n===1?' sede':' sedes')):'';
+    vacio.style.display=n?'none':'block';
+  }
+  q.addEventListener('input',filtra);
+  puntos.forEach(function(p){p.addEventListener('click',function(e){
+    e.preventDefault();var d=document.getElementById('s'+('0'+p.dataset.i).slice(-2));
+    if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}})});
+})();
+</script>
+</body>
+</html>

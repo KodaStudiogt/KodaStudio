@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Estancia · Portada (boceto)</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;color:var(--blanco);background:var(--tinta)}
+.hero__foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero::after{content:'';position:absolute;inset:0;background:color-mix(in srgb,var(--tinta) 38%,transparent)}
+.hero .nav{z-index:6}
+.hero__cuerpo{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--margen);gap:36px}
+.hero__logo{width:104px;height:auto;border-radius:50%}
+.hero h1{font-size:clamp(48px,8.4vw,136px);max-width:11ch;text-wrap:balance}
+.hero__pie{position:absolute;z-index:3;left:var(--margen);right:var(--margen);bottom:28px;display:flex;justify-content:space-between;opacity:.85}
+.nav__lista a{font-size:16px}
+
+.cincuenta{text-align:center}
+.cincuenta .etiqueta{display:block;margin-bottom:48px;opacity:.75}
+.cincuenta p.titulo{font-size:clamp(34px,5.2vw,78px);max-width:20ch;margin-inline:auto;text-wrap:balance}
+
+.rutas{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(40px,8vw,128px)}
+.rutas__lista li{border-top:1px solid var(--linea)}
+.rutas__lista li:last-child{border-bottom:1px solid var(--linea)}
+.rutas__lista a{display:flex;justify-content:space-between;align-items:baseline;padding-block:clamp(20px,3vw,36px);font-family:var(--titulo);font-size:clamp(44px,6vw,96px);line-height:1;transition:padding-left .5s ease,color .3s}
+.rutas__lista a span{font:500 12px/1 var(--texto);letter-spacing:.18em;text-transform:uppercase;color:var(--vino);transition:transform .5s}
+.rutas__lista a:hover{padding-left:16px;color:var(--verde)}
+.rutas__lista a:hover span{transform:translateX(-8px)}
+.rutas__foto{aspect-ratio:3/4;overflow:hidden}
+.rutas__foto img{width:100%;height:100%;object-fit:cover}
+
+.pie .contenedor{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(32px,6vw,96px);align-items:start}
+.pie img{width:96px;border-radius:50%}
+.pie .etiqueta{opacity:.65;margin-bottom:16px;display:block}
+.pie a{display:block;padding-block:3px;font-size:19px}
+.pie a:hover{text-decoration:underline;text-underline-offset:4px}
+.pie__fin{margin-top:64px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--blanco) 25%,transparent);opacity:.7}
+.banda.pie{padding-block:clamp(56px,7vw,96px) 40px}
+
+@media (max-width:820px){
+  .hero__logo{width:84px}
+  .rutas{grid-template-columns:1fr}
+  .rutas__foto{aspect-ratio:4/5;order:-1}
+  .pie .contenedor{grid-template-columns:1fr;gap:40px}
+  .hero__pie{display:none}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="hero__foto zoom-lento" src="../recursos/imagenes/fotos/parrilla-brasas.webp" alt="Pinzas sosteniendo un corte de carne sobre las brasas">
+  <nav class="nav" aria-label="Principal">
+    <a class="nav__logo" href="#" aria-label="La Estancia, inicio"><img src="../recursos/imagenes/marca/logo-la-estancia.webp" alt="La Estancia Steak House" style="border-radius:50%"></a>
+    <ul class="nav__lista">
+      <li><a href="#">Menú</a></li><li><a href="#">Buffet</a></li><li><a href="#">Promociones</a></li>
+      <li><a href="#">Eventos</a></li><li><a href="#">Ubicaciones</a></li><li><a href="#">Contacto</a></li>
+    </ul>
+    <button class="nav__abrir etiqueta" aria-label="Abrir navegación">Abrir</button>
+  </nav>
+  <div class="hero__cuerpo">
+    <span class="etiqueta revela">Desde 1974</span>
+    <h1 class="titulo revela" style="animation-delay:.35s">Auténtica parrillada uruguaya</h1>
+    <a class="boton boton--vino revela" style="animation-delay:.6s" href="#">Ver el menú</a>
+  </div>
+  <div class="hero__pie etiqueta"><span>Steak House</span><span>Guatemala</span></div>
+</header>
+
+<section class="banda banda--verde cincuenta">
+  <div class="contenedor">
+    <p class="titulo">Más de 50 años nos respaldan como la cadena de steak house líder en Guatemala, sinónimo de tradición, calidad, innovación y auténtica parrillada uruguaya.</p>
+  </div>
+</section>
+
+<section class="banda banda--hueso">
+  <div class="contenedor rutas">
+    <ul class="rutas__lista">
+      <li><a href="#">Menú <span>Ver</span></a></li>
+      <li><a href="#">Promociones <span>Ver</span></a></li>
+      <li><a href="#">Ubicaciones <span>Ver</span></a></li>
+    </ul>
+    <div class="rutas__foto"><img src="../recursos/imagenes/fotos/salon-mesa.webp" alt="Mesa servida en el salón con luz cálida" loading="lazy"></div>
+  </div>
+</section>
+
+<footer class="banda banda--profunda pie">
+  <div class="contenedor">
+    <img src="../recursos/imagenes/marca/logo-la-estancia.webp" alt="La Estancia Steak House">
+    <div>
+      <span class="etiqueta">Contacto</span>
+      <a href="tel:24102000">2410-2000</a>
+      <a href="mailto:servicioalcliente@restauranteestancia.com">servicioalcliente@restauranteestancia.com</a>
+      <a href="#" style="margin-top:12px">Servicio al cliente</a>
+    </div>
+    <div>
+      <span class="etiqueta">Redes</span>
+      <a href="https://www.facebook.com/restauranteestancia/">Facebook</a>
+      <a href="https://www.instagram.com/restauranteestancia/">Instagram</a>
+      <a href="https://www.linkedin.com/company/restaurantes-la-estancia/">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
