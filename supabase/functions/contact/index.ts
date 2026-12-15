@@ -1,4 +1,4 @@
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "jsr:@supabase/supabase-js@2.120.0";
 
 const kc_services = [
   "Desarrollo Web de Alta Gama",
@@ -17,7 +17,16 @@ const kc_prodOrigins = [
   "https://koda-studio-ivory.vercel.app",   // Proyecto Vercel oficial (koda-studio)
   "https://kodastudio-web.vercel.app",      // Proyecto anterior, se mantiene por compatibilidad
 ];
-const kc_jsonHeaders = { "Content-Type": "application/json; charset=utf-8", "Vary": "Origin" };
+const kc_jsonHeaders = {
+  "Content-Type": "application/json; charset=utf-8",
+  "Vary": "Origin",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "no-referrer",
+  "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+};
+// Quita caracteres de control (salvo salto de línea y tabulación) para que no lleguen al correo ni a la base.
+const kc_stripControl = (value: string) => value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g, "");
 const kc_reply = (status: number, data: Record<string, unknown>, origin = "", allowed = false) => {
   const headers = new Headers(kc_jsonHeaders);
   if (allowed && origin) headers.set("Access-Control-Allow-Origin", origin);
@@ -45,7 +54,10 @@ Deno.serve(async (request) => {
   }
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: kc_headers });
   if (request.method !== "POST") return kc_reply(405, { ok: false, error: "method" }, kc_origin, kc_isAllowed);
-  if (kc_origin && !kc_isAllowed) return kc_reply(403, { ok: false, error: "origin" });
+  // El formulario siempre envía Origin (fetch entre dominios); sin él o con uno ajeno se rechaza.
+  if (!kc_isAllowed) return kc_reply(403, { ok: false, error: "origin" });
+  const kc_contentType = (request.headers.get("content-type") ?? "").toLowerCase();
+  if (!kc_contentType.startsWith("application/json")) return kc_reply(415, { ok: false, error: "content_type" }, kc_origin, kc_isAllowed);
   const kc_length = Number(request.headers.get("content-length") ?? 0);
   if (kc_length > 20 * 1024) return kc_reply(413, { ok: false, error: "size" }, kc_origin, kc_isAllowed);
 
@@ -62,12 +74,12 @@ Deno.serve(async (request) => {
     return kc_reply(200, { ok: true }, kc_origin, kc_isAllowed);
   }
 
-  const kc_name = typeof kc_body.client_name === "string" ? kc_body.client_name.trim().replace(/\s+/g, " ") : "";
-  const kc_email = typeof kc_body.client_email === "string" ? kc_body.client_email.trim() : "";
-  const kc_message = typeof kc_body.project_message === "string" ? kc_body.project_message.trim() : "";
+  const kc_name = typeof kc_body.client_name === "string" ? kc_stripControl(kc_body.client_name).trim().replace(/\s+/g, " ") : "";
+  const kc_email = typeof kc_body.client_email === "string" ? kc_body.client_email.trim().toLowerCase() : "";
+  const kc_message = typeof kc_body.project_message === "string" ? kc_stripControl(kc_body.project_message.replace(/\r\n?/g, "\n")).trim() : "";
   const kc_fields: Record<string, string> = {};
   if (kc_name.length < 2 || kc_name.length > 120) kc_fields.client_name = "Escribe un nombre de 2 a 120 caracteres.";
-  if (kc_email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(kc_email)) kc_fields.client_email = "Escribe un correo con formato válido.";
+  if (kc_email.length > 254 || !/^[^\s@<>()",;:\\]+@[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?(?:\.[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?)+$/u.test(kc_email)) kc_fields.client_email = "Escribe un correo con formato válido.";
   if (kc_message.length < 10 || kc_message.length > 5000) kc_fields.project_message = "Describe tu proyecto en 10 a 5000 caracteres.";
   let kc_selected: string[] = [];
   let kc_invalidServiceType = false;
@@ -84,6 +96,8 @@ Deno.serve(async (request) => {
 
   const kc_forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   const kc_salt = Deno.env.get("IP_HASH_SALT") ?? "";
+  // Sin sal, el hash de la IP se puede revertir probando direcciones: se avisa en los registros.
+  if (kc_salt.length < 16) console.warn("IP_HASH_SALT falta o es corto; configúralo con supabase secrets set.");
   const kc_hashBytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${kc_forwarded}${kc_salt}`));
   const kc_ipHash = Array.from(new Uint8Array(kc_hashBytes), (kc_byte) => kc_byte.toString(16).padStart(2, "0")).join("");
   const kc_url = Deno.env.get("SUPABASE_URL");
@@ -107,7 +121,7 @@ Deno.serve(async (request) => {
     p_message: kc_message,
     p_service_names: kc_selected,
     p_ip_hash: kc_ipHash,
-    p_user_agent: request.headers.get("user-agent") ?? "",
+    p_user_agent: (request.headers.get("user-agent") ?? "").slice(0, 400),
   });
   if (kc_submitError || !kc_requestId) {
     console.error("Error al guardar solicitud:", kc_submitError);

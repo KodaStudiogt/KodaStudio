@@ -1,0 +1,4 @@
+# Política de divulgación responsable de Koda Studio (RFC 9116)
+Contact: mailto:hola@kodastudio.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: es, en

@@ -1,0 +1,17 @@
+# Archivos internos que Cloudflare Workers no debe publicar (igual que .vercelignore)
+.git
+.claude
+.github
+.vscode
+.well-known/.gitkeep
+supabase
+base-de-datos
+documentacion
+graphify-out
+*.md
+*.sql
+*.toml
+.gitattributes
+.gitignore
+.vercelignore
+vercel.json
