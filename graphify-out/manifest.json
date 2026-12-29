@@ -35,12 +35,6 @@
     "ast_hash": "5475f7d4ec2141a6b7ad838cce4cd59b",
     "semantic_hash": ""
   },
-  "css/componentes/proyectos.css": {
-    "mtime": 1798512039.363706,
-    "seen": 1798512152.4117322,
-    "ast_hash": "2d401c388ef95dd7ea699b2dca82ccc7",
-    "semantic_hash": ""
-  },
   "css/componentes/selector-servicios.css": {
     "mtime": 1798511436.275773,
     "seen": 1798512152.4117355,
@@ -72,9 +66,9 @@
     "semantic_hash": ""
   },
   "css/principal.css": {
-    "mtime": 1798511885.0022326,
-    "seen": 1798512152.4117713,
-    "ast_hash": "6be643c7fb226f9ba658182aec88238b",
+    "mtime": 1798516056.349227,
+    "seen": 1798516105.1070452,
+    "ast_hash": "08103b4042e91cad0547ad3da7cc7e09",
     "semantic_hash": ""
   },
   "css/utilidades/adaptable.css": {
@@ -96,9 +90,9 @@
     "semantic_hash": "efe01334686754ca51d7cc81559f9f48"
   },
   "js/configuracion/selectores.js": {
-    "mtime": 1798511732.3055716,
-    "seen": 1798512152.411795,
-    "ast_hash": "845b7ad2e1fb89ecea016b5224e57db1",
+    "mtime": 1798516056.3488216,
+    "seen": 1798516105.107158,
+    "ast_hash": "a87d521bbf810da011bd6ce8899eb5c8",
     "semantic_hash": ""
   },
   "js/controladores/formulario-contacto.controlador.js": {
@@ -258,9 +252,9 @@
     "semantic_hash": "74e43735699b26b2911048391fce3d2a"
   },
   "documentacion/changelog.md": {
-    "mtime": 1798512103.1014686,
-    "seen": 1798512152.4121904,
-    "ast_hash": "4acd9c5c9b8eac602eef5c63111b3444",
+    "mtime": 1798516070.451093,
+    "seen": 1798516105.1094928,
+    "ast_hash": "ffb950efd5723dcb76deaaae998c68b6",
     "semantic_hash": ""
   },
   "documentacion/decisiones-de-d.md": {
@@ -276,9 +270,9 @@
     "semantic_hash": "22f4a878deccf7c16fae2256a3d2bc73"
   },
   "documentacion/decisiones-rediseno.md": {
-    "mtime": 1798512103.1020224,
-    "seen": 1798512152.4121993,
-    "ast_hash": "c51646c6be4afcef4a6308a6a72aaea5",
+    "mtime": 1798516070.4514725,
+    "seen": 1798516105.1095252,
+    "ast_hash": "09d9e730222065eb9ca4af29c9021d98",
     "semantic_hash": ""
   },
   "documentacion/especificacion.md": {
@@ -306,9 +300,9 @@
     "semantic_hash": "218ce1ccf8537a94470e77bb2ddcbb2a"
   },
   "index.html": {
-    "mtime": 1798511966.0768352,
-    "seen": 1798512152.4122133,
-    "ast_hash": "1ed054d5b4d0530f0d0d227512b5e6f3",
+    "mtime": 1798516056.3482099,
+    "seen": 1798516105.1096203,
+    "ast_hash": "507202a5ec1eadfbf4bfab1f57d43fde",
     "semantic_hash": ""
   },
   "recursos/imagenes/logo/Logo-KodaStudio.jpeg": {
@@ -360,9 +354,9 @@
     "semantic_hash": ""
   },
   "privacidad.html": {
-    "mtime": 1798511787.7660728,
-    "seen": 1798512152.4122164,
-    "ast_hash": "3eb2ff40e648debf3696ebae72ae0ab6",
+    "mtime": 1798516056.3485425,
+    "seen": 1798516105.1096218,
+    "ast_hash": "fb86018ea335fcc18887720d12a389e9",
     "semantic_hash": ""
   },
   ".claude/skills/design-taste-frontend/assets/fan/fan.js": {
@@ -1194,9 +1188,9 @@
     "semantic_hash": ""
   },
   "css/componentes/funciones.css": {
-    "mtime": 1798511885.0144837,
-    "seen": 1798512152.4117248,
-    "ast_hash": "70301a92c9ae2caeae9c34b03ad74edd",
+    "mtime": 1798516070.4505439,
+    "seen": 1798516105.106911,
+    "ast_hash": "5cc9e272e7c46719a214385ac3a16f90",
     "semantic_hash": ""
   },
   "css/componentes/paneles.css": {
@@ -1230,15 +1224,15 @@
     "semantic_hash": ""
   },
   "js/arranque.js": {
-    "mtime": 1798512039.3623157,
-    "seen": 1798512152.4117913,
-    "ast_hash": "5a32f812e40b0c4554d47b0a4b151856",
+    "mtime": 1798516056.3493216,
+    "seen": 1798516105.1071563,
+    "ast_hash": "10514c874bcb2bcba94d31c14d58d67e",
     "semantic_hash": ""
   },
   "js/controladores/efectos.controlador.js": {
-    "mtime": 1798511732.3048193,
-    "seen": 1798512152.411801,
-    "ast_hash": "5082c97121ffadad35a4f31d456a0ed3",
+    "mtime": 1798516056.3490198,
+    "seen": 1798516105.107179,
+    "ast_hash": "f1518453a3f1ff357d9eb2fe4488f47b",
     "semantic_hash": ""
   },
   "js/utilidades/movimiento.js": {
@@ -1263,12 +1257,6 @@
     "mtime": 1798511732.2553942,
     "seen": 1798512152.4118454,
     "ast_hash": "90cdfa2c95305b54dcdcb4c947830e64",
-    "semantic_hash": ""
-  },
-  "js/vistas/galeria.vista.js": {
-    "mtime": 1798512039.3631048,
-    "seen": 1798512152.4118514,
-    "ast_hash": "51002f81cfd271f88b6eec15add4cf0b",
     "semantic_hash": ""
   },
   "js/vistas/paneles.vista.js": {
@@ -1893,24 +1881,6 @@
     "mtime": 1798511436.2833767,
     "seen": 1798512152.412239,
     "ast_hash": "423c499e78890569d2ab7e0b1f84adce",
-    "semantic_hash": ""
-  },
-  "recursos/imagenes/proyectos/ban-tzu.webp": {
-    "mtime": 1798511732.1033943,
-    "seen": 1798512152.4122481,
-    "ast_hash": "7e319d1879555a1b73a531e9a4525dcf",
-    "semantic_hash": ""
-  },
-  "recursos/imagenes/proyectos/la-estancia.webp": {
-    "mtime": 1798511731.9793942,
-    "seen": 1798512152.4122496,
-    "ast_hash": "6d949371d93d7c54b03e0c0d55ee7294",
-    "semantic_hash": ""
-  },
-  "recursos/imagenes/proyectos/stidegym.webp": {
-    "mtime": 1798511732.227394,
-    "seen": 1798512152.4122512,
-    "ast_hash": "0b28921c94d6ab9e1592b9431f9416b2",
     "semantic_hash": ""
   }
 }
