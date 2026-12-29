@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Estancia · Eventos (boceto)</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.nav__lista a{font-size:16px}
+.cab{position:relative;min-height:78svh;display:flex;align-items:flex-end;color:var(--blanco);overflow:hidden;background:var(--tinta)}
+.cab>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.cab::after{content:'';position:absolute;inset:0;background:color-mix(in srgb,var(--tinta) 35%,transparent)}
+.cab__texto{position:relative;z-index:2;padding:0 var(--margen) clamp(48px,7vw,96px);display:flex;flex-direction:column;gap:28px;align-items:flex-start}
+.cab h1{font-size:clamp(52px,9vw,148px)}
+.intro{text-align:center}
+.intro .etiqueta{color:var(--vino)}
+.intro h2{font-size:clamp(34px,4.6vw,68px);margin-top:28px}
+
+.mosaico{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,5vw,80px) clamp(20px,3vw,48px);align-items:start}
+.mosaico img{width:100%;height:100%;object-fit:cover}
+.mosaico figure{margin:0;overflow:hidden}
+.m1{grid-column:1/8;aspect-ratio:3/2}
+.m2{grid-column:9/13;aspect-ratio:2/3;margin-top:clamp(40px,9vw,140px)}
+.m3{grid-column:2/6;aspect-ratio:1/1}
+.m4{grid-column:7/13;aspect-ratio:3/2;margin-top:clamp(20px,6vw,96px)}
+.m5{grid-column:1/5;aspect-ratio:2/3}
+.m6{grid-column:6/13;aspect-ratio:16/10;margin-top:clamp(40px,10vw,160px)}
+.m7{grid-column:8/13;aspect-ratio:1/1;margin-top:clamp(40px,8vw,120px)}
+.m8{grid-column:1/7;aspect-ratio:3/2}
+.m6{margin-bottom:0}
+.cotiza{text-align:center}
+.cotiza h2{font-size:clamp(44px,7vw,108px)}
+.cotiza p{margin-top:32px;opacity:.85}
+.cotiza .boton{margin-top:48px}
+.cotiza__datos{margin-top:40px;display:flex;justify-content:center;gap:clamp(24px,5vw,72px);flex-wrap:wrap;font-size:20px}
+.cotiza__datos a:hover{text-decoration:underline;text-underline-offset:4px}
+.cotiza .boton:hover{background:var(--blanco);color:var(--tinta)}
+@media (max-width:820px){
+  .mosaico{grid-template-columns:repeat(6,1fr);gap:32px 16px}
+  .m1{grid-column:1/7}.m2{grid-column:3/7;margin-top:0}.m3{grid-column:1/5}
+  .m4{grid-column:1/7;margin-top:0}.m5{grid-column:1/5}.m6{grid-column:1/7;margin-top:0}
+  .m7{grid-column:3/7;margin-top:0}.m8{grid-column:1/7}
+  .cab{min-height:70svh}
+}
+</style>
+</head>
+<body>
+<header class="cab">
+  <img class="zoom-lento" src="../recursos/imagenes/eventos/evento-cabecera.webp" alt="Mesa larga de evento con arreglo floral, copas y vino">
+  <nav class="nav" aria-label="Principal">
+    <a class="nav__logo" href="#"><img src="../recursos/imagenes/marca/logo-la-estancia.webp" alt="La Estancia Steak House" style="border-radius:50%"></a>
+    <ul class="nav__lista">
+      <li><a href="#">Menú</a></li><li><a href="#">Buffet</a></li><li><a href="#">Promociones</a></li>
+      <li><a href="#" aria-current="page">Eventos</a></li><li><a href="#">Ubicaciones</a></li><li><a href="#">Contacto</a></li>
+    </ul>
+    <button class="nav__abrir etiqueta" aria-label="Abrir navegación">Abrir</button>
+  </nav>
+  <div class="cab__texto">
+    <h1 class="titulo revela">Nuestros eventos</h1>
+    <a class="boton boton--vino revela" style="animation-delay:.4s" href="#cotiza">Cotiza tu evento</a>
+  </div>
+</header>
+
+<section class="banda banda--hueso" style="padding-block:clamp(72px,9vw,140px) clamp(48px,6vw,96px)">
+  <div class="contenedor">
+    <div class="mosaico">
+      <figure class="m1 revela"><img src="../recursos/imagenes/eventos/evento-dsc09660.webp" alt="Salón con mesa larga y chimenea al fondo"></figure>
+      <figure class="m2"><img src="../recursos/imagenes/eventos/evento-dsc09700.webp" alt="Mesa larga con velas y chimenea encendida" loading="lazy"></figure>
+      <figure class="m3"><img src="../recursos/imagenes/eventos/evento-dsc09599.webp" alt="Centro de mesa con velas y flores" loading="lazy" style="object-position:50% 40%"></figure>
+      <figure class="m4"><img src="../recursos/imagenes/eventos/evento-dsc09656.webp" alt="Mesa larga con velas colgantes y copas" loading="lazy"></figure>
+      <figure class="m5"><img src="../recursos/imagenes/eventos/evento-dsc09637.webp" alt="Mesa servida vista en perspectiva" loading="lazy"></figure>
+      <figure class="m6"><img src="../recursos/imagenes/eventos/evento-dsc09704.webp" alt="Mesa del evento con chimenea al fondo" loading="lazy"></figure>
+      <figure class="m8"><img src="../recursos/imagenes/eventos/evento-dsc09684.webp" alt="Hilera de mesas con luces colgantes" loading="lazy"></figure>
+      <figure class="m7"><img src="../recursos/imagenes/eventos/evento-dsc09617.webp" alt="Mesa servida bajo un mural" loading="lazy" style="object-position:40% 50%"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="banda banda--profunda cotiza" id="cotiza">
+  <div class="contenedor">
+    <h2 class="titulo">Cotiza tu evento</h2>
+    <div class="cotiza__datos">
+      <a href="tel:24102000">2410-2000</a>
+      <a href="mailto:servicioalcliente@restauranteestancia.com">servicioalcliente@restauranteestancia.com</a>
+    </div>
+    <a class="boton boton--vino" href="mailto:servicioalcliente@restauranteestancia.com">Escribir por correo</a>
+  </div>
+</section>
+</body>
+</html>

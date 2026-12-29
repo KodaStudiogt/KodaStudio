@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Estancia · Navegación (boceto)</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.nav__lista a{font-size:16px}
+.rotulo{padding:56px var(--margen) 20px}
+.rotulo .etiqueta{color:var(--vino)}
+.estado{margin-bottom:8px}
+.pie-nota{padding:20px var(--margen) 0;color:var(--apagado);font-size:16px}
+.nav--solida{position:relative}
+.bloque{padding-bottom:72px}
+.nav--sobre-foto{position:relative;background:var(--verde-profundo)}
+
+/* Menú móvil a pantalla completa */
+.movil{background:var(--verde-profundo);color:var(--blanco);min-height:100svh;display:flex;flex-direction:column;padding:24px var(--margen) 32px}
+.movil__barra{display:flex;justify-content:space-between;align-items:center}
+.movil__barra img{width:56px;border-radius:50%}
+.movil__cerrar{background:none;border:0;color:inherit;cursor:pointer;padding:12px 0}
+.movil__lista{margin-block:auto;padding-block:40px}
+.movil__lista li{border-bottom:1px solid color-mix(in srgb,var(--blanco) 18%,transparent)}
+.movil__lista a{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--titulo);font-size:clamp(46px,13vw,64px);line-height:1.12;padding-block:6px}
+.movil__lista a[aria-current]{font-style:italic}
+.movil__lista a[aria-current]::after{content:'';align-self:center;width:28px;height:1px;background:var(--blanco)}
+.movil__pie{display:flex;flex-direction:column;gap:6px}
+.movil__pie .etiqueta{opacity:.65;margin-bottom:8px}
+.movil__pie a{font-size:18px}
+.movil__sec{font-family:var(--titulo);font-size:26px;margin-bottom:20px}
+.movil__marco{display:none}
+
+@media (min-width:821px){
+  .movil{width:390px;min-height:844px;margin:0 var(--margen) 72px;outline:1px solid var(--linea)}
+  .movil__lista a{font-size:56px}
+}
+</style>
+</head>
+<body>
+<div class="rotulo"><span class="etiqueta">Escritorio · barra sólida</span></div>
+<nav class="nav nav--solida" aria-label="Principal">
+  <a class="nav__logo" href="#"><img src="../recursos/imagenes/marca/logo-la-estancia.webp" alt="La Estancia Steak House" style="border-radius:50%"></a>
+  <ul class="nav__lista">
+    <li><a href="#">Menú</a></li><li><a href="#">Buffet</a></li><li><a href="#">Promociones</a></li>
+    <li><a href="#">Eventos</a></li><li><a href="#">Ubicaciones</a></li><li><a href="#">Contacto</a></li>
+  </ul>
+  <button class="nav__abrir etiqueta" aria-label="Abrir navegación">Abrir</button>
+</nav>
+
+<div class="rotulo"><span class="etiqueta">Escritorio · enlace activo (Promociones)</span></div>
+<nav class="nav nav--solida" aria-label="Principal, enlace activo">
+  <a class="nav__logo" href="#"><img src="../recursos/imagenes/marca/logo-la-estancia.webp" alt="La Estancia Steak House" style="border-radius:50%"></a>
+  <ul class="nav__lista">
+    <li><a href="#">Menú</a></li><li><a href="#">Buffet</a></li><li><a href="#" aria-current="page">Promociones</a></li>
+    <li><a href="#">Eventos</a></li><li><a href="#">Ubicaciones</a></li><li><a href="#">Contacto</a></li>
+  </ul>
+  <button class="nav__abrir etiqueta" aria-label="Abrir navegación">Abrir</button>
+</nav>
+
+<div class="rotulo"><span class="etiqueta">Móvil · menú abierto, 390 px</span></div>
+<div class="movil" role="dialog" aria-label="Navegación">
+  <div class="movil__barra">
+    <a href="#"><img src="../recursos/imagenes/marca/logo-la-estancia.webp" alt="La Estancia Steak House"></a>
+    <button class="movil__cerrar etiqueta" aria-label="Cerrar navegación">Cerrar</button>
+  </div>
+  <ul class="movil__lista">
+    <li><a href="#">Menú</a></li>
+    <li><a href="#">Buffet</a></li>
+    <li><a href="#" aria-current="page">Promociones</a></li>
+    <li><a href="#">Eventos</a></li>
+    <li><a href="#">Ubicaciones</a></li>
+    <li><a href="#">Contacto</a></li>
+  </ul>
+  <div class="movil__pie">
+    <a class="movil__sec" href="#">Servicio al cliente</a>
+    <span class="etiqueta">Contacto</span>
+    <a href="tel:24102000">2410-2000</a>
+    <a href="mailto:servicioalcliente@restauranteestancia.com" style="font-size:15px">servicioalcliente@restauranteestancia.com</a>
+  </div>
+</div>
+</body>
+</html>
