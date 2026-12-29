@@ -187,8 +187,10 @@ No usan valores directos. Las transparencias se hacen con `color-mix()` y no con
 
 **Decisión.** La página adopta los scrolls, animaciones y efectos de La Estancia, Bán-Tzu y StideGym. Se conservan paleta, tipografía, radios y ausencia de sombras.
 
-**Excepciones a `DESIGN.md`.** Se permiten capturas de proyectos reales en Proyectos y la escena 3D de Proceso, dibujada con capas planas.
+**Excepciones a `DESIGN.md`.** Se permite la escena 3D de Proceso, dibujada con capas planas.
 
 **Por qué.** Pedido del dueño del proyecto (29 dic 2026): la página de Koda debe mostrar lo que el estudio ya sabe hacer.
+
+**Sin sección Proyectos.** El dueño pidió quitar los sitios que aparecían (29 dic 2026). La página conserva los efectos, pero no muestra ni nombra a los clientes.
 
 **Reglas.** Solo `transform`, `opacity` y `clip-path` ligados al scroll; nunca se secuestra la rueda; todo efecto cuelga de `.con-movimiento`.

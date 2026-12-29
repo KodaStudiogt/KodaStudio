@@ -61,9 +61,9 @@
 .feature {
     display: grid;
     flex: 0 0 min(21rem, 78vw);
-    grid-template-rows: auto 1fr auto;
+    align-content: space-between;
     gap: 1rem;
-    min-height: 17rem;
+    min-height: 14rem;
     margin-right: 0.75rem;
     padding: 1.5rem;
     border: var(--border-dark);
@@ -79,13 +79,6 @@
 
 .feature__text {
     color: var(--ink-on-dark-muted);
-}
-
-.feature__origin {
-    padding-top: 1rem;
-    border-top: var(--border-dark);
-    color: var(--accent-on-dark);
-    font-size: 0.95rem;
 }
 
 .features__progress {

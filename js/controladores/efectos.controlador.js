@@ -9,7 +9,6 @@ import { iniciarVistaPortada } from "../vistas/portada.vista.js";
 import { iniciarVistaParticulas } from "../vistas/particulas.vista.js";
 import { iniciarVistaDesplazamiento } from "../vistas/desplazamiento.vista.js";
 import { iniciarVistaProceso } from "../vistas/proceso.vista.js";
-import { iniciarVistaGaleria } from "../vistas/galeria.vista.js";
 import { iniciarVistaPuntero } from "../vistas/puntero.vista.js";
 
 function intentar(efecto) {
@@ -19,6 +18,6 @@ function intentar(efecto) {
 export function iniciarEfectos() {
     [iniciarVistaPaneles, iniciarVistaCarrusel].forEach(intentar);
     if (!HAY_MOVIMIENTO) return;
-    [iniciarVistaPortada, iniciarVistaParticulas, iniciarVistaDesplazamiento, iniciarVistaProceso, iniciarVistaGaleria].forEach(intentar);
+    [iniciarVistaPortada, iniciarVistaParticulas, iniciarVistaDesplazamiento, iniciarVistaProceso].forEach(intentar);
     if (PUNTERO_FINO) intentar(iniciarVistaPuntero);
 }

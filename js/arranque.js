@@ -8,7 +8,7 @@
     var raiz = document.documentElement;
     if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     raiz.classList.add("con-movimiento");
-    // Las escenas fijas (proceso y proyectos) necesitan alto; en pantallas bajas van en lista.
+    // La escena fija de Proceso necesita alto; en pantallas bajas va en lista.
     // Se revisa al cargar y al girar el teléfono, no con cada cambio de la barra del navegador.
     var alto = window.matchMedia("(min-width: 60.01rem) and (min-height: 35rem), (max-width: 60rem) and (min-height: 38rem)");
     function revisarEscenas() { raiz.classList.toggle("con-escenas", alto.matches); }
