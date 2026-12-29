@@ -1,17 +1,17 @@
 # Graph Report - KodaStudio  (2026-12-29)
 
 ## Corpus Check
-- 286 files · ~240,595 words
+- 289 files · ~241,316 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 30 file(s) not represented in the graph (top: (none) 18, .woff2 10, .toml 1)
 
 ## Summary
-- 2424 nodes · 4382 edges · 170 communities (147 shown, 23 thin omitted)
+- 2426 nodes · 4383 edges · 161 communities (136 shown, 25 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 324 edges (avg confidence: 0.85)
 - Token cost: 634,000 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `777d6edb`
+- Built from commit: `660c0d63`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -80,12 +80,12 @@
 - Testing CORS Misconfiguration
 - run
 - rates-view.mjs
-- sign.mjs
+- look-assets.mjs
 - Finding Animation Opportunities
 - Workflow
 - Tracing
 - securing-serverless-functions/scripts/agent.py
-- style-picture.mjs
+- makeStudy
 - lettering-files.mjs
 - words-board.mjs
 - poster-engine.mjs
@@ -100,19 +100,18 @@
 - Browser Session Management
 - mount
 - button-board.mjs
-- lettering-ink.mjs
+- performing-security-headers-audit/scripts/agent.py
 - look-motion.mjs
 - Edge Function contact
 - Database data model (ER)
 - Working With Sonner
-- ruler
+- style-history.mjs
 - bench
 - Running Custom Playwright Code
 - selectores.js
 - desplazamiento.vista.js
 - performing-content-security-policy-bypass/scripts/agent.py
 - bench
-- render
 - playwright-cli/SKILL.md
 - Test generation (plan → generate → heal)
 - Researching UI
@@ -126,24 +125,19 @@
 - Video Recording
 - API Reference: Securing Serverless Functions
 - principal.js
-- workbench
-- isStill
 - Design Engineering
 - Pruebas de seguridad y en teléfonos
 - TasteFan
 - Taste Skill 2.6
-- signMaker
 - frame-sites.mjs
 - workbench
 - riveTools
-- edit
 - Component Building Principles
 - Advanced Mocking with run-code
 - API Reference: Testing CORS Misconfiguration
 - Ask Emil
 - look-task.mjs
 - run
-- expose
 - poster-source.mjs
 - Set up mobile agent testers
 - API Reference: Security Headers Audit
@@ -155,7 +149,6 @@
 - Gesture and Drag Interactions
 - Gitleaks Secret Scanning Templates
 - 3. Heal
-- buttonKit
 - CSS Transform Mastery
 - The Sonner Principles (Building Loved Components)
 - Spring Animations
@@ -163,9 +156,7 @@
 - Attaching to a Running Browser
 - 1. Planning
 - DR-09 No tocar JavaScript ni contratos data-js / name
-- look-report.mjs
 - routes
-- compare
 - Core Philosophy
 - Debugging Animations
 - Skills de diseño y pruebas de terceros
@@ -181,14 +172,13 @@
 - type/SKILL.md
 - workspace/SKILL.md
 - deadline.mjs
-- slice
 
 ## God Nodes (most connected - your core abstractions)
 1. `run()` - 28 edges
 2. `paintTools()` - 27 edges
 3. `reserve()` - 27 edges
-4. `writeNew()` - 24 edges
-5. `ensureDir()` - 24 edges
+4. `ensureDir()` - 24 edges
+5. `writeNew()` - 24 edges
 6. `bundle()` - 23 edges
 7. `editor()` - 22 edges
 8. `style()` - 21 edges
@@ -223,7 +213,7 @@
 - **Koda visual system (Shelby structure + Koda palette)** — claude_koda_palette_rule, documentacion_design_shelby_style, documentacion_estandar_css_variables, claude_band_classes [INFERRED 0.85]
 - **Koda Studio Logo Asset Family** — recursos_imagenes_logo_logo_kodastudio_embossed_logo_mockup, recursos_imagenes_logo_logo_kodastudio_mark_logo_mark, recursos_imagenes_logo_logo_kodastudio_wordmark_logo [INFERRED 0.95]
 
-## Communities (170 total, 23 thin omitted)
+## Communities (161 total, 25 thin omitted)
 
 ### Community 0 - "Landing page Koda Studio (index.html)"
 Cohesion: 0.15
@@ -242,8 +232,8 @@ Cohesion: 0.07
 Nodes (29): Convencion de commits (feat, fix, style, refactor, docs, test), Decisiones pendientes (despliegue, recepcion formulario, dominio, analitica, contenido), Estructura de carpetas recomendada, Estructura HTML semantica (#inicio, #esencia, #servicios, #contacto), Flujo Git main/develop/feature con Pull Requests, Formulario de contacto (validacion, envio, confirmacion accesible), Modelo servicios.js (VALID_SERVICES, SERVICE_LABELS), Modelo solicitud-contacto.js (payload, validacion, envio) (+21 more)
 
 ### Community 4 - "look.mjs"
-Cohesion: 0.17
-Nodes (21): openTab(), inspectPage(), move(), inspectType(), lightPattern(), overview(), positions(), sheet() (+13 more)
+Cohesion: 0.14
+Nodes (29): inspectPage(), move(), alike(), compareLayouts(), inspectType(), lightPattern(), opening(), overview() (+21 more)
 
 ### Community 5 - "Identidad visual y secciones"
 Cohesion: 0.17
@@ -266,7 +256,7 @@ Cohesion: 0.13
 Nodes (18): Sprint 1 - Identidad visual y acabado, T-12 Medallon tactil e isotipo vectorial SVG, Sistema de bandas a sangre (band--dark/plum/light/light-alt), CH-004 Logotipo oficial en la interfaz, CH-011 Rediseño con DESIGN.md, sección Proyectos y móvil, Sección #proyectos con casos de ejemplo, Dirección de Arte y Design Tokens, Sección Nuestra Esencia (#esencia) (+10 more)
 
 ### Community 10 - "Edge Function contact (código)"
-Cohesion: 0.20
+Cohesion: 0.18
 Nodes (5): kc_devOrigins, kc_htmlEntities, kc_jsonHeaders, kc_prodOrigins, kc_services
 
 ### Community 11 - "Configuración Vercel"
@@ -307,23 +297,23 @@ Nodes (57): Animation Performance, Hard Rules, Initial Response, Operating Postu
 
 ### Community 29 - "story.mjs"
 Cohesion: 0.06
-Nodes (56): carryScript(), code, mountCarry(), extent(), measure(), onScroll(), render(), request() (+48 more)
+Nodes (57): directions, carryScript(), code, mountCarry(), extent(), measure(), onScroll(), render() (+49 more)
 
 ### Community 30 - "sign-board.mjs"
-Cohesion: 0.25
-Nodes (9): signProfile(), setProfile(), shape(), rulerCSS, rulerHTML, signTools(), color(), design() (+1 more)
+Cohesion: 0.08
+Nodes (42): signBoard(), workbench(), breaks(), measure(), render(), reset(), signMaker(), accent() (+34 more)
 
 ### Community 31 - "light-source.mjs"
 Cohesion: 0.09
 Nodes (34): focusPoint(), forms, paint(), reserve(), shading(), surfaceCSS(), swatches(), arrival() (+26 more)
 
 ### Community 32 - "style.mjs"
-Cohesion: 0.11
-Nodes (36): intent(), colorChoices(), guide(), lane(), actions, assemble(), byId(), compatible() (+28 more)
+Cohesion: 0.10
+Nodes (41): scene(), colorChoices(), canPlace(), guide(), index, lane(), menus, positions (+33 more)
 
 ### Community 33 - "direct.mjs"
 Cohesion: 0.08
-Nodes (33): allocations, alternate(), crops, dimension(), direct(), directions, evidence, exhibition() (+25 more)
+Nodes (35): allocations, alternate(), crops, dimension(), direct(), evidence, exhibition(), exhibits (+27 more)
 
 ### Community 34 - "Cookies"
 Cohesion: 0.06
@@ -350,8 +340,8 @@ Cohesion: 0.06
 Nodes (29): Collections, Emails, URLs, identifiers, Environment, Images and media, Labels, titles, and copy from data, Numbers and money, People and names, States (+21 more)
 
 ### Community 40 - "poster.mjs"
-Cohesion: 0.19
-Nodes (24): readDrawing(), forms, pathOrder(), mountTastePoster(), posterCSS(), press(), printHTML(), webPrint() (+16 more)
+Cohesion: 0.20
+Nodes (23): readDrawing(), signature(), forms, mountTastePoster(), posterCSS(), press(), printHTML(), webPrint() (+15 more)
 
 ### Community 41 - "Browser Automation with playwright-cli"
 Cohesion: 0.07
@@ -366,8 +356,8 @@ Cohesion: 0.09
 Nodes (25): name, runs-on, steps, GITLEAKS_SHA256, GITLEAKS_VERSION, jobs, cabeceras, secretos (+17 more)
 
 ### Community 45 - "frame-engine.mjs"
-Cohesion: 0.12
-Nodes (22): actionCSS(), adorned, needsSpan, current, deskBase, deskFrames, deskParts, deskSpace (+14 more)
+Cohesion: 0.14
+Nodes (18): actionCSS(), adorned, buttonCSS, needsSpan, current, deskBase, deskFrames, deskParts (+10 more)
 
 ### Community 46 - "mascot-rig.mjs"
 Cohesion: 0.30
@@ -378,20 +368,20 @@ Cohesion: 0.08
 Nodes (22): 1. Purpose & frequency, 2. Easing & duration, 3. Physicality & origin, 4. Interruptibility, 5. Performance, 6. Accessibility, 7. Cohesion & tokens, 8. Missed opportunities (+14 more)
 
 ### Community 48 - "browser.mjs"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (17): CALL_MS, CPU_GL, findBrowser(), HEADLESS, removeDir(), secs(), startChrome(), killTree() (+9 more)
 
 ### Community 49 - "files.mjs"
-Cohesion: 0.05
-Nodes (63): png(), run(), run(), anchorOf(), anchors(), checkTarget(), copyFile(), ensureDir() (+55 more)
+Cohesion: 0.14
+Nodes (24): png(), run(), run(), anchorOf(), anchors(), checkTarget(), copyFile(), ensureDir() (+16 more)
 
 ### Community 50 - "help.mjs"
-Cohesion: 0.25
-Nodes (13): paintBoard(), colorCSS(), paintTools(), collect(), ink(), lab(), palette(), keys (+5 more)
+Cohesion: 0.17
+Nodes (21): paintBoard(), run(), local(), makeChips(), pick(), setImage(), update(), colorCSS() (+13 more)
 
 ### Community 51 - "mascot.mjs"
-Cohesion: 0.27
-Nodes (18): mountName(), script(), checkArt(), check(), layer(), rig(), contour, project (+10 more)
+Cohesion: 0.29
+Nodes (16): mountName(), script(), checkArt(), check(), layer(), rig(), contour, project (+8 more)
 
 ### Community 52 - "testing-cors-misconfiguration/scripts/agent.py"
 Cohesion: 0.14
@@ -406,32 +396,32 @@ Cohesion: 0.09
 Nodes (21): 10. Gesture design details (the "feel" checklist), 11. Frame-level smoothness, 12. Materials & depth — translucency conveys hierarchy, 13. Multimodal feedback — motion + sound + haptics, 14. Reduced motion & accessibility, 15. Typography — optical sizing, tracking, leading, 16. Design foundations — the eight principles, 17. Process (+13 more)
 
 ### Community 55 - "implementing-secret-scanning-with-gitleaks/scripts/agent.py"
-Cohesion: 0.13
-Nodes (6): find_gitleaks_binary(), format_summary(), main(), parse_findings(), run_detect(), run_protect()
+Cohesion: 0.22
+Nodes (6): format_summary(), main(), parse_findings(), run_detect(), run_protect(), run_gitleaks()
 
 ### Community 56 - "The Fixes"
 Cohesion: 0.09
 Nodes (21): 10. Status bar color doesn't match, 11. Right in Chrome, wrong on phone, 1. Hover state stuck after tap, 2. Gray/blue flash on tap, 3. Layout has the wrong height, 4. Page zooms into the input, 5. Tap feels laggy, 6. Pull-to-refresh hijacks scroll (+13 more)
 
 ### Community 57 - "operate"
-Cohesion: 0.16
-Nodes (16): aperture(), between(), cut(), envelope(), matte(), measure(), pixels(), smooth() (+8 more)
+Cohesion: 0.13
+Nodes (22): run(), settings(), aperture(), between(), cut(), envelope(), matte(), measure() (+14 more)
 
 ### Community 58 - "Prototyping Variants"
 Cohesion: 0.10
 Nodes (19): Behavior contract, Markup, Reference wiring, Rules, Styles, The Picker, Hard Rules, Initial Response (+11 more)
 
 ### Community 59 - "process.py"
-Cohesion: 0.16
-Nodes (9): classify_findings(), generate_report(), load_baseline(), main(), parse_findings(), redact_secret(), run_gitleaks(), ScanResult (+1 more)
+Cohesion: 0.18
+Nodes (8): classify_findings(), generate_report(), load_baseline(), main(), parse_findings(), redact_secret(), ScanResult, SecretFinding
 
 ### Community 60 - "Glossary"
 Cohesion: 0.11
 Nodes (18): Animation Vocabulary, Easing — how speed changes over an animation, Entrances & Exits — how elements appear and disappear, Examples, Feedback & Interaction — responding to the user's actions, Glossary, Initial Response, Instructions (+10 more)
 
 ### Community 61 - "reserve"
-Cohesion: 0.16
-Nodes (10): writeNew(), startFrames(), argv, board(), card(), contact(), sheet(), save() (+2 more)
+Cohesion: 0.18
+Nodes (12): writeNew(), startFrames(), board(), card(), compare(), next(), show(), contact() (+4 more)
 
 ### Community 62 - "serve.mjs"
 Cohesion: 0.19
@@ -446,16 +436,16 @@ Cohesion: 0.11
 Nodes (18): Common Scenarios, Key Concepts, Output Format, Prerequisites, Scenario 1: Full Origin Reflection, Scenario 2: Null Origin Allowed, Scenario 3: Subdomain Wildcard Trust, Scenario 4: Regex Bypass on Origin Validation (+10 more)
 
 ### Community 65 - "run"
-Cohesion: 0.22
-Nodes (15): run(), choose(), enable(), layers(), load(), marker(), paintPose(), rebuild() (+7 more)
+Cohesion: 0.20
+Nodes (16): run(), append(), choose(), enable(), layers(), load(), marker(), paintPose() (+8 more)
 
 ### Community 66 - "rates-view.mjs"
-Cohesion: 0.20
+Cohesion: 0.18
 Nodes (13): ratesCSS, checkRates(), rates(), compare(), percent(), period(), preview(), select() (+5 more)
 
-### Community 67 - "sign.mjs"
-Cohesion: 0.27
-Nodes (12): buttonCSS, signBoard(), alphabet(), signMotion(), animate(), line(), move(), stop() (+4 more)
+### Community 67 - "look-assets.mjs"
+Cohesion: 0.15
+Nodes (16): wait(), draw(), drawFilm(), sample(), filmTypes, fontTypes, init(), labelFor() (+8 more)
 
 ### Community 68 - "Finding Animation Opportunities"
 Cohesion: 0.12
@@ -473,17 +463,17 @@ Nodes (16): 1. Start Tracing Before the Problem, 2. Clean Up Old Traces, Analyzi
 Cohesion: 0.26
 Nodes (7): check_env_variables(), check_function_urls(), check_reserved_concurrency(), check_shared_roles(), full_audit(), list_functions(), main()
 
-### Community 72 - "style-picture.mjs"
+### Community 72 - "makeStudy"
 Cohesion: 0.23
-Nodes (12): run(), settings(), options(), expose(), plateCSS, plateFiles(), editor(), data() (+4 more)
+Nodes (15): makeStudy(), arrange(), check(), colorAt(), crops(), group(), letter(), mask() (+7 more)
 
 ### Community 73 - "lettering-files.mjs"
 Cohesion: 0.22
-Nodes (13): designs, displayFace(), displays, extra, fontFiles(), heading(), typeCSS(), validate() (+5 more)
+Nodes (13): options(), designs, displayFace(), displays, fontFiles(), heading(), typeCSS(), validate() (+5 more)
 
 ### Community 74 - "words-board.mjs"
-Cohesion: 0.33
-Nodes (8): proofShapes(), proofBoard(), checkWords(), makeProof, openingWords(), widths, proofStarts(), readWords()
+Cohesion: 0.05
+Nodes (53): workbench(), announce(), fill(), pose(), render(), seek(), size(), stop() (+45 more)
 
 ### Community 75 - "poster-engine.mjs"
 Cohesion: 0.29
@@ -530,12 +520,8 @@ Cohesion: 0.21
 Nodes (9): mount(), center(), choose(), frame(), paint(), pose(), size(), still() (+1 more)
 
 ### Community 86 - "button-board.mjs"
-Cohesion: 0.19
-Nodes (12): press(), actionPress(), pressBoard(), buttonFit(), buttonNames, proofAction(), purpose(), inkPress() (+4 more)
-
-### Community 87 - "lettering-ink.mjs"
-Cohesion: 0.18
-Nodes (7): leading(), proofScript(), phrase(), cost(), side(), active(), stack()
+Cohesion: 0.15
+Nodes (14): press(), actionPress(), pressBoard(), buttonFit(), inkPress(), buttonKit(), buttonCSS(), state() (+6 more)
 
 ### Community 88 - "look-motion.mjs"
 Cohesion: 0.23
@@ -553,9 +539,9 @@ Nodes (13): Database data model (ER), kc_clients, kc_contact_request_services, k
 Cohesion: 0.15
 Nodes (11): Functions, Sonner API Reference, `toast()` options, `<Toaster />`, Initial Response, Picking the right call, Recipes, Setup (+3 more)
 
-### Community 92 - "ruler"
-Cohesion: 0.29
-Nodes (9): workbench(), breaks(), measure(), render(), reset(), ruler(), draw(), refresh() (+1 more)
+### Community 92 - "style-history.mjs"
+Cohesion: 0.42
+Nodes (7): lockDir(), format(), fresh(), load(), sleep(), stat(), withHistory()
 
 ### Community 93 - "bench"
 Cohesion: 0.32
@@ -580,10 +566,6 @@ Nodes (5): analyze_csp(), fetch_csp(), format_summary(), main(), parse_csp()
 ### Community 98 - "bench"
 Cohesion: 0.33
 Nodes (12): bench(), changeZoom(), colors(), crop(), download(), fit(), lock(), place() (+4 more)
-
-### Community 99 - "render"
-Cohesion: 0.30
-Nodes (9): render(), fitTight(), horizontal(), inspect(), openRow(), review(), separate(), solve() (+1 more)
 
 ### Community 100 - "playwright-cli/SKILL.md"
 Cohesion: 0.21
@@ -614,8 +596,8 @@ Cohesion: 0.24
 Nodes (7): CH-000 Línea base heredada, CH-001 Alineación con la especificación y el estándar, Sección de Contacto y Consultoría (#contacto), Validación y Feedback Inline sin alert(), Scroll Reveal con IntersectionObserver, Selector Multi-opción de Servicios (Set + input hidden), Mandatory data-js attributes
 
 ### Community 107 - "ink.mjs"
-Cohesion: 0.42
-Nodes (6): run(), inkBoard(), inkSource(), binary(), files(), options()
+Cohesion: 0.27
+Nodes (11): run(), openTab(), inkBoard(), inkSource(), binary(), files(), options(), data() (+3 more)
 
 ### Community 108 - "Gitleaks Rule Configuration Deep Dive"
 Cohesion: 0.20
@@ -637,14 +619,6 @@ Nodes (9): API Reference: Securing Serverless Functions, boto3 IAM Client (Role 
 Cohesion: 0.31
 Nodes (4): iniciarNavegacion(), iniciarPieDePagina(), iniciarVistaNavegacion(), iniciarVistaPieDePagina()
 
-### Community 113 - "workbench"
-Cohesion: 0.47
-Nodes (9): workbench(), announce(), fill(), pose(), render(), seek(), size(), stop() (+1 more)
-
-### Community 114 - "isStill"
-Cohesion: 0.39
-Nodes (8): run(), local(), makeChips(), pick(), setImage(), update(), isStill(), preview()
-
 ### Community 115 - "Design Engineering"
 Cohesion: 0.22
 Nodes (8): Accessibility, Design Engineering, Initial Response, prefers-reduced-motion, Review Checklist, Review Format, Stagger Animations, Touch device hover states
@@ -657,10 +631,6 @@ Nodes (8): Cómo repetirlas, Edge Function `contact` (local, `deno run`), Hallaz
 Cohesion: 0.25
 Nodes (6): Help them act, Taste Copywriting, Build, Direction, Finish, Taste Skill 2.6
 
-### Community 119 - "signMaker"
-Cohesion: 0.36
-Nodes (10): signMaker(), accent(), contour(), edges(), face(), art(), glyph(), plan() (+2 more)
-
 ### Community 120 - "frame-sites.mjs"
 Cohesion: 0.25
 Nodes (5): anchors, quiet, scenes, siteFrames, strong
@@ -672,10 +642,6 @@ Nodes (8): workbench(), describe(), edit(), fill(), pending(), render(), show(),
 ### Community 122 - "riveTools"
 Cohesion: 0.46
 Nodes (8): riveTools(), artwork(), contour(), listeners(), model(), project(), stateMachine(), timeline()
-
-### Community 123 - "edit"
-Cohesion: 0.46
-Nodes (8): edit(), apply(), clearSaved(), look(), place(), populate(), save(), show()
 
 ### Community 124 - "Component Building Principles"
 Cohesion: 0.25
@@ -694,16 +660,12 @@ Cohesion: 0.29
 Nodes (6): Ask Emil, Common situations, References underneath, Standalone, The main flow: idea → ship, Upkeep: a codebase that already exists
 
 ### Community 128 - "look-task.mjs"
-Cohesion: 0.33
-Nodes (8): keys, locate(), pointer(), press(), readTask(), rest(), tryTask(), options()
+Cohesion: 0.48
+Nodes (6): keys, locate(), pointer(), press(), rest(), tryTask()
 
 ### Community 129 - "run"
 Cohesion: 0.52
 Nodes (6): run(), availability(), palette(), render(), reset(), update()
-
-### Community 130 - "expose"
-Cohesion: 0.48
-Nodes (7): expose(), analyze(), assist(), choose(), light(), project(), sample()
 
 ### Community 131 - "poster-source.mjs"
 Cohesion: 0.62
@@ -749,10 +711,6 @@ Nodes (5): GitHub Actions Workflow, Gitleaks Secret Scanning Templates, Incident
 Cohesion: 0.33
 Nodes (6): 3.1 Find failing tests, 3.2 Debug one failure, 3.3 Apply the fix, 3.4 Reconcile with the spec, 3.5 Iteration and giving up, 3. Heal
 
-### Community 142 - "buttonKit"
-Cohesion: 0.60
-Nodes (4): buttonKit(), buttonCSS(), state(), rule()
-
 ### Community 143 - "CSS Transform Mastery"
 Cohesion: 0.40
 Nodes (5): 3D transforms for depth, CSS Transform Mastery, scale() scales children too, transform-origin, translateY with percentages
@@ -781,14 +739,6 @@ Nodes (5): 1.1 Prerequisite: workspace, 1.2 Prerequisite: seed test, 1.3 Explore
 Cohesion: 0.40
 Nodes (3): Contrato de campos del formulario (client_name, client_email, selected_services, project_message, kc_website_hp), Mapa de propiedad de archivos (D / A / compartido), Contratos respetados (data-js, name, CSP vercel.json)
 
-### Community 150 - "look-report.mjs"
-Cohesion: 0.54
-Nodes (7): alike(), compareLayouts(), opening(), quietHolds(), similar(), responsiveOpening(), sameLight()
-
-### Community 152 - "compare"
-Cohesion: 0.67
-Nodes (3): compare(), next(), show()
-
 ### Community 153 - "Core Philosophy"
 Cohesion: 0.50
 Nodes (4): Beauty is leverage, Core Philosophy, Taste is trained, not innate, Unseen details compound
@@ -806,12 +756,8 @@ Cohesion: 0.50
 Nodes (3): Fuera de alcance, Misión: probar la página de Koda Studio como un cliente nuevo, Qué revisar
 
 ### Community 168 - "deadline.mjs"
-Cohesion: 0.48
+Cohesion: 0.39
 Nodes (5): alive(), deadline(), mins(), piped(), say()
-
-### Community 169 - "slice"
-Cohesion: 1.00
-Nodes (3): path(), sample(), slice()
 
 ## Ambiguous Edges - Review These
 - `Radius and shadow tokens (--radius-card 24px, --shadow-card...)` → `Border radius (4px / 10px, never above 12px)`  [AMBIGUOUS]
@@ -821,22 +767,22 @@ Nodes (3): path(), sample(), slice()
 
 ## Knowledge Gaps
 - **54 isolated node(s):** `Sección #esencia (Nosotros)`, `Pie de página #footer`, `Sección #servicios`, `Cinta de servicios (ticker)`, `graphify skill trigger (/graphify)` (+49 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1069 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **23 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1071 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **25 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `expose()` connect `expose` to `words-board.mjs`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+- **Why does `bundle()` connect `poster.mjs` to `cast-source.mjs`, `story.mjs`, `sign-board.mjs`, `mascot.mjs`, `run`, `words-board.mjs`, `button-board.mjs`, `bench`, `bench`, `ink.mjs`?**
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `run()` (e.g. with `marker()` and `studio()`) actually correct?**
   _`run()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Sección #esencia (Nosotros)`, `Pie de página #footer`, `Sección #servicios` to the rest of the system?**
   _54 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Bitácora de cambios — Koda Studio` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
-- **Why does `bundle()` connect `poster.mjs` to `cast-source.mjs`, `story.mjs`, `sign-board.mjs`, `mascot.mjs`, `run`, `button-board.mjs`, `ruler`, `bench`, `bench`, `ink.mjs`, `workbench`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Are the 4 inferred relationships involving `paintTools()` (e.g. with `collect()` and `ink()`) actually correct?**
+  _`paintTools()` has 4 INFERRED edges - model-reasoned connections that need verification._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

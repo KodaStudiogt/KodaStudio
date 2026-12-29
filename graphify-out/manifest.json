@@ -180,9 +180,9 @@
     "semantic_hash": "1169cac61f67a0ef19e485eca9f5dbc1"
   },
   "supabase/functions/contact/index.ts": {
-    "mtime": 1798511436.2893538,
-    "seen": 1798512152.411874,
-    "ast_hash": "63df1aeca6c0ca1eadc36036ed650672",
+    "mtime": 1798529521.6077511,
+    "seen": 1798529534.6466434,
+    "ast_hash": "0f63d40878d3e7d4a4d23cf939d40cc5",
     "semantic_hash": ""
   },
   "supabase/migrations/20261120000000_core_schema.sql": {
@@ -228,10 +228,10 @@
     "semantic_hash": ""
   },
   "base-de-datos/README.md": {
-    "mtime": 1798511436.2753325,
-    "seen": 1798512152.4121785,
-    "ast_hash": "592e09e3f9f38d0fcbb9e100bfe2635c",
-    "semantic_hash": "592e09e3f9f38d0fcbb9e100bfe2635c"
+    "mtime": 1798529521.6077511,
+    "seen": 1798529534.6494665,
+    "ast_hash": "0784954e9d8b02e8e839b747e4bdd3ae",
+    "semantic_hash": ""
   },
   "documentacion/DESIGN.md": {
     "mtime": 1798511436.2761936,
@@ -252,9 +252,9 @@
     "semantic_hash": "74e43735699b26b2911048391fce3d2a"
   },
   "documentacion/changelog.md": {
-    "mtime": 1798516070.451093,
-    "seen": 1798516105.1094928,
-    "ast_hash": "ffb950efd5723dcb76deaaae998c68b6",
+    "mtime": 1798529530.8315349,
+    "seen": 1798529534.6495402,
+    "ast_hash": "d8d4c1fb2eb26ab6972adbf647fa461e",
     "semantic_hash": ""
   },
   "documentacion/decisiones-de-d.md": {
@@ -1881,6 +1881,12 @@
     "mtime": 1798511436.2833767,
     "seen": 1798512152.412239,
     "ast_hash": "423c499e78890569d2ab7e0b1f84adce",
+    "semantic_hash": ""
+  },
+  "supabase/functions/contact-form/index.ts": {
+    "mtime": 1798529521.6077511,
+    "seen": 1798529534.6466396,
+    "ast_hash": "948aa93f1b78a39ba847602d028451b3",
     "semantic_hash": ""
   }
 }
