@@ -22,6 +22,10 @@ erDiagram
 
 El esquema central está en `supabase/migrations/20261120000000_core_schema.sql` y usa Postgres estándar, más `pgcrypto` para UUID. La migración `20261120000100_supabase_security.sql` solo corresponde a Supabase: habilita RLS sin políticas públicas y concede RPC al rol de servicio. Omitirla en otro proveedor y aplicar allí los permisos apropiados.
 
+## Seguridad del proyecto compartido
+
+El proyecto de Supabase también aloja tablas de otros sitios (`bt_` de Bán-Tzu, `kly_`). Desde `20261229000100_supabase_permisos_por_defecto.sql` una tabla o función nueva de `public` **nace cerrada** para `anon` y `authenticated`: la migración que la crea debe activar RLS, escribir sus políticas y dar los `grant` que necesite. Las tablas `kc_*` solo las usa la función `contact` con el rol de servicio.
+
 ## Preparar para futuros proyectos
 
 Agrega servicios al catálogo sin cambiar el contrato de solicitudes. Cada solicitud puede originar cero o varios proyectos; cada proyecto puede combinar servicios. Los datos personales del cliente viven una sola vez en `kc_clients`, mientras que cada contacto conserva su propio mensaje y estado. Conserva los nombres `kc_*` de tablas y funciones para evitar colisiones con otros módulos.
