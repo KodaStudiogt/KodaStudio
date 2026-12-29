@@ -37,6 +37,15 @@ const kc_htmlEntities: Record<string, string> = {
 };
 const kc_escapeHtml = (value: string) => value.replace(/[&<>"']/g, (kc_char) => kc_htmlEntities[kc_char] ?? kc_char);
 
+const kc_hmac = async (secret: string, value: string) => {
+  const kc_encoder = new TextEncoder();
+  const kc_cryptoKey = await crypto.subtle.importKey("raw", kc_encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const kc_bytes = new Uint8Array(await crypto.subtle.sign("HMAC", kc_cryptoKey, kc_encoder.encode(value)));
+  return Array.from(kc_bytes, (kc_byte) => kc_byte.toString(16).padStart(2, "0")).join("");
+};
+// Tope de todo el sitio cada 10 minutos: la IP llega en una cabecera y no basta como único freno.
+const kc_globalLimit = 30;
+
 Deno.serve(async (request) => {
   const kc_origin = request.headers.get("origin") ?? "";
   const kc_allowedOrigins = [
@@ -95,25 +104,33 @@ Deno.serve(async (request) => {
   if (Object.keys(kc_fields).length) return kc_reply(400, { ok: false, error: "validation", fields: kc_fields }, kc_origin, kc_isAllowed);
 
   const kc_forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  const kc_salt = Deno.env.get("IP_HASH_SALT") ?? "";
-  // Sin sal, el hash de la IP se puede revertir probando direcciones: se avisa en los registros.
-  if (kc_salt.length < 16) console.warn("IP_HASH_SALT falta o es corto; configúralo con supabase secrets set.");
-  const kc_hashBytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${kc_forwarded}${kc_salt}`));
-  const kc_ipHash = Array.from(new Uint8Array(kc_hashBytes), (kc_byte) => kc_byte.toString(16).padStart(2, "0")).join("");
   const kc_url = Deno.env.get("SUPABASE_URL");
   const kc_key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!kc_url || !kc_key) {
     console.error("Falta configuración de Supabase.");
     return kc_reply(500, { ok: false, error: "server" }, kc_origin, kc_isAllowed);
   }
+  // Huella HMAC de la IP. Si IP_HASH_SALT falta o es corta se usa la clave de servicio como secreto,
+  // para que la huella nunca se pueda revertir probando direcciones.
+  const kc_salt = Deno.env.get("IP_HASH_SALT") ?? "";
+  const kc_ipHash = await kc_hmac(kc_salt.length >= 32 ? kc_salt : `ip-hash:${kc_key}`, kc_forwarded);
   const kc_supabase = createClient(kc_url, kc_key, { auth: { persistSession: false, autoRefreshToken: false } });
   const kc_limit = Number(Deno.env.get("RATE_LIMIT_MAX") ?? "5");
   const { data: kc_count, error: kc_limitError } = await kc_supabase.rpc("kc_count_recent_requests", { p_ip_hash: kc_ipHash, p_window: "10 minutes" });
   if (kc_limitError) {
-    console.error("Error de límite de solicitudes:", kc_limitError);
+    console.error("Error de límite de solicitudes:", kc_limitError.code);
     return kc_reply(500, { ok: false, error: "server" }, kc_origin, kc_isAllowed);
   }
   if (Number(kc_count) >= (Number.isFinite(kc_limit) && kc_limit > 0 ? kc_limit : 5)) return kc_reply(429, { ok: false, error: "rate_limit" }, kc_origin, kc_isAllowed);
+
+  const { count: kc_total, error: kc_totalError } = await kc_supabase.from("kc_contact_requests")
+    .select("id", { count: "exact", head: true })
+    .gte("created_at", new Date(Date.now() - 10 * 60 * 1000).toISOString());
+  if (kc_totalError) {
+    console.error("Error de límite global:", kc_totalError.code);
+    return kc_reply(500, { ok: false, error: "server" }, kc_origin, kc_isAllowed);
+  }
+  if ((kc_total ?? 0) >= kc_globalLimit) return kc_reply(429, { ok: false, error: "rate_limit" }, kc_origin, kc_isAllowed);
 
   const { data: kc_requestId, error: kc_submitError } = await kc_supabase.rpc("kc_submit_contact_request", {
     p_full_name: kc_name,
@@ -124,7 +141,8 @@ Deno.serve(async (request) => {
     p_user_agent: (request.headers.get("user-agent") ?? "").slice(0, 400),
   });
   if (kc_submitError || !kc_requestId) {
-    console.error("Error al guardar solicitud:", kc_submitError);
+    // Solo el código: el detalle de Postgres puede traer nombre, correo y mensaje.
+    console.error("Error al guardar solicitud:", kc_submitError?.code);
     return kc_reply(500, { ok: false, error: "server" }, kc_origin, kc_isAllowed);
   }
 
@@ -166,15 +184,16 @@ Deno.serve(async (request) => {
       clearTimeout(kc_emailTimeout);
     }
     if (!kc_emailResponse.ok) {
-      const kc_errorText = (await kc_emailResponse.text()).slice(0, 1000);
-      console.error("Resend rechazó el correo:", kc_emailResponse.status, kc_errorText);
+      // El cuerpo de Resend puede repetir direcciones: solo se registra el estado.
+      await kc_emailResponse.body?.cancel();
+      console.error("Resend rechazó el correo:", kc_emailResponse.status);
       await kc_supabase.from("kc_contact_requests").update({ email_error: `Resend HTTP ${kc_emailResponse.status}` }).eq("id", kc_requestId);
       return kc_reply(502, { ok: false, error: "email_delivery", id: kc_requestId }, kc_origin, kc_isAllowed);
     } else {
       await kc_supabase.from("kc_contact_requests").update({ email_sent_at: new Date().toISOString(), email_error: null }).eq("id", kc_requestId);
     }
   } catch (kc_error) {
-    console.error("No se pudo enviar el correo:", kc_error);
+    console.error("No se pudo enviar el correo:", kc_error instanceof Error ? kc_error.name : "desconocido");
     await kc_supabase.from("kc_contact_requests").update({ email_error: "Error de conexión con Resend" }).eq("id", kc_requestId);
     return kc_reply(502, { ok: false, error: "email_delivery", id: kc_requestId }, kc_origin, kc_isAllowed);
   }

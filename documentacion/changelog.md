@@ -14,6 +14,7 @@
 
 | ID | Fecha | Tipo | Resumen | Ref. |
 | --- | --- | --- | --- | --- |
+| CH-015 | 2026-12-29 | `fix` | Auditoría de seguridad: función `contact`, permisos de la base y función `contact-form` retirada | Rama `claude/project-thread-y64e89` |
 | CH-013 | 2026-12-12 | `feat` + `docs` | Política de privacidad y cookies (`privacidad.html`), aviso en el formulario y aviso de cookies | Rama `claude/eloquent-feynman-jwovjw` |
 | CH-012 | 2026-11-29 | `docs` + `chore` | Grafo de conocimiento con graphify y enlaces formulario → datos en la especificación | PR #29 (`af6714c`, `d7370e3`…) |
 | CH-011 | 2026-11-23 | `design` | Rediseño estilo `DESIGN.md` con paleta Koda, sección Proyectos y móvil | Rama `diseno_actualizado` (`195d2f7`…) |
@@ -28,6 +29,15 @@
 | CH-002 | 2026-11-19 | `docs` | Estado consolidado: bitácora, plan, backlog y decisiones actualizados | Solo documentación |
 | CH-001 | 2026-11-19 | `refactor` | Alineación con la especificación editorial y el estándar anti-conflictos | `c0bd569` |
 | CH-000 | 2026-11-19 | `feat` | Andamio inicial: estructura de carpetas y módulos vacíos | `f114d9c` |
+
+---
+
+## CH-015 · Auditoría de seguridad
+
+- **Tipo:** `fix`. Sin cambios visuales. (CH-014 es la página nueva, en su propia rama.)
+- **Función `contact`:** huella de IP con HMAC que nunca queda sin secreto, tope global de 30 solicitudes cada 10 minutos además del tope por IP, y registros sin datos personales.
+- **Base de datos:** el nombre enviado se guarda en la solicitud y ya no cambia el del cliente; los objetos nuevos de `public` nacen cerrados para `anon` y `authenticated`.
+- **`contact-form`:** función anterior a `contact`, aceptaba cualquier origen y escribía en una tabla que ya no existe. Responde 410.
 
 ---
 
