@@ -16,6 +16,7 @@ const kc_devOrigins = [
 const kc_prodOrigins = [
   "https://koda-studio-ivory.vercel.app",   // Proyecto Vercel oficial (koda-studio)
   "https://kodastudio-web.vercel.app",      // Proyecto anterior, se mantiene por compatibilidad
+  "https://kodastudiogt.vercel.app",        // Misma página, publicada por el equipo koda-studio2
 ];
 const kc_jsonHeaders = {
   "Content-Type": "application/json; charset=utf-8",

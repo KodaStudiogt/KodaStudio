@@ -35,7 +35,7 @@
 ## CH-015 · Auditoría de seguridad
 
 - **Tipo:** `fix`. Sin cambios visuales. (CH-014 es la página nueva, en su propia rama.)
-- **Función `contact`:** huella de IP con HMAC que nunca queda sin secreto, tope global de 30 solicitudes cada 10 minutos además del tope por IP, y registros sin datos personales.
+- **Función `contact`:** huella de IP con HMAC que nunca queda sin secreto, tope global de 30 solicitudes cada 10 minutos además del tope por IP, y registros sin datos personales. Se permite `kodastudiogt.vercel.app`, que publica la misma página y recibía 403 al enviar el formulario.
 - **Base de datos:** el nombre enviado se guarda en la solicitud y ya no cambia el del cliente; los objetos nuevos de `public` nacen cerrados para `anon` y `authenticated`.
 - **`contact-form`:** función anterior a `contact`, aceptaba cualquier origen y escribía en una tabla que ya no existe. Responde 410.
 
