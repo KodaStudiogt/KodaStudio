@@ -1,7 +1,7 @@
 # Bitácora de cambios — Koda Studio
 
 > Registro cronológico de lo que se ha hecho en el proyecto. **Se actualiza en cada entrega**, no solo en los hitos.
-> **Última actualización:** 2026-12-12. Política de privacidad y cookies, aviso legal en el formulario y aviso de cookies (CH-013, rama `claude/eloquent-feynman-jwovjw`).
+> **Última actualización:** 2026-12-29. Efectos y scrolls tomados de La Estancia, Bán-Tzu y StideGym, y proyectos reales (CH-014, rama `claude/project-thread-uucf9p`).
 
 ## Convención
 
@@ -14,6 +14,7 @@
 
 | ID | Fecha | Tipo | Resumen | Ref. |
 | --- | --- | --- | --- | --- |
+| CH-014 | 2026-12-29 | `design` + `feat` | Scrolls, animaciones y efectos de los sitios de clientes; proyectos reales en lugar de los de ejemplo | Rama `claude/project-thread-uucf9p` |
 | CH-013 | 2026-12-12 | `feat` + `docs` | Política de privacidad y cookies (`privacidad.html`), aviso en el formulario y aviso de cookies | Rama `claude/eloquent-feynman-jwovjw` |
 | CH-012 | 2026-11-29 | `docs` + `chore` | Grafo de conocimiento con graphify y enlaces formulario → datos en la especificación | PR #29 (`af6714c`, `d7370e3`…) |
 | CH-011 | 2026-11-23 | `design` | Rediseño estilo `DESIGN.md` con paleta Koda, sección Proyectos y móvil | Rama `diseno_actualizado` (`195d2f7`…) |
@@ -28,6 +29,33 @@
 | CH-002 | 2026-11-19 | `docs` | Estado consolidado: bitácora, plan, backlog y decisiones actualizados | Solo documentación |
 | CH-001 | 2026-11-19 | `refactor` | Alineación con la especificación editorial y el estándar anti-conflictos | `c0bd569` |
 | CH-000 | 2026-11-19 | `feat` | Andamio inicial: estructura de carpetas y módulos vacíos | `f114d9c` |
+
+---
+
+## CH-014 · Efectos de los sitios de clientes y proyectos reales
+
+- **Tipo:** `design` + `feat`. Decisión: DR-12.
+- **Alcance:**
+
+| Efecto | Referencia | Dónde |
+| --- | --- | --- |
+| Pantalla de entrada con contador y cortina (una vez por visita) | Bán-Tzu, La Estancia | `portada.vista.js` |
+| Titular por letras, retícula y parallax | Bán-Tzu | Portada |
+| Símbolos que flotan con el scroll y se apartan del puntero | Aserrín de Bán-Tzu, brasas de La Estancia | `particulas.vista.js` |
+| Cinta que acelera, barra de progreso, menú que se esconde al bajar | La Estancia | `desplazamiento.vista.js`, `navegacion.vista.js` |
+| Palabras que se encienden, cifras que cuentan | La Estancia | Nosotros |
+| Marcos con esquinas, retícula que enmarca el cierre | Bán-Tzu | Nosotros, Contacto |
+| Paneles que se expanden | La Estancia | Servicios |
+| Escena fija que se arma en 3D | Mueble de Bán-Tzu | Proceso (sección nueva) |
+| Galería en profundidad | Bán-Tzu | Proyectos |
+| Carrusel que se arrastra | La Estancia, StideGym | Funciones (sección nueva) |
+| Botones magnéticos, fichas que se inclinan, luz en el pie | La Estancia | `puntero.vista.js` |
+
+  - Los tres proyectos de ejemplo y sus cifras se reemplazan por La Estancia, Bán-Tzu, StideGym y Koda Suite.
+  - Un solo bucle de scroll (`js/utilidades/movimiento.js`); el scroll es el del navegador. Sin dependencias nuevas y sin cambios en la CSP.
+  - Con movimiento reducido o sin JS todo queda visible y quieto; en pantallas bajas las escenas fijas van en lista.
+- **Verificación:** Chromium de 320 a 1440 px con las cabeceras de `vercel.json`, `prueba-moviles.cjs`, teclado, sin JS, movimiento reducido y CPU 4 veces más lenta. No se probó en teléfonos físicos ni en Safari.
+- **Pendiente:** confirmar con cada cliente que su proyecto puede mostrarse.
 
 ---
 

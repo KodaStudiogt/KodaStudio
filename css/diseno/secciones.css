@@ -91,11 +91,69 @@
 
 /* ---------- Hero ---------- */
 .hero {
-    padding-top: clamp(4rem, 12vw, 8.5rem);
+    padding-top: 0;
     padding-bottom: clamp(3rem, 8vw, 5rem);
 }
 
+/* La portada llena la primera pantalla; el lienzo y la retícula van a sangre */
+.hero__stage {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-height: calc(100svh - var(--kc-header-height));
+    margin-inline: calc(-1 * var(--kc-gutter));
+    padding: 4rem var(--kc-gutter) 5.5rem;
+    overflow: hidden;
+}
+
+.particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--color-bronze);
+    font-family: var(--font-mono);
+    pointer-events: none;
+}
+
+.hero__grid i {
+    position: absolute;
+    background: var(--line-on-dark);
+}
+
+.hero__grid i:nth-child(-n+2) { top: 0; bottom: 0; width: 1px; }
+.hero__grid i:nth-child(n+3) { left: 0; right: 0; height: 1px; }
+.hero__grid i:nth-child(1) { left: 9%; }
+.hero__grid i:nth-child(2) { right: 9%; }
+.hero__grid i:nth-child(3) { top: 1.5rem; }
+.hero__grid i:nth-child(4) { bottom: 1.5rem; }
+
+/* En pantallas angostas las líneas pasan por fuera del texto */
+@media (max-width: 60rem) {
+    .hero__grid i:nth-child(1) { left: 0.6rem; }
+    .hero__grid i:nth-child(2) { right: 0.6rem; }
+    .hero__grid i:nth-child(3) { top: 1.5rem; }
+    .hero__grid i:nth-child(4) { bottom: 1.5rem; }
+}
+
+.hero__scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    display: grid;
+    align-items: center;
+    min-height: 1.75rem;
+    color: var(--accent-on-dark);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+
 .hero__inner {
+    position: relative;
     display: grid;
     justify-items: center;
     gap: 1.75rem;
@@ -123,7 +181,6 @@
 .hero__pillars {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    margin-top: clamp(3.5rem, 9vw, 6rem);
     border-top: 1px solid var(--color-bronze);
 }
 
@@ -179,7 +236,61 @@
     to { transform: translateX(-50%); }
 }
 
+/* Con JS la cinta la mueve el scroll (desplazamiento.vista.js) */
+.ticker__track.is-driven {
+    animation: none;
+}
+
 /* ---------- Nosotros ---------- */
+.essence__manifesto {
+    max-width: 24ch;
+    margin: 0 auto clamp(3rem, 8vw, 5rem);
+    color: var(--color-plum);
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4.6vw, 3.1rem);
+    font-weight: 700;
+    letter-spacing: var(--tracking-heading);
+    line-height: 1.12;
+    text-align: center;
+}
+
+.figures {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0 0 clamp(3rem, 8vw, 5rem);
+    border-block: var(--border-subtle);
+}
+
+.figures > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    padding: 1.75rem 1rem;
+    text-align: center;
+}
+
+.figures > div + div {
+    border-left: var(--border-subtle);
+}
+
+.figures dt {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    line-height: 1.35;
+}
+
+.figures dd {
+    margin: 0;
+    color: var(--color-plum);
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 7vw, 4.5rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    letter-spacing: var(--tracking-display);
+    line-height: 1;
+}
+
 .essence__quote {
     max-width: 30ch;
     margin: 0 auto clamp(2.5rem, 7vw, 4rem);
@@ -202,20 +313,39 @@
     gap: 1.25rem;
 }
 
-/* ---------- Servicios ---------- */
-.services__grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
-}
-
-/* ---------- Proyectos ---------- */
-.projects__list {
-    display: grid;
-    gap: 1.5rem;
-}
-
 /* ---------- Contacto ---------- */
+.contact {
+    position: relative;
+    overflow: hidden;
+}
+
+.contact__content {
+    position: relative;
+}
+
+.contact__header {
+    padding-block: clamp(2rem, 8vw, 5rem);
+}
+
+.reticle {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.reticle i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--line-on-dark);
+}
+
+.reticle i:nth-child(-n+2) { bottom: 0; width: 1px; }
+.reticle i:nth-child(n+3) { right: 0; height: 1px; }
+
+html:not(.con-movimiento) .reticle {
+    display: none;
+}
 .contact__inner {
     display: grid;
     grid-template-columns: 4fr 7fr;

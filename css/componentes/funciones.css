@@ -1,0 +1,109 @@
+/**
+ * css/componentes/funciones.css
+ * Carrusel de funciones construidas: desplazamiento nativo con ajuste, se
+ * arrastra con el ratón.
+ */
+
+.features {
+    overflow: hidden;
+}
+
+.features__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.features__title {
+    max-width: 14ch;
+}
+
+.features__controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.features__controls .button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+}
+
+.features__track {
+    --orilla: max(var(--kc-gutter), calc((100vw - var(--kc-container)) / 2));
+    display: flex;
+    margin-inline: calc(-1 * var(--kc-gutter));
+    padding: 0.5rem var(--orilla);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--orilla);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    cursor: grab;
+}
+
+.features__track::-webkit-scrollbar {
+    display: none;
+}
+
+.features__track:focus-visible {
+    outline-offset: -3px;
+}
+
+.features__track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+}
+
+.feature {
+    display: grid;
+    flex: 0 0 min(21rem, 78vw);
+    grid-template-rows: auto 1fr auto;
+    gap: 1rem;
+    min-height: 17rem;
+    margin-right: 0.75rem;
+    padding: 1.5rem;
+    border: var(--border-dark);
+    border-radius: var(--radius-card);
+    background: var(--surface-dark);
+    scroll-snap-align: start;
+    transition: transform 250ms var(--ease-out), border-color 300ms var(--ease-out);
+}
+
+.feature__title {
+    font-size: 1.6rem;
+}
+
+.feature__text {
+    color: var(--ink-on-dark-muted);
+}
+
+.feature__origin {
+    padding-top: 1rem;
+    border-top: var(--border-dark);
+    color: var(--accent-on-dark);
+    font-size: 0.95rem;
+}
+
+.features__progress {
+    height: 2px;
+    margin-top: 2rem;
+    overflow: hidden;
+    background: var(--line-on-dark);
+}
+
+.features__progress i {
+    display: block;
+    height: 100%;
+    background: var(--color-bronze-light);
+    transform-origin: 0 50%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .feature:hover {
+        border-color: var(--color-bronze);
+    }
+}

@@ -12,6 +12,7 @@
 
 .footer__giant {
     max-width: none;
+    position: relative;
     margin-bottom: clamp(2rem, 6vw, 3.5rem);
     color: var(--color-bronze);
     font-family: var(--font-display);
@@ -21,6 +22,14 @@
     line-height: 0.85;
     text-align: center;
     white-space: nowrap;
+}
+
+/* Copia clara que solo se ve alrededor del puntero */
+.footer__glow {
+    position: absolute;
+    inset: 0;
+    color: var(--color-linen);
+    clip-path: circle(0 at 50% 50%);
 }
 
 .footer__top {
