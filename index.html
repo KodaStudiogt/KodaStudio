@@ -12,10 +12,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 
+    <script src="js/arranque.js"></script>
     <link rel="stylesheet" href="css/principal.css">
     <script type="module" src="js/principal.js"></script>
 </head>
 <body>
+
+    <!-- Pantalla de entrada: solo en la primera vista de cada visita (js/arranque.js) -->
+    <div class="intro" data-js="intro" aria-hidden="true">
+        <img class="intro__mark" src="recursos/imagenes/logo/logo-kodastudio-mark.webp" alt="" width="256" height="256">
+        <p class="intro__count"><span data-js="intro-count">0</span></p>
+        <span class="intro__bar" data-js="intro-bar"></span>
+    </div>
+
+    <div class="scroll-progress" data-js="scroll-progress" aria-hidden="true"></div>
 
     <!-- =========================================================================
          Encabezado · Contrato: id="navbar" + data-js="mobile-toggle" | "mobile-menu" | "nav-link"
@@ -31,10 +41,10 @@
             </a>
 
             <ul class="navbar__links">
-                <li><a class="navbar__link" href="#esencia" data-js="nav-link">Nosotros</a></li>
-                <li><a class="navbar__link" href="#servicios" data-js="nav-link">Servicios</a></li>
-                <li><a class="navbar__link" href="#proyectos" data-js="nav-link">Proyectos</a></li>
-                <li><a class="button button--ghost button--small" href="#contacto" data-js="nav-link">Agendar <span aria-hidden="true">↗</span></a></li>
+                <li><a class="navbar__link" href="#esencia" data-js="nav-link" data-rueda>Nosotros</a></li>
+                <li><a class="navbar__link" href="#servicios" data-js="nav-link" data-rueda>Servicios</a></li>
+                <li><a class="navbar__link" href="#proceso" data-js="nav-link" data-rueda>Proceso</a></li>
+                <li><a class="button button--ghost button--small" href="#contacto" data-js="nav-link" data-magnetico>Agendar <span aria-hidden="true">↗</span></a></li>
             </ul>
 
             <button class="navbar__toggle" type="button"
@@ -51,7 +61,7 @@
                 <li><a class="mobile-menu__link" href="#inicio" data-js="nav-link"><span class="mobile-menu__index">00</span>Inicio</a></li>
                 <li><a class="mobile-menu__link" href="#esencia" data-js="nav-link"><span class="mobile-menu__index">01</span>Nosotros</a></li>
                 <li><a class="mobile-menu__link" href="#servicios" data-js="nav-link"><span class="mobile-menu__index">02</span>Servicios</a></li>
-                <li><a class="mobile-menu__link" href="#proyectos" data-js="nav-link"><span class="mobile-menu__index">03</span>Proyectos</a></li>
+                <li><a class="mobile-menu__link" href="#proceso" data-js="nav-link"><span class="mobile-menu__index">03</span>Proceso</a></li>
                 <li><a class="mobile-menu__link" href="#contacto" data-js="nav-link"><span class="mobile-menu__index">04</span>Contacto</a></li>
             </ul>
             <a class="button button--filled mobile-menu__cta" href="#contacto" data-js="nav-link">Agendar consultoría <span aria-hidden="true">↗</span></a>
@@ -64,10 +74,13 @@
              #inicio · Banda oscura con titular grande centrado
              ===================================================================== -->
         <section class="band band--dark hero reveal" id="inicio" aria-labelledby="inicio-title" data-js="reveal">
-            <div class="band__inner hero__inner">
+            <div class="hero__stage" data-js="hero">
+            <canvas class="particles" data-js="particles" aria-hidden="true"></canvas>
+            <div class="hero__grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="band__inner hero__inner" data-js="hero-layer" data-velocidad="0.28">
                 <p class="eyebrow hero__eyebrow">[ Estudio de software &amp; diseño ]</p>
 
-                <h1 class="hero__title" id="inicio-title">
+                <h1 class="hero__title" id="inicio-title" data-js="hero-title">
                     Software a la medida, <em>diseñado</em> para hacer crecer su negocio.
                 </h1>
 
@@ -78,9 +91,11 @@
                 </p>
 
                 <div class="hero__actions">
-                    <a class="button button--filled" href="#contacto">Agendar consultoría gratis <span aria-hidden="true">↗</span></a>
-                    <a class="button button--ghost" href="#proyectos">Ver proyectos</a>
+                    <a class="button button--filled" href="#contacto" data-magnetico>Agendar consultoría gratis <span aria-hidden="true">↗</span></a>
+                    <a class="button button--ghost" href="#servicios" data-magnetico>Ver servicios</a>
                 </div>
+            </div>
+            <a class="hero__scroll" href="#esencia">Baje para explorar</a>
             </div>
 
             <ul class="band__inner hero__pillars">
@@ -103,7 +118,7 @@
         </section>
 
         <!-- Cinta de servicios (decorativa) -->
-        <div class="ticker" aria-hidden="true">
+        <div class="ticker" data-js="ticker" aria-hidden="true">
             <div class="ticker__track">
                 <span>Desarrollo web</span><span>✦</span><span>Automatización</span><span>✦</span><span>Sistemas de ventas</span><span>✦</span><span>Soporte técnico</span><span>✦</span>
                 <span>Desarrollo web</span><span>✦</span><span>Automatización</span><span>✦</span><span>Sistemas de ventas</span><span>✦</span><span>Soporte técnico</span><span>✦</span>
@@ -117,22 +132,29 @@
             <div class="band__inner">
                 <header class="section-header">
                     <p class="eyebrow">01 — Nosotros</p>
-                    <h2 class="section-header__title" id="esencia-title">
+                    <h2 class="section-header__title" id="esencia-title" data-titular>
                         Precisión técnica con <em>criterio estético.</em>
                     </h2>
-                    <p class="section-header__description">
-                        Koda Studio nació de dos socios, <strong>D &amp; A</strong>, que vieron el mismo problema
-                        una y otra vez: empresas que intentan crecer con herramientas genéricas, lentas y
-                        desconectadas entre sí.
-                    </p>
                 </header>
+
+                <p class="essence__manifesto" data-js="lit-words">
+                    Koda Studio nació de dos socios, D&nbsp;&amp;&nbsp;A, que vieron el mismo problema
+                    una y otra vez: empresas que intentan crecer con herramientas genéricas, lentas y
+                    desconectadas entre sí.
+                </p>
+
+                <dl class="figures">
+                    <div><dt>servicios en un solo equipo</dt><dd><span data-cuenta="4">4</span></dd></div>
+                    <div><dt>de primera sesión, gratis</dt><dd><span data-cuenta="30">30</span> min</dd></div>
+                    <div><dt>hábiles, máximo, para responderle</dt><dd><span data-cuenta="24">24</span> h</dd></div>
+                </dl>
 
                 <blockquote class="essence__quote" data-js="reveal-child">
                     <p>«Donde la ingeniería de software y el diseño con propósito convergen.»</p>
                 </blockquote>
 
                 <div class="purpose-grid">
-                    <article class="surface-card purpose-card" data-js="reveal-child">
+                    <article class="surface-card purpose-card" data-marco>
                         <p class="badge">Misión</p>
                         <h3 class="purpose-card__title">Lo que hacemos cada día</h3>
                         <p class="purpose-card__text">
@@ -141,7 +163,7 @@
                         </p>
                     </article>
 
-                    <article class="surface-card purpose-card" data-js="reveal-child">
+                    <article class="surface-card purpose-card" data-marco>
                         <p class="badge">Visión</p>
                         <h3 class="purpose-card__title">A dónde vamos</h3>
                         <p class="purpose-card__text">
@@ -161,7 +183,7 @@
             <div class="band__inner">
                 <header class="section-header">
                     <p class="eyebrow">02 — Servicios</p>
-                    <h2 class="section-header__title" id="servicios-title">
+                    <h2 class="section-header__title" id="servicios-title" data-titular>
                         Cuatro soluciones, <em>un solo equipo.</em>
                     </h2>
                     <p class="section-header__description">
@@ -169,146 +191,163 @@
                     </p>
                 </header>
 
-                <div class="services__grid">
-                    <article class="service-card" data-js="reveal-child">
-                        <p class="service-card__number">01</p>
-                        <h3 class="service-card__title">Desarrollo Web de Alta Gama</h3>
-                        <p class="service-card__description">
-                            Sitios corporativos y plataformas hechas desde cero: rápidas, accesibles y con una
-                            dirección de arte que eleva el valor de su marca.
-                        </p>
-                        <ul class="service-card__list">
-                            <li>Diseño responsivo a la medida</li>
-                            <li>SEO técnico y alto rendimiento</li>
-                        </ul>
+                <div class="panels" data-js="panels">
+                    <article class="panel" data-js="panel">
+                        <h3 class="panel__heading">
+                            <button class="panel__toggle" type="button" data-js="panel-toggle" aria-expanded="true" aria-controls="panel-web">
+                                <span class="panel__number" aria-hidden="true">01</span>
+                                <span class="panel__name">Desarrollo Web</span>
+                            </button>
+                        </h3>
+                        <div class="panel__body" id="panel-web">
+                            <svg class="panel__art" viewBox="14 24 212 160" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false"><path pathLength="1" d="M20 36h200v128H20zM20 60h200M34 48h.1M44 48h.1M54 48h.1"/><path pathLength="1" d="M40 84h86M40 100h64M40 128h40v16H40zM150 82h50v64h-50z"/></svg>
+                            <p class="panel__title">Desarrollo Web de Alta Gama</p>
+                            <p class="panel__description">Sitios corporativos y plataformas hechas desde cero: rápidas, accesibles y con una dirección de arte que eleva el valor de su marca.</p>
+                            <ul class="panel__list">
+                                <li>Diseño responsivo a la medida</li>
+                                <li>SEO técnico y alto rendimiento</li>
+                            </ul>
+                        </div>
                     </article>
-
-                    <article class="service-card" data-js="reveal-child">
-                        <p class="service-card__number">02</p>
-                        <h3 class="service-card__title">Automatización de Procesos</h3>
-                        <p class="service-card__description">
-                            Conectamos sus aplicaciones y eliminamos la captura manual repetitiva para que su
-                            equipo recupere horas cada semana.
-                        </p>
-                        <ul class="service-card__list">
-                            <li>Integración de APIs y bases de datos</li>
-                            <li>Flujos sin error humano</li>
-                        </ul>
+                    <article class="panel" data-js="panel">
+                        <h3 class="panel__heading">
+                            <button class="panel__toggle" type="button" data-js="panel-toggle" aria-expanded="true" aria-controls="panel-auto">
+                                <span class="panel__number" aria-hidden="true">02</span>
+                                <span class="panel__name">Automatización</span>
+                            </button>
+                        </h3>
+                        <div class="panel__body" id="panel-auto">
+                            <svg class="panel__art" viewBox="14 24 212 160" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false"><path pathLength="1" d="M20 82h44v36H20zM98 30h44v36H98zM98 134h44v36H98zM176 82h44v36h-44z"/><path pathLength="1" d="M64 100h20V48h14M84 100v52h14M142 48h18v52h16M142 152h18v-52"/></svg>
+                            <p class="panel__title">Automatización de Procesos</p>
+                            <p class="panel__description">Conectamos sus aplicaciones y eliminamos la captura manual repetitiva para que su equipo recupere horas cada semana.</p>
+                            <ul class="panel__list">
+                                <li>Integración de APIs y bases de datos</li>
+                                <li>Flujos sin error humano</li>
+                            </ul>
+                        </div>
                     </article>
-
-                    <article class="service-card" data-js="reveal-child">
-                        <p class="service-card__number">03</p>
-                        <h3 class="service-card__title">Sistemas de Ventas</h3>
-                        <p class="service-card__description">
-                            Embudos digitales, calificación de prospectos y seguimiento automático para que
-                            ninguna oportunidad se pierda.
-                        </p>
-                        <ul class="service-card__list">
-                            <li>Agendas y embudos automatizados</li>
-                            <li>Conexión con su CRM</li>
-                        </ul>
+                    <article class="panel" data-js="panel">
+                        <h3 class="panel__heading">
+                            <button class="panel__toggle" type="button" data-js="panel-toggle" aria-expanded="true" aria-controls="panel-ventas">
+                                <span class="panel__number" aria-hidden="true">03</span>
+                                <span class="panel__name">Sistemas de Ventas</span>
+                            </button>
+                        </h3>
+                        <div class="panel__body" id="panel-ventas">
+                            <svg class="panel__art" viewBox="14 24 212 160" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false"><path pathLength="1" d="M24 34h192l-26 34H50zM58 78h124l-22 32H80zM88 120h64l-12 26h-40z"/><path pathLength="1" d="M120 156v18M112 167l8 8 8-8"/></svg>
+                            <p class="panel__title">Sistemas de Ventas</p>
+                            <p class="panel__description">Embudos digitales, calificación de prospectos y seguimiento automático para que ninguna oportunidad se pierda.</p>
+                            <ul class="panel__list">
+                                <li>Agendas y embudos automatizados</li>
+                                <li>Conexión con su CRM</li>
+                            </ul>
+                        </div>
                     </article>
-
-                    <article class="service-card" data-js="reveal-child">
-                        <p class="service-card__number">04</p>
-                        <h3 class="service-card__title">Soporte Técnico Especializado</h3>
-                        <p class="service-card__description">
-                            Monitoreo, mantenimiento y mejora continua. Somos su departamento tecnológico
-                            de confianza.
-                        </p>
-                        <ul class="service-card__list">
-                            <li>Seguridad y respaldos</li>
-                            <li>Atención directa con los socios</li>
-                        </ul>
+                    <article class="panel" data-js="panel">
+                        <h3 class="panel__heading">
+                            <button class="panel__toggle" type="button" data-js="panel-toggle" aria-expanded="true" aria-controls="panel-soporte">
+                                <span class="panel__number" aria-hidden="true">04</span>
+                                <span class="panel__name">Soporte Técnico</span>
+                            </button>
+                        </h3>
+                        <div class="panel__body" id="panel-soporte">
+                            <svg class="panel__art" viewBox="14 24 212 160" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false"><path pathLength="1" d="M20 100h50l14-40 26 84 22-66 12 22h76"/><path pathLength="1" d="M20 30h200M20 170h200"/></svg>
+                            <p class="panel__title">Soporte Técnico Especializado</p>
+                            <p class="panel__description">Monitoreo, mantenimiento y mejora continua. Somos su departamento tecnológico de confianza.</p>
+                            <ul class="panel__list">
+                                <li>Seguridad y respaldos</li>
+                                <li>Atención directa con los socios</li>
+                            </ul>
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
 
         <!-- =====================================================================
-             #proyectos · Banda clara
-             TODO: proyectos de ejemplo. Reemplazar por casos reales antes de publicar en main.
+             #proceso · Banda oscura. Escena fija: las capas se arman con el scroll
              ===================================================================== -->
-        <section class="band band--light-alt projects reveal" id="proyectos" aria-labelledby="proyectos-title" data-js="reveal">
-            <div class="band__inner">
-                <header class="section-header">
-                    <p class="eyebrow">03 — Proyectos</p>
-                    <h2 class="section-header__title" id="proyectos-title">
-                        Trabajo que <em>se nota</em> en los resultados.
-                    </h2>
-                    <p class="section-header__description">
-                        Algunos de los proyectos que hemos diseñado y construido para nuestros clientes.
-                    </p>
-                </header>
+        <section class="band--dark process" id="proceso" aria-labelledby="proceso-title" data-js="process">
+            <div class="process__pin">
+                <div class="process__inner">
+                    <header class="process__header">
+                        <p class="eyebrow">03 — Proceso</p>
+                        <h2 class="process__title" id="proceso-title">Así se arma <em>su proyecto.</em></h2>
+                    </header>
 
-                <div class="projects__list">
-                    <article class="project-card" data-js="reveal-child">
-                        <div class="project-card__poster project-card__poster--plum" aria-hidden="true">
-                            <span class="project-card__code">KS—P01</span>
-                            <span class="project-card__monogram">Aurora</span>
-                        </div>
-                        <div class="project-card__body">
-                            <ul class="project-card__tags">
-                                <li class="badge">Salud</li>
-                                <li class="badge">Web + Ventas</li>
-                            </ul>
-                            <h3 class="project-card__title">Aurora Dental Studio</h3>
-                            <p class="project-card__description">
-                                Sitio web editorial con agenda en línea y recordatorios automáticos por
-                                WhatsApp para una clínica dental con tres sucursales.
-                            </p>
-                            <dl class="project-card__results">
-                                <div><dt>+42%</dt><dd>citas agendadas en línea</dd></div>
-                                <div><dt>−60%</dt><dd>llamadas para confirmar</dd></div>
-                            </dl>
-                        </div>
-                    </article>
+                    <ol class="process__steps">
+                        <li class="process__step" data-js="process-step">
+                            <h3 class="process__step-title"><span class="process__step-number" aria-hidden="true">01</span>Escuchamos</h3>
+                            <p class="process__step-text">Una sesión de 30 minutos para entender su operación y trazar la hoja de ruta.</p>
+                        </li>
+                        <li class="process__step" data-js="process-step">
+                            <h3 class="process__step-title"><span class="process__step-number" aria-hidden="true">02</span>Diseñamos</h3>
+                            <p class="process__step-text">La estructura y la dirección de arte de cada pantalla, pensadas para su marca.</p>
+                        </li>
+                        <li class="process__step" data-js="process-step">
+                            <h3 class="process__step-title"><span class="process__step-number" aria-hidden="true">03</span>Conectamos</h3>
+                            <p class="process__step-text">Datos, ventas y procesos enlazados entre sí, sin captura manual.</p>
+                        </li>
+                        <li class="process__step" data-js="process-step">
+                            <h3 class="process__step-title"><span class="process__step-number" aria-hidden="true">04</span>Lanzamos y acompañamos</h3>
+                            <p class="process__step-text">Su proyecto publicado, con monitoreo, respaldos y mejora continua.</p>
+                        </li>
+                    </ol>
 
-                    <article class="project-card" data-js="reveal-child">
-                        <div class="project-card__poster project-card__poster--bronze" aria-hidden="true">
-                            <span class="project-card__code">KS—P02</span>
-                            <span class="project-card__monogram">Altura</span>
+                    <div class="process__stage" aria-hidden="true">
+                        <div class="process__stack" data-js="process-stack">
+                            <svg class="layer layer--1" data-js="process-layer" viewBox="0 0 400 280" focusable="false"><path class="l-fina" d="M0 40h400M0 80h400M0 120h400M0 160h400M0 200h400M0 240h400M50 0v280M100 0v280M150 0v280M200 0v280M250 0v280M300 0v280M350 0v280"/><path d="M50 40h300v200H50zM50 80h300M200 80v160"/><circle cx="125" cy="160" r="34"/></svg>
+                            <svg class="layer layer--2" data-js="process-layer" viewBox="0 0 400 280" focusable="false"><path d="M24 24h352v232H24zM24 58h352M44 88h150M44 108h112M44 142h72v24H44zM228 84h124v88H228zM228 84l124 88M352 84l-124 88M44 196h96v40H44zM152 196h96v40h-96zM260 196h92v40h-92z"/></svg>
+                            <svg class="layer layer--3" data-js="process-layer" viewBox="0 0 400 280" focusable="false"><path d="M40 50h84v46H40zM276 50h84v46h-84zM158 117h84v46h-84zM40 184h84v46H40zM276 184h84v46h-84z"/><path d="M124 73h34v44M276 73h-34v44M124 207h34v-44M276 207h-34v-44"/><circle class="l-llena" cx="158" cy="117" r="4"/><circle class="l-llena" cx="242" cy="117" r="4"/><circle class="l-llena" cx="158" cy="163" r="4"/><circle class="l-llena" cx="242" cy="163" r="4"/></svg>
+                            <svg class="layer layer--4" data-js="process-layer" viewBox="0 0 400 280" focusable="false"><path class="l-barra" d="M0 0h400v30H0z"/><circle class="l-llena" cx="16" cy="15" r="4"/><circle class="l-llena" cx="30" cy="15" r="4"/><circle class="l-llena" cx="44" cy="15" r="4"/><text class="l-titulo" x="24" y="88">Su negocio,</text><text class="l-titulo" x="24" y="118">en línea.</text><path class="l-boton" d="M24 140h92v24H24z"/><path class="l-foto" d="M244 54h132v112H244z"/><path class="l-montana" d="M244 166l44-58 30 34 20-22 38 46z"/><path class="l-tarjeta" d="M24 194h108v62H24zM146 194h108v62H146zM268 194h108v62H268z"/><path class="l-grafica" d="M36 242l22-18 20 8 34-26M158 242v-14M176 242v-24M194 242v-18M212 242v-32M230 242v-22M284 212h76M284 226h54M284 240h66"/></svg>
                         </div>
-                        <div class="project-card__body">
-                            <ul class="project-card__tags">
-                                <li class="badge">Café de especialidad</li>
-                                <li class="badge">E-commerce</li>
-                            </ul>
-                            <h3 class="project-card__title">Café Altura</h3>
-                            <p class="project-card__description">
-                                Tienda en línea con suscripciones mensuales e inventario sincronizado con el
-                                punto de venta de su cafetería.
-                            </p>
-                            <dl class="project-card__results">
-                                <div><dt>3×</dt><dd>ventas en línea en 4 meses</dd></div>
-                                <div><dt>24/7</dt><dd>inventario en tiempo real</dd></div>
-                            </dl>
-                        </div>
-                    </article>
-
-                    <article class="project-card" data-js="reveal-child">
-                        <div class="project-card__poster project-card__poster--dark" aria-hidden="true">
-                            <span class="project-card__code">KS—P03</span>
-                            <span class="project-card__monogram">Ruta&nbsp;N</span>
-                        </div>
-                        <div class="project-card__body">
-                            <ul class="project-card__tags">
-                                <li class="badge">Logística</li>
-                                <li class="badge">Automatización</li>
-                            </ul>
-                            <h3 class="project-card__title">Ruta Norte Logística</h3>
-                            <p class="project-card__description">
-                                Panel operativo que reemplazó decenas de hojas de cálculo: guías, rutas y
-                                facturación conectadas en un solo lugar.
-                            </p>
-                            <dl class="project-card__results">
-                                <div><dt>−12 h</dt><dd>de captura manual por semana</dd></div>
-                                <div><dt>0</dt><dd>guías perdidas desde el lanzamiento</dd></div>
-                            </dl>
-                        </div>
-                    </article>
+                    </div>
                 </div>
             </div>
+        </section>
+
+        <!-- =====================================================================
+             #funciones · Banda ciruela. Carrusel de funciones ya construidas
+             ===================================================================== -->
+        <section class="band band--plum features" id="funciones" aria-labelledby="funciones-title">
+            <div class="band__inner features__head">
+                <h2 class="features__title" id="funciones-title" data-titular>Piezas que <em>ya sabemos hacer.</em></h2>
+                <div class="features__controls">
+                    <button class="button button--ghost button--small" type="button" data-js="carousel-move" data-direccion="-1" aria-label="Funciones anteriores">←</button>
+                    <button class="button button--ghost button--small" type="button" data-js="carousel-move" data-direccion="1" aria-label="Funciones siguientes">→</button>
+                </div>
+            </div>
+            <ul class="features__track" data-js="carousel" tabindex="0" aria-label="Funciones que ya hemos construido">
+                <li class="feature" data-inclinar>
+                    <h3 class="feature__title">Producto en 3D</h3>
+                    <p class="feature__text">El cliente gira el mueble, abre las puertas y cambia medida y acabado.</p>
+                </li>
+                <li class="feature" data-inclinar>
+                    <h3 class="feature__title">Menú que se hojea</h3>
+                    <p class="feature__text">Las páginas se voltean en 3D, con sonido de papel.</p>
+                </li>
+                <li class="feature" data-inclinar>
+                    <h3 class="feature__title">Horario en vivo</h3>
+                    <p class="feature__text">Cada sucursal muestra si está abierta según la hora de Guatemala.</p>
+                </li>
+                <li class="feature" data-inclinar>
+                    <h3 class="feature__title">Búsqueda por foto</h3>
+                    <p class="feature__text">El cliente sube una imagen y encuentra el mueble que más se parece.</p>
+                </li>
+                <li class="feature" data-inclinar>
+                    <h3 class="feature__title">Compra por objetivo</h3>
+                    <p class="feature__text">Filtros que llevan del «quiero ganar masa» al producto indicado.</p>
+                </li>
+                <li class="feature" data-inclinar>
+                    <h3 class="feature__title">Permisos por rol</h3>
+                    <p class="feature__text">Ventas, taller, bodega y finanzas ven solo lo que les toca.</p>
+                </li>
+                <li class="feature" data-inclinar>
+                    <h3 class="feature__title">Cotización de eventos</h3>
+                    <p class="feature__text">El cliente elige restaurante, fecha y hora en pocos pasos.</p>
+                </li>
+            </ul>
+            <div class="band__inner"><div class="features__progress" aria-hidden="true"><i data-js="carousel-bar"></i></div></div>
         </section>
 
         <!-- =====================================================================
@@ -316,10 +355,12 @@
              Contrato de campos: estándar §5 (name/id exactos)
              ===================================================================== -->
         <section class="band band--dark contact reveal" id="contacto" aria-labelledby="contacto-title" data-js="reveal">
-            <div class="band__inner">
-                <header class="section-header">
+            <canvas class="particles" data-js="particles" aria-hidden="true"></canvas>
+            <div class="reticle" data-js="grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="band__inner contact__content">
+                <header class="section-header contact__header">
                     <p class="eyebrow">04 — Contacto</p>
-                    <h2 class="section-header__title" id="contacto-title">
+                    <h2 class="section-header__title contact__title" id="contacto-title" data-js="grid-target">
                         Construyamos su <em>próximo proyecto.</em>
                     </h2>
                     <p class="section-header__description">
@@ -427,7 +468,7 @@
          ========================================================================= -->
     <footer class="footer" id="footer">
         <div class="band__inner">
-            <p class="footer__giant" aria-hidden="true">Koda Studio</p>
+            <p class="footer__giant" data-js="footer-giant" aria-hidden="true">Koda Studio</p>
 
             <div class="footer__top">
                 <p class="footer__brand-text">Ingeniería &amp; diseño boutique · D &amp; A</p>
@@ -435,7 +476,7 @@
                     <a href="#inicio">Inicio</a>
                     <a href="#esencia">Nosotros</a>
                     <a href="#servicios">Servicios</a>
-                    <a href="#proyectos">Proyectos</a>
+                    <a href="#proceso">Proceso</a>
                     <a href="#contacto">Contacto</a>
                 </nav>
             </div>

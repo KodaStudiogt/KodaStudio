@@ -25,10 +25,6 @@
     .contact__details li + li {
         border-left: var(--border-dark);
     }
-
-    .project-card {
-        grid-template-columns: 1fr 1fr;
-    }
 }
 
 /* ---------- Móvil ---------- */
@@ -64,21 +60,17 @@
         border-top: var(--border-dark);
     }
 
-    .purpose-grid,
-    .services__grid {
+    .purpose-grid {
         grid-template-columns: 1fr;
     }
 
-    .project-card {
+    .figures {
         grid-template-columns: 1fr;
     }
 
-    .project-card:nth-child(even) .project-card__poster {
-        order: 0;
-    }
-
-    .project-card__poster {
-        min-height: 11rem;
+    .figures > div + div {
+        border-top: var(--border-subtle);
+        border-left: 0;
     }
 
     .contact__details {
@@ -106,9 +98,5 @@
 @media (max-width: 22.5rem) {
     .navbar__wordmark {
         font-size: 1rem;
-    }
-
-    .project-card__results {
-        grid-template-columns: 1fr;
     }
 }

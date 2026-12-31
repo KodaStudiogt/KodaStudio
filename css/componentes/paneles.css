@@ -1,0 +1,198 @@
+/**
+ * css/componentes/paneles.css
+ * Servicios: cuatro paneles que se expanden al señalarlos, tocarlos o
+ * enfocarlos. Sin JS se ven los cuatro abiertos en dos columnas.
+ */
+
+.panels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: var(--border-dark);
+    border-radius: var(--radius-card);
+    background: var(--surface-plum);
+    transition: background-color 400ms var(--ease-out), border-color 400ms var(--ease-out);
+}
+
+.panel__toggle {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 1rem 1.5rem;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+}
+
+.panel__toggle:focus-visible {
+    outline-offset: -4px;
+}
+
+.panel__number {
+    color: var(--accent-on-dark);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.panel__body {
+    display: grid;
+    gap: 1rem;
+    padding: 0 1.5rem 1.75rem;
+}
+
+.panel__art {
+    width: 100%;
+    height: 11.5rem;
+    margin-bottom: 0.5rem;
+    fill: none;
+    stroke: var(--accent-on-dark);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+}
+
+.panel__title {
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    font-weight: 700;
+    letter-spacing: var(--tracking-heading);
+    line-height: 1.1;
+}
+
+.panel__description {
+    color: var(--ink-on-dark-muted);
+}
+
+.panel__list {
+    display: grid;
+    gap: 0.4rem;
+    padding-top: 1rem;
+    border-top: var(--border-dark);
+    font-size: 0.95rem;
+}
+
+/* ---------- Escritorio: acordeón horizontal ---------- */
+@media (min-width: 60.01rem) {
+    .panels.is-ready {
+        display: flex;
+        height: 34rem;
+    }
+
+    .panels.is-ready .panel {
+        flex: 1 1 0;
+        transition: flex-grow 650ms var(--ease-out), background-color 400ms var(--ease-out), border-color 400ms var(--ease-out);
+    }
+
+    .panels.is-ready .panel.is-open {
+        flex-grow: 5.2;
+        border-color: var(--color-bronze);
+        background: var(--surface-dark);
+    }
+
+    .panels.is-ready .panel__toggle {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 1.5rem;
+    }
+
+    .panels.is-ready .panel__name {
+        align-self: center;
+        writing-mode: vertical-rl;
+        font-size: 1.6rem;
+        white-space: nowrap;
+        transform: rotate(180deg);
+        transition: opacity 250ms var(--ease-out);
+    }
+
+    .panels.is-ready .is-open .panel__name {
+        opacity: 0;
+    }
+
+    /* Ancho fijo: el texto no se reacomoda mientras el panel crece */
+    .panels.is-ready .panel__body {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 38rem;
+        max-width: 56vw;
+        padding: 1.75rem;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(14px);
+        transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s 200ms;
+    }
+
+    .panels.is-ready .is-open .panel__body {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity 450ms var(--ease-out) 220ms, transform 450ms var(--ease-out) 220ms;
+    }
+}
+
+/* ---------- Tablet y móvil: acordeón vertical ---------- */
+@media (max-width: 60rem) {
+    .panels {
+        grid-template-columns: 1fr;
+    }
+
+    .panels.is-ready .panel {
+        display: grid;
+        grid-template-rows: auto 0fr;
+        transition: grid-template-rows 450ms var(--ease-out), background-color 400ms var(--ease-out), border-color 400ms var(--ease-out);
+    }
+
+    .panels.is-ready .panel.is-open {
+        grid-template-rows: auto 1fr;
+        border-color: var(--color-bronze);
+        background: var(--surface-dark);
+    }
+
+    .panels.is-ready .panel__body {
+        min-height: 0;
+        padding-block: 0;
+        overflow: hidden;
+        visibility: hidden;
+        transition: visibility 0s 450ms;
+    }
+
+    .panels.is-ready .is-open .panel__body {
+        visibility: visible;
+        transition: none;
+    }
+
+    .panels.is-ready .panel__list {
+        margin-bottom: 1.75rem;
+    }
+}
+
+/* Al abrirse, el dibujo del servicio se traza */
+.con-movimiento .panels.is-ready .panel__art path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.con-movimiento .panels.is-ready .is-open .panel__art path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1100ms var(--ease-in-out) 200ms;
+}
+
+.con-movimiento .panels.is-ready .is-open .panel__art path + path {
+    transition-delay: 500ms;
+}

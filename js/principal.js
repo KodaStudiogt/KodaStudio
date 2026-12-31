@@ -10,6 +10,7 @@ import { iniciarSelectorServicios } from "./controladores/selector-servicios.con
 import { iniciarFormularioContacto } from "./controladores/formulario-contacto.controlador.js";
 import { iniciarPieDePagina } from "./controladores/pie-de-pagina.controlador.js";
 import { iniciarAvisoCookies } from "./controladores/aviso-cookies.controlador.js";
+import { iniciarEfectos } from "./controladores/efectos.controlador.js";
 
 // Los módulos son scripts diferidos: el DOM ya está disponible al ejecutarse.
 iniciarNavegacion();
@@ -18,3 +19,4 @@ iniciarSelectorServicios();
 iniciarFormularioContacto();
 iniciarPieDePagina();
 iniciarAvisoCookies();
+iniciarEfectos();

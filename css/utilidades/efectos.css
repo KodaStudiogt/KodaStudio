@@ -1,0 +1,212 @@
+/**
+ * css/utilidades/efectos.css
+ * Entrada, titulares por letra, palabras que se encienden, marcos y menú.
+ * Todo cuelga de .con-movimiento (js/arranque.js): sin JS o con movimiento
+ * reducido nada queda oculto. Los seguros muestran el contenido si los módulos
+ * no llegan a cargar.
+ */
+
+@keyframes kc-mostrar { to { opacity: 1; } }
+@keyframes kc-retirar { to { visibility: hidden; } }
+
+/* ---------- Pantalla de entrada ---------- */
+.intro { display: none; }
+
+.con-intro .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: var(--surface-deepest);
+    color: var(--accent-on-dark);
+    clip-path: inset(0);
+    pointer-events: none;
+    animation: kc-retirar 0s 4s forwards;
+}
+
+.intro__mark {
+    width: clamp(5rem, 12vw, 8rem);
+    height: auto;
+    filter: brightness(0) invert(0.93) sepia(0.25);
+    animation: kc-marca 800ms var(--ease-out) both;
+    transition: transform 700ms var(--ease-in-out), opacity 400ms ease;
+}
+
+@keyframes kc-marca { from { opacity: 0; transform: scale(0.9) rotate(-12deg); } }
+
+.intro__count {
+    position: absolute;
+    right: var(--kc-gutter);
+    bottom: 1.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 12vw, 8rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    letter-spacing: var(--tracking-display);
+    line-height: 1;
+}
+
+.intro__bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--color-bronze);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+}
+
+.con-intro .intro.is-leaving {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 800ms var(--ease-in-out);
+}
+
+.intro.is-leaving .intro__mark {
+    opacity: 0;
+    transform: translateY(-8vh);
+}
+
+/* ---------- Progreso de lectura ---------- */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    width: 100%;
+    height: 3px;
+    background: var(--color-bronze);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
+}
+
+/* ---------- Texto partido ---------- */
+.tx-palabra { display: inline-block; white-space: nowrap; }
+.tx-letra { display: inline-block; }
+
+/* Portada: las letras salen del centro y se acomodan */
+.con-movimiento .hero__title .tx-letra {
+    transition:
+        transform 1100ms var(--ease-in-out) calc(100ms + var(--i) * 7ms),
+        opacity 500ms ease calc(var(--az) * 350ms);
+}
+
+.con-movimiento:not(.is-ready) .hero__title .tx-letra {
+    opacity: 0;
+    transform: translate(var(--dx, 0), var(--dy, 0));
+    transition: none;
+}
+
+.con-movimiento :is(.hero__eyebrow, .hero__description, .hero__actions, .hero__scroll) {
+    transition: opacity 700ms var(--ease-out) 750ms, translate 800ms var(--ease-out) 750ms;
+}
+
+.con-movimiento .hero__actions { transition-delay: 850ms; }
+.con-movimiento .hero__scroll { transition-delay: 1100ms; }
+
+.con-movimiento:not(.is-ready) :is(.hero__title, .hero__eyebrow, .hero__description, .hero__actions, .hero__scroll) {
+    opacity: 0;
+    animation: kc-mostrar 0s 4s forwards;
+}
+
+.con-movimiento:not(.is-ready) :is(.hero__eyebrow, .hero__description, .hero__actions, .hero__scroll) {
+    translate: 0 1.25rem;
+}
+
+/* La retícula se traza desde el centro */
+.con-movimiento .hero__grid i { transition: transform 1300ms var(--ease-in-out) 100ms; }
+.con-movimiento:not(.is-ready) .hero__grid i:nth-child(-n+2) { transform: scaleY(0); }
+.con-movimiento:not(.is-ready) .hero__grid i:nth-child(n+3) { transform: scaleX(0); }
+
+/* Titulares de sección: cada letra sube desde una máscara */
+.is-rising .tx-palabra {
+    padding-block: 0.16em 0.22em;
+    margin-block: -0.16em -0.22em;
+    overflow: hidden;
+}
+
+/* La itálica sobresale de su caja: se le da aire para no recortarla */
+.is-rising em .tx-palabra {
+    padding-inline: 0.08em 0.14em;
+    margin-inline: -0.08em -0.14em;
+}
+
+.is-rising .tx-letra {
+    transform: translateY(1.5em);
+    transition: transform 750ms var(--ease-out) calc(var(--i) * 18ms);
+}
+
+.is-rising.is-seen .tx-letra { transform: none; }
+
+/* Palabras que se encienden con el scroll */
+.is-ready > .tx-visual > .tx-palabra {
+    opacity: 0.18;
+    transition: opacity 300ms ease;
+}
+
+.is-ready > .tx-visual > .tx-palabra.is-on { opacity: 1; }
+
+/* ---------- Marco que se dibuja con esquinas ---------- */
+[data-marco] { position: relative; }
+.con-movimiento [data-marco] { border-color: transparent; border-radius: 0; }
+
+.marco { position: absolute; inset: -1px; pointer-events: none; }
+
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--color-bronze);
+    transform: scale(0.6);
+    opacity: 0;
+    transition: transform 900ms var(--ease-out), opacity 400ms ease;
+}
+
+.marco i {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: var(--color-plum);
+    opacity: 0;
+    transition: opacity 250ms ease;
+}
+
+.marco i:nth-child(1) { top: -3px; left: -3px; transition-delay: 450ms; }
+.marco i:nth-child(2) { top: -3px; right: -3px; transition-delay: 530ms; }
+.marco i:nth-child(3) { right: -3px; bottom: -3px; transition-delay: 610ms; }
+.marco i:nth-child(4) { bottom: -3px; left: -3px; transition-delay: 690ms; }
+
+.is-seen > .marco::before { opacity: 1; transform: none; }
+.is-seen > .marco i { opacity: 1; }
+
+/* ---------- Puntero ---------- */
+.rueda {
+    position: relative;
+    display: block;
+    transition: transform 350ms var(--ease-out);
+}
+
+.rueda::after {
+    content: attr(data-texto) / "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    [data-rueda] { display: block; overflow: hidden; line-height: 2; padding-block: 0; }
+    [data-rueda]:is(:hover, :focus-visible) .rueda { transform: translateY(-100%); }
+}
+
+/* ---------- Cambio entre páginas del sitio ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+
+    ::view-transition-old(root) { animation: kc-pagina-sale 350ms var(--ease-in-out) both; }
+    ::view-transition-new(root) { animation: kc-pagina-entra 500ms var(--ease-in-out) both; }
+}
+
+@keyframes kc-pagina-sale { to { opacity: 0.4; transform: translateY(-4vh); } }
+@keyframes kc-pagina-entra { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }

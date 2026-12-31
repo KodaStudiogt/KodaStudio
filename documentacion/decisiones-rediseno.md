@@ -22,10 +22,11 @@
 | DR-05 | Radios de 4 y 10px, cero sombras | ✅ |
 | DR-06 | Menú móvil a pantalla completa | ✅ |
 | DR-07 | Inputs de 16px y objetivos táctiles de 44px o más | ✅ |
-| DR-08 | Sección Proyectos con casos de ejemplo marcados | 🟡 reemplazar por reales |
-| DR-09 | No tocar JavaScript ni los contratos `data-js` / `name` | ✅ |
+| DR-08 | Sección Proyectos con casos de ejemplo marcados | ⏹ reemplazada por DR-12 |
+| DR-09 | No tocar JavaScript ni los contratos `data-js` / `name` | ⏹ en JavaScript (DR-12); los contratos siguen |
 | DR-10 | Commits por área en la rama `diseno_actualizado` | ✅ |
 | DR-11 | Abrir primero el PR pendiente de DESIGN.md y después el del rediseño | ✅ |
+| DR-12 | Tomar scrolls, animaciones y efectos de los sitios de clientes | ✅ |
 
 ---
 
@@ -181,3 +182,15 @@ No usan valores directos. Las transparencias se hacen con `color-mix()` y no con
 - `chore/vercel-seguridad`
 - `feature/form-global-y-animaciones`
 - `refactor/estructura-mvc`
+
+## DR-12 · Efectos tomados de los sitios de clientes
+
+**Decisión.** La página adopta los scrolls, animaciones y efectos de La Estancia, Bán-Tzu y StideGym. Se conservan paleta, tipografía, radios y ausencia de sombras.
+
+**Excepciones a `DESIGN.md`.** Se permite la escena 3D de Proceso, dibujada con capas planas.
+
+**Por qué.** Pedido del dueño del proyecto (29 dic 2026): la página de Koda debe mostrar lo que el estudio ya sabe hacer.
+
+**Sin sección Proyectos.** El dueño pidió quitar los sitios que aparecían (29 dic 2026). La página conserva los efectos, pero no muestra ni nombra a los clientes.
+
+**Reglas.** Solo `transform`, `opacity` y `clip-path` ligados al scroll; nunca se secuestra la rueda; todo efecto cuelga de `.con-movimiento`.

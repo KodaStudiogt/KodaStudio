@@ -11,7 +11,13 @@
     background: var(--surface-dark);
     border-bottom: var(--border-dark);
     color: var(--ink-on-dark);
-    transition: background-color 300ms var(--ease-out);
+    transition: background-color 300ms var(--ease-out), transform 350ms var(--ease-out);
+}
+
+/* Al bajar se esconde. Visible va sin transform: crearía un bloque contenedor
+   y recortaría el menú móvil, que es fijo. */
+.navbar.is-concealed:not(:focus-within) {
+    transform: translateY(-101%);
 }
 
 .navbar.is-scrolled {

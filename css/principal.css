@@ -22,10 +22,13 @@
 @import url("./componentes/tarjetas.css");
 @import url("./componentes/formularios.css");
 @import url("./componentes/selector-servicios.css");
-@import url("./componentes/proyectos.css");
+@import url("./componentes/paneles.css");
+@import url("./componentes/proceso.css");
+@import url("./componentes/funciones.css");
 @import url("./componentes/aviso-cookies.css");
 
 /* ---------- Utilidades ---------- */
 @import url("./utilidades/ayudantes.css");
 @import url("./utilidades/animaciones.css");
+@import url("./utilidades/efectos.css");
 @import url("./utilidades/adaptable.css");

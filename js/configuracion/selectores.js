@@ -23,7 +23,37 @@ export const DOM_SELECTORS = Object.freeze({
     formSubmit: '[data-js="form-submit"]',
     currentYear: '[data-js="current-year"]',
     cookieNotice: '[data-js="cookie-notice"]',
-    cookieAccept: '[data-js="cookie-accept"]'
+    cookieAccept: '[data-js="cookie-accept"]',
+    /* Efectos visuales (CH-014) */
+    intro: '[data-js="intro"]',
+    introCount: '[data-js="intro-count"]',
+    introBar: '[data-js="intro-bar"]',
+    hero: '[data-js="hero"]',
+    heroTitle: '[data-js="hero-title"]',
+    heroLayer: '[data-js="hero-layer"]',
+    particles: '[data-js="particles"]',
+    scrollProgress: '[data-js="scroll-progress"]',
+    ticker: '[data-js="ticker"]',
+    litWords: '[data-js="lit-words"]',
+    counters: '[data-cuenta]',
+    frames: '[data-marco]',
+    grid: '[data-js="grid"]',
+    gridTarget: '[data-js="grid-target"]',
+    risingTitles: '[data-titular]',
+    panels: '[data-js="panels"]',
+    panel: '[data-js="panel"]',
+    panelToggle: '[data-js="panel-toggle"]',
+    process: '[data-js="process"]',
+    processStack: '[data-js="process-stack"]',
+    processLayer: '[data-js="process-layer"]',
+    processStep: '[data-js="process-step"]',
+    carousel: '[data-js="carousel"]',
+    carouselBar: '[data-js="carousel-bar"]',
+    carouselMove: '[data-js="carousel-move"]',
+    magnetic: '[data-magnetico]',
+    rollingLinks: '[data-rueda]',
+    tilt: '[data-inclinar]',
+    footerGiant: '[data-js="footer-giant"]'
 });
 
 /**
@@ -49,7 +79,18 @@ export const STATE_CLASSES = Object.freeze({
     hidden: "is-hidden",
     error: "has-error",
     pending: "is-pending",
-    scrolled: "is-scrolled"
+    scrolled: "is-scrolled",
+    concealed: "is-concealed",
+    ready: "is-ready",
+    intro: "con-intro",
+    leaving: "is-leaving",
+    driven: "is-driven",
+    on: "is-on",
+    past: "is-past",
+    seen: "is-seen",
+    rising: "is-rising",
+    away: "is-away",
+    dragging: "is-dragging"
 });
 
 /** Umbral de IntersectionObserver para reveal (spec §3.1). */
